@@ -29,6 +29,8 @@ both = [
   "naturalist", "friends-and-foes", "variants-and-ventures", "mutant-monsters", "the-graveyard-fabric",
   # jobs: procedurally rolled kill and delivery bounties; the village characters hand them out
   "village-bounties",
+  # furniture: old, rustic farmhouse pieces
+  "farmhouse-decorations",
   # exploration
   "better-archeology", "waystones", "travelersbackpack", "lootr", "natures-compass", "explorers-compass",
 ]

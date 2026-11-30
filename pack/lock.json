@@ -496,6 +496,20 @@
     "fabric-api"
    ]
   },
+  "farmhouse-decorations": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "26.9",
+   "type": "release",
+   "published": "2026-09-05",
+   "filename": "fdm-26.9-fabric-26.2.jar",
+   "url": "https://cdn.modrinth.com/data/fRCEQtWX/versions/P4psZk1i/fdm-26.9-fabric-26.2.jar",
+   "size": 1968622,
+   "sha1": "4b086e788f4b165e9cd3bccce191782d5759c5bc",
+   "sha512": "29b0a024e642b664730213a7b3115b9c2fffaf383b15c5846380edcecd0478cdabc9d3e7e0f87497a6f7eee3f2237151e9ae5857e12718a2b66901d62f70f2a3",
+   "requires": []
+  },
   "fast-better-grass": {
    "kind": "resourcepack",
    "side": "client",
