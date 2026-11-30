@@ -3,6 +3,8 @@
   python tools/build_pack.py resolve   pack/manifest.toml -> pack/lock.json (versions, hashes, URLs)
   python tools/build_pack.py build     pack/lock.json     -> dist/<name>-<version>-client.mrpack
                                                              dist/server/ (mods folder, launcher, scripts)
+  python tools/build_pack.py client    pack/lock.json     -> dist/client/ (a plain game folder for
+                                                             launchers that cannot import .mrpack)
 
 Only Modrinth is used. Nothing downloaded is committed; dist/ and .cache/ are git-ignored.
 """
@@ -182,6 +184,45 @@ def build():
     return 0
 
 
+def client():
+    """A plain game folder for launchers that cannot import .mrpack (for example the official one).
+    Point a Fabric profile's game directory at dist/client. Saves and settings in it are kept."""
+    with open(LOCK, encoding="utf-8") as f:
+        lock = json.load(f)
+    files = lock["files"]
+    out = os.path.join(ROOT, "dist", "client")
+    for d in set(KIND_DIR.values()):
+        os.makedirs(os.path.join(out, d), exist_ok=True)
+    wanted = {}
+    for e in files.values():
+        if e["side"] != "server":
+            wanted[os.path.join(KIND_DIR[e["kind"]], e["filename"])] = e
+    # drop files of ours that are no longer in the lock (only the jars and zips in managed folders)
+    for d in set(KIND_DIR.values()):
+        for n in os.listdir(os.path.join(out, d)):
+            if os.path.join(d, n) not in wanted and n.endswith((".jar", ".zip")):
+                os.remove(os.path.join(out, d, n))
+    for rel, e in wanted.items():
+        dest = os.path.join(out, rel)
+        if not os.path.exists(dest) or os.path.getsize(dest) != e["size"]:
+            shutil.copy(fetch(e), dest)
+    enabled = [e for e in files.values() if e["kind"] == "resourcepack" and e["role"] == "enabled"]
+    shader = next(e for e in files.values() if e["kind"] == "shader" and e["role"] == "default")
+    packs = ["vanilla", "fabric"] + [f"file/{e['filename']}" for e in enabled]
+    defaults = {
+        "options.txt": ["resourcePacks:" + json.dumps(packs, separators=(",", ":"))],
+        os.path.join("config", "iris.properties"): [f"shaderPack={shader['filename']}", "enableShaders=true"],
+    }
+    for rel, lines in defaults.items():  # only on first build: never overwrite the player's settings
+        dest = os.path.join(out, rel)
+        if not os.path.exists(dest):
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            with open(dest, "w", encoding="utf-8", newline="\n") as f:
+                f.write("\n".join(lines) + "\n")
+    print(f"client folder: {out} ({len(wanted)} files)")
+    return 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    sys.exit({"resolve": resolve, "build": build}.get(cmd, lambda: print(__doc__) or 2)())
+    sys.exit({"resolve": resolve, "build": build, "client": client}.get(cmd, lambda: print(__doc__) or 2)())
