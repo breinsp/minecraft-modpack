@@ -21,7 +21,10 @@ public final class Model {
         public String backstory;     // written text; null until generated
         public String greeting;
         public List<String> remarks; // things they say unprompted; null until generated
-        public boolean textRequested;
+        /** A request to the writer is under way. Not saved: a request cut short by a restart must be asked again. */
+        public transient boolean textRequested;
+        /** After a failed request, do not ask again before this time (milliseconds). */
+        public transient long textRetryAt;
 
         public UUID uuid() {
             return UUID.fromString(id);

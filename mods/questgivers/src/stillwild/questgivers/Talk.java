@@ -33,6 +33,8 @@ public final class Talk {
     private static final int TEXT_WIDTH = 320;
 
     private final QuestGivers mod;
+    /** Players whose last line is still being answered. */
+    private final java.util.Set<java.util.UUID> waiting = new java.util.HashSet<>();
 
     Talk(QuestGivers mod) {
         this.mod = mod;
@@ -143,6 +145,11 @@ public final class Talk {
             showMain(player, npc, List.of(line(Templates.noWriterReply(), ChatFormatting.WHITE)));
             return;
         }
+        // One thing at a time: a second line while the first is still being answered would get its reply out of order.
+        if (!waiting.add(player.getUUID())) {
+            show(player, npc, List.of(line("...", ChatFormatting.WHITE)), List.of(button("Leave", null)), false);
+            return;
+        }
         ServerLevel level = player.level();
         long time = level.getDefaultClockTime() % 24000L;
         String timeOfDay = time < 1000 ? "early morning" : time < 6000 ? "morning" : time < 11500 ? "afternoon"
@@ -156,6 +163,16 @@ public final class Talk {
         task.append("Right now: ").append(timeOfDay).append(level.isRaining() ? ", raining" : ", dry").append(".\n");
         task.append("The traveller has come by ").append(memory.visits).append(memory.visits == 1 ? " time" : " times")
                 .append(" and finished ").append(memory.jobsDone).append(" jobs for this character.\n");
+        Optional<ActiveBounty> carried = mod.bounties.active(player);
+        if (carried.isPresent() && mod.bounties.givenBy(carried.get(), npc)) {
+            task.append("The traveller is working on a job this character gave them: ")
+                    .append(Bounties.describe(carried.get()))
+                    .append(carried.get().complete() ? " It is done and only needs handing in.\n" : " It is not finished yet.\n");
+        } else if (carried.isPresent()) {
+            task.append("The traveller is busy with a job from someone else, so this character cannot give them work now.\n");
+        } else {
+            task.append("The traveller has no unfinished job from this character; any job mentioned earlier is settled.\n");
+        }
         List<BountyDefinition> jobs = mod.bounties.offers(npc, level);
         if (!jobs.isEmpty()) {
             task.append("Work the character can offer today (the only work they may mention): ");
@@ -181,6 +198,7 @@ public final class Talk {
         show(player, npc, List.of(line("You: " + asked, ChatFormatting.GRAY), line("...", ChatFormatting.WHITE)),
                 List.of(button("Leave", null)), false);
         mod.writer.write(task.toString(), fields).thenAccept(result -> mod.server.execute(() -> {
+            waiting.remove(player.getUUID());
             if (player.hasDisconnected()) {
                 return;
             }
@@ -188,6 +206,15 @@ public final class Talk {
             if (result.isPresent()) {
                 memory.remember(npc.name + ": " + reply, mod.config.memoryLines);
                 mod.store.markDirty();
+            }
+            double dx = player.getX() - npc.x;
+            double dz = player.getZ() - npc.z;
+            if (!player.isAlive() || dx * dx + dz * dz > 12 * 12) {
+                // They have walked off (or worse) while the character was thinking: call it after them instead
+                // of throwing a window in their face.
+                player.sendSystemMessage(Component.literal(npc.name + ": ").withStyle(ChatFormatting.YELLOW)
+                        .append(Component.literal(reply).withStyle(ChatFormatting.WHITE)));
+                return;
             }
             showMain(player, npc, List.of(line("You: " + asked, ChatFormatting.GRAY), line(reply, ChatFormatting.WHITE)));
         }));

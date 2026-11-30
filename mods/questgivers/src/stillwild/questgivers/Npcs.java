@@ -127,7 +127,8 @@ public final class Npcs {
 
     /** Ask the writer who this person is; the templates stay in place until it answers. */
     void requestIdentity(Model.Npc npc) {
-        if (npc.textRequested || !mod.writer.enabled()) {
+        if (npc.backstory != null || npc.textRequested || !mod.writer.enabled()
+                || System.currentTimeMillis() < npc.textRetryAt) {
             return;
         }
         npc.textRequested = true;
@@ -140,6 +141,10 @@ public final class Npcs {
                 + "Where they live: " + npc.place + ".\n"
                 + "Write this character's backstory, greeting and remarks.";
         mod.writer.write(task, fields).thenAccept(result -> mod.server.execute(() -> {
+            npc.textRequested = false;
+            if (result.isEmpty()) {
+                npc.textRetryAt = System.currentTimeMillis() + 5 * 60_000L;
+            }
             if (result.isPresent() && mod.store.data.npcs.containsKey(npc.id)) {
                 npc.backstory = result.get().get("backstory");
                 npc.greeting = result.get().get("greeting");
@@ -152,8 +157,6 @@ public final class Npcs {
                 }
                 npc.remarks = remarks;
                 mod.store.markDirty();
-            } else {
-                npc.textRequested = false;
             }
         }));
     }

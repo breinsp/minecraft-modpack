@@ -59,6 +59,9 @@ public final class Life {
             }
             ServerPlayer near = nearestPlayer(level, body, 6.0);
             if (near != null) {
+                if (npc.backstory == null) {
+                    mod.npcs.requestIdentity(npc); // someone is about to meet them: have their story ready
+                }
                 face(body, near.getX() - body.getX(), near.getZ() - body.getZ());
                 halt(body);
                 remarkTo(npc, s, near, night, rain);

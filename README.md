@@ -22,6 +22,7 @@ Neither is committed. Build them:
 
 ```
 python tools/build_zshim.py           # compiles the helper mod (downloads a JDK 25 if needed)
+python tools/build_questgivers.py     # compiles the village character mod
 python tools/build_pack.py build      # client .mrpack and dist/server from pack/lock.json
 python tools/make_still_life_port.py  # converts Still Life 0.3 into dist/server/world/datapacks
 ```
@@ -41,6 +42,28 @@ and set that profile's game directory to `dist/client`.
 - For a weaker PC: turn shaders off, leave the PBR packs off, and lower the Distant Horizons
   quality preset in its settings.
 - Distant terrain comes from the server and covers the pre-generated area.
+
+## Village characters
+
+`mods/questgivers` is a server-side mod written for this pack. Each village gets two named people
+with a trade and a past. They stroll about by day, go home at night, turn to face you, mutter the
+odd remark, and remember what you said and which jobs you did for them. Right-click one to talk:
+buttons for work and for their story, and a text field to say anything you like.
+
+- The jobs come from the Village Bounties mod (deliveries, hunts); the characters only hand them
+  out and take them back. One job at a time, as in that mod.
+- What they say is written by Claude through the Claude Code command-line program, using the
+  login of the account that runs the server. No API key is needed. If the program is missing,
+  the characters fall back to written template lines and the text field is hidden.
+- Players need nothing extra: the characters are vanilla mannequin entities and the conversation
+  window is a vanilla dialog.
+- Settings are in `config/questgivers.json` on the server (model, language, tone, how many
+  characters per village, how far they wander). `/questgiver list` shows who exists.
+
+The game does not pause while you talk on a server, so pick a safe moment.
+
+`mods/debugbridge` and `tools/bridge.py` are a development aid only (they let a script read the
+screen and press buttons in a running client). They are not part of the pack.
 
 ## Still Life on 26.2
 
@@ -73,8 +96,12 @@ exists.
 
 ## Known limits
 
-- Distant Horizons cannot be present while the world is first created (world creation hangs). The
-  server README covers this. It is preset to show existing terrain only and never to generate.
+- Distant Horizons and Chunky must never be installed on the server together: Distant Horizons
+  calls into Chunky before Chunky is ready and the server hangs or crashes. Create and
+  pre-generate the world with Chunky, then swap it for Distant Horizons; the server README gives
+  the steps. Distant Horizons is preset to show existing terrain only and never to generate.
+- Character dialogue takes several seconds per reply, and each reply is one request against the
+  server owner's Claude usage.
 - Terrain generation is slow. Pre-generate before playing.
 - Structure and creature mods other than Dungeons and Taverns and Towns and Towers have not been
   checked for whether they appear in every Still Life biome.
