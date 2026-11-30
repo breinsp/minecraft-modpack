@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "questgivers",
+  "version": "0.1.0",
+  "name": "Quest Givers",
+  "description": "Server-side: village characters who walk about, remember who they have met, can be talked to freely and hand out the jobs of the Village Bounties mod. Claude, when a key is configured, writes what they say.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["stillwild.questgivers.QuestGivers"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~26.2",
+    "fabric-api": "*",
+    "village_bounties": "*"
+  }
+}

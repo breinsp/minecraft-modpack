@@ -3,3 +3,4 @@
 /.cache/
 /mods/zshim/build/
 __pycache__/
+/mods/questgivers/build/

@@ -109,8 +109,8 @@
    "sha1": "0ccd2554865e006ad794d13298f18700be84f165",
    "sha512": "ab89d211a4d88b49c2ce84b5308fbee7d81d31d1af9e0bbc095ef21b812f4e064ef3a57ad9061a305fd5786df7b8084de6f83cee8d55ccf9e4dc311226b99f70",
    "requires": [
-    "fabric-api",
     "spell-engine",
+    "fabric-api",
     "ranged-weapon-api"
    ]
   },
@@ -584,8 +584,8 @@
    "sha1": "1a914ad956faf2fe08c9423621d5a82702647f9d",
    "sha512": "3753122bc7459d5ed0aed4dc39e401ab7f43678764dfec056959bf4a2a8d95f80dc590f7ca4914716c0ddeb5cc8ab1d457158d57c3a66e0e28cc0eb8a17d21d6",
    "requires": [
-    "fabric-api",
-    "resourceful-lib"
+    "resourceful-lib",
+    "fabric-api"
    ]
   },
   "fzzy-config": {
@@ -805,8 +805,8 @@
    "sha1": "cb05d50ee59b4536d31166e14e413b3bcb85b1e4",
    "sha512": "b8f142a1a924bedb01960ebe4918897e077e77fb741e4c53a8032e8ccd099d2dbe844b04753b725b4d6760e5cd92fa5957de413100bd2e5370cf53633ca61da6",
    "requires": [
-    "forge-config-api-port",
     "puzzles-lib",
+    "forge-config-api-port",
     "fabric-api"
    ]
   },
@@ -872,8 +872,8 @@
     "runes",
     "armor-model-api",
     "structure-pool-api",
-    "spell-engine",
-    "fabric-api"
+    "fabric-api",
+    "spell-engine"
    ]
   },
   "particle-rain": {
@@ -975,8 +975,8 @@
    "sha1": "da3af4c38ee227d16f4426eab08cb943c9b3f15d",
    "sha512": "5e243925e717a1891a9afca92eb7ee6619aa794324d15e7614fed2b184cea34692d5a8aca5ca2789e58e61459e4b48aee303cab2119d4dde3d2a4a46af206f64",
    "requires": [
-    "fabric-api",
-    "forge-config-api-port"
+    "forge-config-api-port",
+    "fabric-api"
    ]
   },
   "ranged-weapon-api": {
@@ -1156,10 +1156,10 @@
    "sha512": "80e5158712fc46b2bc886dcc51c6079f83d911238c2990705bf03d961086866e3a53bcddfa4c16ec9fa95f2b18af6fcaf383fdf6744c9971efbb2e086896e921",
    "requires": [
     "fabric-api",
+    "spell-engine",
     "ranged-weapon-api",
     "critical-strike",
-    "skills",
-    "spell-engine"
+    "skills"
    ]
   },
   "skills": {
@@ -1235,10 +1235,10 @@
    "sha1": "d004b43373ceaa0e656c80067a8c43e37c7b9a06",
    "sha512": "9210a8348b89cbb999d81aa96b1bafaacc287dc5a820ce75d9a33a162bf9ed0f7ddc5a408ce11147f6dfdc6f4ede46f9a027c43bc44fccb8e3d61db862a48f92",
    "requires": [
+    "player-animation-library",
     "cloth-config",
     "spell-power",
     "fabric-api",
-    "player-animation-library",
     "trinkets-updated"
    ]
   },
@@ -1397,9 +1397,23 @@
    "sha1": "8ab15a2f7b90fe5716272231180f91d3e579fecb",
    "sha512": "7f64303a3d447d655997b2400945b7021e01ae652fff8d59b39976594f1f4ae7cc5400996f9fc8ee162e650cf091f32ad18c27f4346fc471ecce2bcc44c8b267",
    "requires": [
-    "fabric-api",
-    "resourceful-lib"
+    "resourceful-lib",
+    "fabric-api"
    ]
+  },
+  "village-bounties": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.3_26.2_FABRIC",
+   "type": "release",
+   "published": "2026-11-05",
+   "filename": "village_bounties-1.3_26.2-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/q3FFq595/versions/WMCLG0KF/village_bounties-1.3_26.2-fabric.jar",
+   "size": 1252724,
+   "sha1": "879a8e2cab7800b7d546cb4316174cda7ad4731b",
+   "sha512": "4438baab41ccb2d33e88680459ef3ed369d566af3778a3b4554f9764866711808fce909e6492567a2533a953eab3de5a337a9b7121625b7782148a9213cdfb1f",
+   "requires": []
   },
   "village-taverns": {
    "kind": "mod",
@@ -1496,9 +1510,9 @@
    "sha1": "908cca8f5ef57374e0caa8717d1c7f8c0362c28b",
    "sha512": "44adf00d5d23c342aa4c1bbade5319f10ae30f410392aa7fb3727bb8b658a6cf9a16da0df92d103572225cc5588dfa84254e7a2ed755b187642ade2c76dc8684",
    "requires": [
-    "shogi",
     "fabric-api",
-    "balm"
+    "balm",
+    "shogi"
    ]
   },
   "wizards": {

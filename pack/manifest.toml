@@ -27,6 +27,8 @@ both = [
   "better-combat", "combat-roll",
   # creatures
   "naturalist", "friends-and-foes", "variants-and-ventures", "mutant-monsters", "the-graveyard-fabric",
+  # jobs: procedurally rolled kill and delivery bounties; the village characters hand them out
+  "village-bounties",
   # exploration
   "better-archeology", "waystones", "travelersbackpack", "lootr", "natures-compass", "explorers-compass",
 ]
@@ -57,9 +59,11 @@ client = [
 ]
 
 [server]
-# Server mods that must NOT be present while the world is first created. They are delivered in
-# dist/server/add-after-world-creation/ and moved into mods/ afterwards (see the server README).
-# Distant Horizons makes world creation hang with this terrain; on an existing world it is fine.
+# Server mods that must NOT be present while the world is created and pre-generated. They are
+# delivered in dist/server/add-after-world-creation/ (see the server README).
+# Distant Horizons and Chunky must never run together: Distant Horizons calls into Chunky whenever a
+# chunk loads during start-up, before Chunky is ready, which hangs world creation and crashes a
+# server that has force-loaded chunks. Chunky is used first, then swapped for Distant Horizons.
 add_after_world_creation = ["distanthorizons"]
 
 [resourcepacks]

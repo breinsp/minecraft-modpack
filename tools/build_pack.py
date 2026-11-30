@@ -168,12 +168,14 @@ def build():
             dest = os.path.join(server, os.path.relpath(full, src))
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             shutil.copy(full, dest)
-    helper = os.path.join(ROOT, "mods", "zshim", "build", "zshim.jar")
-    if os.path.exists(helper):
-        shutil.copy(helper, os.path.join(mods, "zshim.jar"))
-        count += 1
-    else:
-        print("WARNING: helper mod not built yet (python tools/build_zshim.py); the server needs it")
+    # our own server-side mods, built by tools/build_zshim.py and tools/build_questgivers.py
+    for name in ("zshim", "questgivers"):
+        own = os.path.join(ROOT, "mods", name, "build", name + ".jar")
+        if os.path.exists(own):
+            shutil.copy(own, os.path.join(mods, name + ".jar"))
+            count += 1
+        else:
+            print(f"WARNING: {name} is not built yet (python tools/build_{name}.py); the server set is incomplete")
     launcher = os.path.join(server, "fabric-server-launch.jar")
     if not os.path.exists(launcher):
         installer = get_json("https://meta.fabricmc.net/v2/versions/installer")[0]["version"]
