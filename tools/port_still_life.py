@@ -184,4 +184,81 @@ for f in glob.glob(os.path.join(out, "data", "minecraft", "wolf_variant", "*.jso
     w.setdefault("baby_assets", {k: v + "_baby" for k, v in w["assets"].items()})
     save(f, w)
 
+# Still Life 0.3 leaves about 70 of its biomes without any habitat tag, and creature mods place
+# their animals by those tags (Naturalist: deer and bears in #c:is_forest, sparrows in #c:is_plains).
+# Those biomes held nothing but vanilla animals. Only the c: tags are extended: the minecraft: ones
+# also steer vanilla mechanics and structures and stay as Still Life ships them.
+HABITATS = {
+    "is_forest": """aspen_parkland aspen_woodlands buried_woods coastal_temperate_rainforest
+        old_growth_coastal_temperate_rainforest sparse_temperate_rainforest temperate_rainforest
+        temperate_rainforest_highlands temperate_rainforest_wetlands coniferous_woodlands
+        humid_subtropical_woodlands mixed_wood_forest spruce_fir_forest pinelands wooded_prairie""",
+    "is_taiga": """aspen_taiga scorched_taiga snowy_taiga snowy_taiga_clearings frozen_taiga
+        frozen_taiga_clearings taiga_shield wooded_boreal_fields wooded_tundra""",
+    "is_plains": """aspen_parkland aspen_prairie prairie prairie_highlands prairie_lowlands lush_prairie
+        semiarid_prairie wooded_prairie flooded_prairie marl_prairie dry_cold_steppe cold_semi_desert
+        mediterranean_steppe shrub_steppe wooded_mediterranean_steppe mixed_wood_plains montane_meadows
+        blooming_montane_meadows boreal_fields lush_tundra warm_shrubland dry_warm_shrubland
+        mediterranean_shrubland""",
+    "is_swamp": """aspen_swamp bayou floodplain flooded_prairie marl_prairie
+        flooded_tropical_deciduous_rainforest muskeg frozen_muskeg snowy_muskeg
+        temperate_rainforest_wetlands""",
+    "is_savanna": "cacti_savanna tropical_thorn_clearings tropical_thorn_forest tropical_scrubland humid_savanna",
+    "is_jungle": """tropical_broadleaf_forest tropical_deciduous_rainforest
+        old_growth_tropical_deciduous_rainforest flooded_tropical_deciduous_rainforest""",
+    "is_desert": "blooming_desert cold_desert painted_arid_desert painted_basin painted_xeric_shrubland salt_lake yucca_scrubland",
+    "is_badlands": "painted_arid_desert painted_basin painted_peaks painted_xeric_shrubland snowy_painted_peaks",
+    "is_beach": "arctic_snowy_beach snowy_beach dry_temperate_beach humid_temperate_beach warm_temperate_beach subtropical_beach",
+    "is_snowy": """frozen_taiga frozen_taiga_clearings frozen_tundra snowy_taiga snowy_taiga_clearings
+        snowy_muskeg frozen_muskeg arctic_snowy_beach snowy_beach snowy_painted_peaks""",
+    "is_mountain": "painted_peaks snowy_painted_peaks prairie_highlands temperate_rainforest_highlands",
+    "is_cave": "mossy_caves",
+    "is_underground": "mossy_caves",
+}
+# Naturalist animals whose own tags name vanilla biomes or minecraft: tags only.
+NATURALIST = {
+    "boar": ["#c:is_forest"],
+    "hedgehog": ["#c:is_forest", "#c:is_plains"],
+    "turkey": ["#c:is_forest", "#c:is_taiga"],
+    "duck": ["#c:is_river"],
+    "ostrich": ["#c:is_savanna"],
+    "ant_hill": ["#c:is_jungle", "#c:is_savanna"],
+    "jungle_scorpion": ["#c:is_jungle"],
+    "capybara": ["#c:is_jungle"],
+    "desert_scorpion": ["#c:is_desert", "#c:is_badlands"],
+    "komodo_dragon": ["#c:is_desert", "#c:is_badlands"],
+    "mammoth": ["#c:is_snowy", "#c:is_icy"],
+    "great_white_shark": ["still_life:tropical_shallow_ocean", "still_life:tropical_deep_ocean",
+                          "still_life:subtropical_shallow_ocean", "still_life:subtropical_deep_ocean"],
+}
+
+
+def extend_tag(namespace, name, values):
+    path = os.path.join(out, "data", namespace, "tags", "worldgen", "biome", name + ".json")
+    tag = load(path) if os.path.exists(path) else {"values": []}
+    have = {v if isinstance(v, str) else v["id"] for v in tag["values"]}
+    new = [v for v in values if v not in have]
+    tag["values"] += new
+    save(path, tag)
+    return len(new)
+
+
+# a tag that names a missing biome or tag fails to load as a whole, so check every name first
+biome_dir = os.path.join(out, "data", "still_life", "worldgen", "biome")
+added = 0
+for name, biomes in HABITATS.items():
+    biomes = biomes.split()
+    missing = [b for b in biomes if not os.path.exists(os.path.join(biome_dir, b + ".json"))]
+    if missing:
+        raise SystemExit(f"habitat tag {name} names biomes Still Life does not have: {missing}")
+    added += extend_tag("c", name, ["still_life:" + b for b in biomes])
+for animal, values in NATURALIST.items():
+    for v in values:
+        ref = os.path.join(out, "data", "c", "tags", "worldgen", "biome", v[3:] + ".json") if v.startswith("#c:") \
+            else os.path.join(biome_dir, v.split(":")[1] + ".json")
+        if not os.path.exists(ref):
+            raise SystemExit(f"Naturalist tag has_{animal} names something that does not exist: {v}")
+    added += extend_tag("naturalist", "has_" + animal, values)
+report.append(f"habitat tags: {added} entries added so that creature mods find the Still Life biomes")
+
 print(chr(10).join(report))
