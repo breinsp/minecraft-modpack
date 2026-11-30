@@ -68,9 +68,13 @@ public final class Talk {
             buttons.add(button("Any work for me?", "/npc work " + handle));
         }
         buttons.add(button("Who are you?", "/npc about " + handle));
-        buttons.add(sayButton(handle));
+        // Free conversation needs the writer; without it the text field would only promise what it cannot do.
+        boolean canTalk = mod.writer.enabled();
+        if (canTalk) {
+            buttons.add(sayButton(handle));
+        }
         buttons.add(button("Leave", null));
-        show(player, npc, body, buttons, true);
+        show(player, npc, body, buttons, canTalk);
     }
 
     void work(ServerPlayer player, Model.Npc npc) {

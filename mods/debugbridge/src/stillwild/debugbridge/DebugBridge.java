@@ -92,6 +92,9 @@ public final class DebugBridge implements ClientModInitializer {
             return;
         }
         token = settings.token;
+        // Keep the game running when its window is not in front, otherwise it sits on the pause screen
+        // whenever the person is typing in another window.
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> mc.options.pauseOnLostFocus = false);
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> remember((overlay ? "[overlay] " : "") + message.getString()));
         ClientReceiveMessageEvents.CHAT.register((message, signed, sender, params, timestamp) -> remember(message.getString()));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> tickHeldKeys(mc));
@@ -380,8 +383,14 @@ public final class DebugBridge implements ClientModInitializer {
                 throw new IllegalStateException("no entity named like " + name + " nearby");
             }
             face(name);
-            return Map.of("used", target.getName().getString(), "result",
-                    mc.gameMode.interact(mc.player, target, new EntityHitResult(target), InteractionHand.MAIN_HAND).toString());
+            // Aim at the nearest point of the hitbox, as a real click would: the server refuses a hit
+            // location that is out of reach, and the entity's feet often are.
+            Vec3 eye = mc.player.getEyePosition();
+            var box = target.getBoundingBox();
+            Vec3 point = new Vec3(Math.clamp(eye.x, box.minX, box.maxX), Math.clamp(eye.y, box.minY, box.maxY),
+                    Math.clamp(eye.z, box.minZ, box.maxZ));
+            return Map.of("used", target.getName().getString(), "distance", round(eye.distanceTo(point)), "result",
+                    mc.gameMode.interact(mc.player, target, new EntityHitResult(target, point), InteractionHand.MAIN_HAND).toString());
         }
         if (mc.hitResult instanceof EntityHitResult e) {
             return Map.of("used", e.getEntity().getName().getString(), "result",
