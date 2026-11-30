@@ -6,8 +6,9 @@ layer (Spell Engine classes, weightier melee, wildlife, ruins and dungeons).
 
 World generation uses vanilla blocks only. No mods that add large block palettes.
 
-Status: version 0.1.0. The server set has been started and pre-generated on a test machine. The
-client pack has not been launched yet; treat the first import as the test.
+Status: version 0.1.0. The server set has been started and pre-generated on a test machine, and a
+client built from the same lock file (the plain game folder, see below) has joined it and played.
+The .mrpack import itself has not been tried in a launcher yet.
 
 ## What you get
 
@@ -26,6 +27,10 @@ python tools/make_still_life_port.py  # converts Still Life 0.3 into dist/server
 ```
 
 Requirements: Python 3.11 or newer and `curl`. Everything else is downloaded into `.cache/`.
+
+For the official Minecraft launcher, which cannot import `.mrpack`: run
+`python tools/build_pack.py client`, install the Fabric loader for the pack's Minecraft version,
+and set that profile's game directory to `dist/client`.
 
 ## Client notes
 
