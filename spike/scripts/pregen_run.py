@@ -25,7 +25,8 @@ def rcon(*cmds):
 
 try:
     with open(log, "wb") as out:
-        proc = subprocess.Popen([java, "-Xms2G", "-Xmx10G", "-jar", "fabric-server.jar", "nogui"], cwd=server,
+        jar = next(n for n in ("fabric-server-launch.jar", "fabric-server.jar") if os.path.exists(os.path.join(server, n)))
+        proc = subprocess.Popen([java, "-Xms2G", "-Xmx10G", "-jar", jar, "nogui"], cwd=server,
                                 stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT)
     t0 = time.time()
     while time.time() - t0 < 400:
