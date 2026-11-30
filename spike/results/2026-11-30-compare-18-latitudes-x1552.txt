@@ -1,0 +1,79 @@
+161 region files, 30233 chunks present in both (only reference 48, only port 26), 7739648 columns
+same surface biome: 99.9997%
+   biome mismatch still_life:warm_temperate_woodlands -> still_life:pale_hollow: 8
+   biome mismatch still_life:tropical_rainforest -> still_life:monsoon_forest: 6
+   biome mismatch still_life:monsoon_forest -> still_life:tropical_rainforest: 4
+   biome mismatch still_life:cold_taiga -> still_life:wooded_tundra: 4
+   biome mismatch still_life:mediterranean_shrubland -> still_life:mediterranean_forest: 2
+
+40 surface biomes seen. Per biome: columns, mean solid height ref/port, mean top ref/port, max top ref/port, identical solid height %, columns with top >= 400 ref/port
+  subtropical_shallow_ocean                    844528 |   52.9   52.9 |   62.0   62.0 |   66   66 | 100.0% | 0 0
+  temperate_shallow_ocean                      727280 |   50.4   50.4 |   62.0   62.0 |   63   63 |  99.9% | 0 0
+  arctic_shallow_ocean                         710688 |   58.7   58.7 |   63.5   63.5 |   69   69 |  86.4% | 0 0
+  monsoon_forest                               581676 |  102.2  102.2 |  102.5  102.5 |  174  179 |  27.8% | 0 0
+  arid_beach                                   508032 |   61.6   61.6 |   62.9   62.9 |   73   73 |  99.8% | 0 0
+  wooded_savanna                               442232 |   92.6   92.7 |   92.9   92.9 |  140  140 |  78.7% | 0 0
+  temperate_deep_ocean                         430336 |    1.8    1.8 |   62.0   62.0 |   62   62 | 100.0% | 0 0
+  tropical_rainforest                          399476 |   92.6   93.1 |   93.2   93.6 |  139  139 |  17.8% | 0 0
+  humid_savanna                                396376 |  118.5  118.6 |  119.0  119.0 |  197  197 |  64.2% | 0 0
+  temperate_mixed_forest                       394064 |  113.1  113.1 |  113.2  113.2 |  160  159 |  22.3% | 0 0
+  tropical_shallow_ocean                       370480 |   45.6   45.6 |   62.0   62.0 |   65   65 |  98.1% | 0 0
+  tropical_dry_forest                          229104 |  108.2  108.3 |  108.5  108.6 |  143  144 |  48.6% | 0 0
+  cold_shallow_ocean                           203952 |   48.9   48.9 |   62.0   62.0 |   65   65 |  99.5% | 0 0
+  mediterranean_forest                         189440 |   79.9   79.8 |   80.0   80.0 |  100  100 |  41.7% | 0 0
+  tropical_deep_ocean                          186960 |   10.8   10.8 |   62.0   62.0 |   62   62 |  99.8% | 0 0
+  taiga_beach                                  186768 |   63.5   63.5 |   64.5   64.5 |   98  101 |  99.3% | 0 0
+  warm_temperate_beach                         172752 |   62.7   62.7 |   63.7   63.7 |   92   92 |  99.2% | 0 0
+  temperate_beach                              133392 |   59.1   59.1 |   62.0   62.0 |   73   71 | 100.0% | 0 0
+  mediterranean_shrubland                      127744 |   72.7   72.8 |   73.0   73.1 |  104  104 |  85.6% | 0 0
+  cold_taiga                                    75204 |  103.7  103.5 |  103.8  103.6 |  147  146 |  45.7% | 0 0
+  mediterranean_beach                           74160 |   64.4   64.3 |   65.1   65.1 |   89   90 |  96.5% | 0 0
+  savanna_beach                                 57520 |   65.2   65.2 |   66.3   66.2 |  102  101 |  97.6% | 0 0
+  warm_temperate_woodlands                      50576 |   76.9   76.9 |   77.1   77.1 |   98  102 |  56.2% | 0 0
+  lush_tundra                                   41504 |   83.6   83.7 |   84.0   84.0 |  114  113 |  97.9% | 0 0
+  pine_woods                                    33472 |   96.7   96.3 |   96.8   96.4 |  127  128 |  40.8% | 0 0
+  desert_wetlands                               27392 |   61.8   61.8 |   62.3   62.3 |   66   84 |  77.6% | 0 0  <-- CHECK
+  wooded_tundra                                 25916 |   93.7   93.7 |   94.0   94.0 |  130  130 |  95.0% | 0 0
+  cold_taiga_clearings                          25072 |  101.9  101.7 |  102.1  101.9 |  142  137 |  66.3% | 0 0
+  semiarid_desert                               23808 |   70.8   70.8 |   70.9   70.9 |   74   74 |  99.9% | 0 0
+  grassland_savanna                             23680 |  122.9  122.9 |  123.1  123.1 |  157  158 |  99.4% | 0 0
+  tropical_rainforest_river                     14416 |   57.1   57.4 |   62.4   62.7 |   91   91 |  95.8% | 0 0
+  tundra_beach                                  13696 |   71.1   71.1 |   71.4   71.4 |   89   89 |  99.9% | 0 0
+  arctic_beach                                   8208 |   60.6   60.6 |   62.2   62.2 |   67   67 |  95.6% | 0 0
+  warm_temperate_river                           3840 |   59.5   59.6 |   63.1   63.2 |   84   84 |  92.1% | 0 0
+  temperate_forest                               2800 |   95.2   96.0 |   95.4   96.1 |  116  114 |  46.1% | 0 0
+  xeric_shrubland                                2096 |   70.5   70.5 |   70.6   70.6 |   72   72 | 100.0% | 0 0
+  savanna_highlands                               496 |  157.9  158.0 |  158.1  158.2 |  163  164 |  96.4% | 0 0
+  old_growth_temperate_forest                     256 |  122.8  123.6 |  122.9  123.6 |  129  129 |  13.3% | 0 0
+  mediterranean_steppe                            224 |   83.3   83.3 |   83.3   83.3 |   91   91 |  99.1% | 0 0
+  savanna_river                                    32 |   85.5   84.5 |   87.9   86.8 |  114  112 |  50.0% | 0 0
+
+block types: reference 376, port 376
+  only in reference: [('chain', 535)]
+  only in port:      [('iron_chain', 567)]
+  chunk counts differing by more than 35% (block, chunks ref, chunks port):
+     sugar_cane                             26     17
+
+per latitude band (z): chunks, block types ref/port, biggest differences
+  z= -14000:  1681 chunks, 151/151 block types; iron_chain 0/44, chain 37/0
+  z= -11000:  1681 chunks, 147/147 block types; 
+  z=  -8000:  1681 chunks, 171/171 block types; iron_chain 0/38, chain 36/0
+  z=  -6000:  1681 chunks, 169/168 block types; iron_chain 0/46, chain 46/0
+  z=  -4000:  1681 chunks, 151/152 block types; iron_chain 0/19, chain 19/0
+  z=  -2000:  1681 chunks, 141/141 block types; 
+  z=   1000:     1 chunks,  36/ 35 block types; 
+  z=   2000:  1681 chunks, 107/107 block types; iron_chain 0/22, chain 22/0
+  z=   4000:  1681 chunks, 183/184 block types; iron_chain 0/30, chain 28/0
+  z=   6000:  1681 chunks, 182/182 block types; iron_chain 0/58, chain 53/0
+  z=   8000:  1681 chunks, 159/156 block types; iron_chain 0/30, chain 23/0
+  z=  10000:  1681 chunks, 136/139 block types; 
+  z=  12000:  1681 chunks, 211/211 block types; iron_chain 0/64, chain 63/0
+  z=  14000:  1681 chunks, 162/165 block types; iron_chain 0/42, chain 35/0
+  z=  16000:  1681 chunks, 195/191 block types; iron_chain 0/37, chain 37/0, stripped_jungle_log 23/36
+  z=  18000:  1681 chunks, 172/172 block types; iron_chain 0/16, chain 16/0
+  z=  20000:  1681 chunks, 181/181 block types; chain 48/0, iron_chain 0/47
+  z=  22000:  1681 chunks, 185/184 block types; chain 24/0, iron_chain 0/23
+  z=  24000:   861 chunks, 188/188 block types; 
+  z=  25000:   794 chunks, 155/154 block types; iron_chain 0/15, chain 15/0, stripped_jungle_log 9/15
+
+flagged biomes: ['still_life:desert_wetlands']

@@ -138,10 +138,17 @@ git-ignored).
   spawn: surface biome identical in 100% of columns; highest point y=145 in both; land height
   percentiles equal within one block; tree cover 75.3% vs 75.8%; mean canopy height 19.9 vs 20.0.
   Individual trees stand in different places.
-- Not yet verified: any climate other than temperate (about 8 of 179 biomes appeared in the test
-  area), the in-game look, structures, joining with a client, C2ME.
-- Known side effect: 26.2 logs about 5,000 "unsafe terrain read" errors per 7,000 chunks, a new
-  diagnostic triggered by Still Life's wide tree groups. Generation completes.
+- Compared again at 18 latitudes from arctic to tropical (z -14000 to 24500 at x 1552, 30,233
+  chunks, 7.7 million columns, 40 surface biomes): surface biome identical in 99.9997% of columns;
+  mean heights per biome within 0.5 blocks; nothing reaches the sky in either world; both worlds
+  contain the same 376 block types apart from the renamed chain. Full report in
+  `spike/results/`. One possible small difference: stripped jungle logs occur in about 1.5 times
+  as many chunks in the port (51 vs 32 chunks), which may be chance.
+- Not yet verified: the remaining surface biomes (126 of 166 have not appeared in a
+  test area yet), the in-game look, structures, joining with a client, C2ME.
+- Known side effect: 26.2 logs an "unsafe terrain read" error for wide feature groups, a new
+  diagnostic. Generation completes, but the log grows fast (about 705,000 lines for 30,000
+  chunks), so the server needs a log filter before the real world is pre-generated.
 - Speed on the development machine without C2ME: about 26 chunks per second on forested land.
 
 ## Design
