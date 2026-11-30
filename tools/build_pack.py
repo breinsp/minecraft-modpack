@@ -202,7 +202,8 @@ def client():
     # drop files of ours that are no longer in the lock (only the jars and zips in managed folders)
     for d in set(KIND_DIR.values()):
         for n in os.listdir(os.path.join(out, d)):
-            if os.path.join(d, n) not in wanted and n.endswith((".jar", ".zip")):
+            # debugbridge.jar is the local development helper (tools/build_debugbridge.py); leave it alone
+            if os.path.join(d, n) not in wanted and n.endswith((".jar", ".zip")) and n != "debugbridge.jar":
                 os.remove(os.path.join(out, d, n))
     for rel, e in wanted.items():
         dest = os.path.join(out, rel)

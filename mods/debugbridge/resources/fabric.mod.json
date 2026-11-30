@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "debugbridge",
+  "version": "0.1.0",
+  "name": "Debug Bridge",
+  "description": "Development helper, client only: a local HTTP endpoint (127.0.0.1, token protected) for reading game state, taking screenshots, running commands and operating screens from outside the game. Not part of the player pack.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["stillwild.debugbridge.DebugBridge"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~26.2",
+    "fabric-api": "*"
+  }
+}
