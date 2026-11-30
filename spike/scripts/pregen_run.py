@@ -1,19 +1,24 @@
-"""Start a test server on a given level name, pre-generate a square with Chunky, stop the server.
-Usage: pregen_run.py <server_dir> <java_exe> <level_name> <log_file> <center_x> <center_z> <radius> [max_seconds]
-The server.properties level-name is restored afterwards.
+"""Start a test server on a given level name, pre-generate one or more squares with Chunky, stop it.
+Usage: pregen_run.py <server_dir> <java_exe> <level_name> <log_file> <radius> <centers> [max_seconds_per_center]
+  centers: "x:z,x:z,..."  (block coordinates)
+RCON port and password are read from the server's server.properties, so two servers with different
+ports can run at the same time. The level-name in server.properties is restored afterwards.
 """
 import sys, os, re, subprocess, time
 
-server, java, level, log, cx, cz, radius = sys.argv[1:8]
-max_s = float(sys.argv[8]) if len(sys.argv) > 8 else 900
+server, java, level, log, radius, centers = sys.argv[1:7]
+max_s = float(sys.argv[7]) if len(sys.argv) > 7 else 600
+centers = [tuple(c.split(":")) for c in centers.split(",")]
 here = os.path.dirname(os.path.abspath(__file__))
 props = os.path.join(server, "server.properties")
 original = open(props, encoding="utf-8").read()
+port = re.search(r"(?m)^rcon\.port=(\d+)", original).group(1)
+password = re.search(r"(?m)^rcon\.password=(.*)$", original).group(1).strip()
 open(props, "w", encoding="utf-8", newline="\n").write(re.sub(r"(?m)^level-name=.*$", f"level-name={level}", original))
 
 
 def rcon(*cmds):
-    r = subprocess.run([sys.executable, "-I", os.path.join(here, "rcon.py"), "25598", "spike-local-only", *cmds],
+    r = subprocess.run([sys.executable, "-I", os.path.join(here, "rcon.py"), port, password, *cmds],
                        capture_output=True, text=True)
     return r.stdout
 
@@ -33,23 +38,27 @@ try:
     else:
         proc.kill()
         sys.exit("server did not start in time")
-    print(f"server up after {time.time() - t0:.0f}s")
-    print(rcon(f"chunky center {cx} {cz}", f"chunky radius {radius}", "chunky start").strip().splitlines()[-1])
-    t1, seen, last = time.time(), False, ""
-    while time.time() - t1 < max_s:
-        lines = rcon("chunky progress").strip().splitlines()
-        last = lines[-1] if lines else ""
-        if "Processed" in last:
-            seen = True
-        elif seen or time.time() - t1 > 60:
-            break
-        time.sleep(10)
-    print(f"pregen ended after {time.time() - t1:.0f}s: {last[:160]}")
-    rcon("chunky cancel", "chunky confirm", "stop")
+    print(f"server up after {time.time() - t0:.0f}s", flush=True)
+    for cx, cz in centers:
+        rcon(f"chunky center {cx} {cz}", f"chunky radius {radius}", "chunky start")
+        t1, seen, last = time.time(), False, ""
+        while time.time() - t1 < max_s:
+            lines = rcon("chunky progress").strip().splitlines()
+            last = lines[-1] if lines else ""
+            if "Processed" in last:
+                seen = True
+            elif seen or time.time() - t1 > 45:
+                break
+            time.sleep(5)
+        else:
+            rcon("chunky cancel", "chunky confirm")
+            last = "TIMED OUT: " + last
+        print(f"center {cx},{cz}: {time.time() - t1:.0f}s  {last[:120]}", flush=True)
+    rcon("stop")
     try:
-        proc.wait(timeout=120)
+        proc.wait(timeout=180)
     except subprocess.TimeoutExpired:
         proc.kill()
-    print("server stopped")
+    print(f"server stopped, total {time.time() - t0:.0f}s", flush=True)
 finally:
     open(props, "w", encoding="utf-8", newline="\n").write(original)
