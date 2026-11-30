@@ -1,0 +1,73 @@
+# What goes into the pack. Slugs are Modrinth project slugs.
+# `python tools/build_pack.py resolve` turns this into pack/lock.json (exact versions and hashes);
+# `python tools/build_pack.py build` produces dist/ from the lock file.
+
+[pack]
+name = "Stillwild"
+version = "0.1.0"
+summary = "A quiet, wide wilderness: Lithosphere and Still Life terrain, Distant Horizons, shaders, ambience, light RPG."
+minecraft = "26.2"
+fabric_loader = "0.20.1"
+
+# Exact versions where the newest one is not wanted.
+[pins]
+lithosphere = "1.8.2+mod"   # the version Still Life 0.3 was written for
+
+[mods]
+# Needed on both the server and every client.
+both = [
+  "fabric-api",
+  "lithium",
+  "ferrite-core",
+  "distanthorizons",
+  # magic and combat
+  "spell-engine", "wizards", "paladins-and-priests", "rogues-and-warriors", "archers",
+  "runes", "jewelry", "skill-tree", "arsenal-rpg-series", "armory-rpg-series", "relics-rpg",
+  "village-taverns",
+  "better-combat", "combat-roll",
+  # creatures
+  "naturalist", "friends-and-foes", "variants-and-ventures", "mutant-monsters", "the-graveyard-fabric",
+  # exploration
+  "better-archeology", "waystones", "travelersbackpack", "lootr", "natures-compass", "explorers-compass",
+]
+
+# Server only: terrain, structures made of vanilla blocks, world tools.
+server = [
+  "lithostitched",
+  "lithosphere",
+  "chunky",
+  "sparsestructures",
+  "dungeons-and-taverns",
+  "towns-and-towers",
+  "structory",
+  "structory-towers",
+  "moogs-voyager-structures",
+  "explorify",
+  "villager-names-serilum",
+]
+
+# Client only: rendering, sound, particles, interface.
+client = [
+  "sodium", "iris", "immediatelyfast", "entityculling",
+  "continuity", "entity-model-features", "entitytexturefeatures",
+  "sound-physics-remastered", "ambientsounds", "presence-footsteps", "coolrain",
+  "particle-rain", "subtle-effects", "fallingleaves", "wakes", "visuality", "lambdynamiclights",
+  "xaeros-world-map", "shoulder-surfing-reloaded", "not-enough-animations", "first-person-model",
+  "modmenu", "rei",
+]
+
+[server]
+# Server mods that must NOT be present while the world is first created. They are delivered in
+# dist/server/add-after-world-creation/ and moved into mods/ afterwards (see the server README).
+# Distant Horizons makes world creation hang with this terrain; on an existing world it is fine.
+add_after_world_creation = ["distanthorizons"]
+
+[resourcepacks]
+# Enabled out of the box, in this order (later entries sit on top).
+enabled = ["fresh-animations", "fast-better-grass"]
+# Downloaded but left off: pick one PBR pack in-game after comparing.
+available = ["pixlli", "rotrblocks"]
+
+[shaders]
+default = "bliss-shader"
+available = ["complementary-unbound", "photon-shader"]

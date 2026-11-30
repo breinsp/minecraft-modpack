@@ -1,11 +1,11 @@
 """Convert the Still Life 0.3 data pack (Minecraft 1.21.5-1.21.8 format) to the 26.2 format.
 Private test only: Still Life is all-rights-reserved, the output must not be published.
 
-Usage: port_still_life.py <still_life_src> <out_dir> <lithosphere_unpacked> <vanilla_26.2_data_root>
+Usage: port_still_life.py <still_life_src> <out_dir> <lithosphere_unpacked>
 """
 import sys, json, os, shutil, glob
 
-src, out, litho, vanilla = sys.argv[1:5]
+src, out, litho = sys.argv[1:4]
 report = []
 
 
@@ -178,10 +178,10 @@ j = load(ns_file)
 drop_unknown_biomes(j["surface_rule"])
 save(ns_file, j)
 
-# wolf variants need baby textures since 26.1
+# wolf variants need baby textures since 26.1; vanilla names them like the adult ones plus "_baby"
 for f in glob.glob(os.path.join(out, "data", "minecraft", "wolf_variant", "*.json")):
-    w, v = load(f), load(os.path.join(vanilla, "data", "minecraft", "wolf_variant", os.path.basename(f)))
-    w.setdefault("baby_assets", v["baby_assets"])
+    w = load(f)
+    w.setdefault("baby_assets", {k: v + "_baby" for k, v in w["assets"].items()})
     save(f, w)
 
-print("\n".join(report))
+print(chr(10).join(report))

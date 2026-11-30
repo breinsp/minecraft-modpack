@@ -1,0 +1,1541 @@
+{
+ "pack": {
+  "name": "Stillwild",
+  "version": "0.1.0",
+  "summary": "A quiet, wide wilderness: Lithosphere and Still Life terrain, Distant Horizons, shaders, ambience, light RPG.",
+  "minecraft": "26.2",
+  "fabric_loader": "0.20.1"
+ },
+ "files": {
+  "ambientsounds": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "6.3.6",
+   "type": "release",
+   "published": "2026-06-22",
+   "filename": "AmbientSounds_FABRIC_v6.3.6_mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/fM515JnW/versions/jGlT0HRa/AmbientSounds_FABRIC_v6.3.6_mc26.2.jar",
+   "size": 84821411,
+   "sha1": "b4fa62c189907192933fae4853eeebeb6d57d836",
+   "sha512": "02163deeee68e4d7b884dd99efa90220ab3197616edbd305a6fabb0bf9b0ac61c74af97d1fa534155a71034736df2daa3cd384d207c964c7b78205a16b168e06",
+   "requires": [
+    "creativecore",
+    "fabric-api"
+   ]
+  },
+  "archers": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "3.1.3.003+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-29",
+   "filename": "archers-fabric-3.1.3.003+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/QgooUXAJ/versions/YeNcwLgu/archers-fabric-3.1.3.003%2B26.2.jar",
+   "size": 963965,
+   "sha1": "f33e2ceddb27b34a52b30a1e3b83772386e21acb",
+   "sha512": "9a7968fc8cf90ec7e50ae5f612cbb55061d1ca8e9ba0d5744ffc610547e681d7297c7c2cc01254639cfc2a3ff77f60f8ef1c346bfd408ad43f20fb100341b972",
+   "requires": [
+    "fabric-api",
+    "ranged-weapon-api",
+    "structure-pool-api",
+    "armor-model-api",
+    "spell-engine",
+    "bundle-api"
+   ]
+  },
+  "architectury-api": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "21.2.14+fabric",
+   "type": "release",
+   "published": "2026-11-24",
+   "filename": "architectury-fabric-21.2.14.jar",
+   "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/h0lxxX0G/architectury-fabric-21.2.14.jar",
+   "size": 654032,
+   "sha1": "1a054becf6d01d7e1957e760e04189bbd99b41ab",
+   "sha512": "e9ad3c506d032d4f02573e687e744152d5b0a0fb2ae28e0ab4f603bd6fe5e07a74685f4d091654080643bad391f2656e332ad173670423c0da7377516ae82eb0",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "armor-model-api": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "1.1.2+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-20",
+   "filename": "armor_model_api-fabric-1.1.2+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/onz2NN2n/versions/v25Jo0f4/armor_model_api-fabric-1.1.2%2B26.2.jar",
+   "size": 100413,
+   "sha1": "6013654db02bfc61e9b2b506ec7e8ffba522b094",
+   "sha512": "c2b0d1080a55003d68649bfd8fc3f8f3cd99a1d48e8efc0750ae9d1d11c1d97fc18d3c5338dc1be19fa49296bb4998c3f5470d5ec73cbcb448f769f7ad56595f",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "armory-rpg-series": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.5.3.003+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-29",
+   "filename": "armory-fabric-1.5.3.003+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/PJvJUdGw/versions/z8StHIQZ/armory-fabric-1.5.3.003%2B26.2.jar",
+   "size": 694516,
+   "sha1": "9d5a81dd2480054585e7243ac83034d4b15706bf",
+   "sha512": "951f085582a54c6bf798f1842ed65168abf7d7da75922ee4637e386e030e67bbe3e51493aa1b23a14206444a247f84dcec33f424188dbbe6a85350718803de4c",
+   "requires": [
+    "spell-engine",
+    "armor-model-api",
+    "fabric-api",
+    "ranged-weapon-api"
+   ]
+  },
+  "arsenal-rpg-series": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.5.1+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-05",
+   "filename": "arsenal-fabric-1.5.1+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/LiP9Q3KV/versions/RLUAJaXX/arsenal-fabric-1.5.1%2B26.2.jar",
+   "size": 1209707,
+   "sha1": "0ccd2554865e006ad794d13298f18700be84f165",
+   "sha512": "ab89d211a4d88b49c2ce84b5308fbee7d81d31d1af9e0bbc095ef21b812f4e064ef3a57ad9061a305fd5786df7b8084de6f83cee8d55ccf9e4dc311226b99f70",
+   "requires": [
+    "fabric-api",
+    "spell-engine",
+    "ranged-weapon-api"
+   ]
+  },
+  "balm": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "26.2.0.9+fabric-26.2",
+   "type": "release",
+   "published": "2026-09-25",
+   "filename": "balm-fabric-26.2-26.2.0.9.jar",
+   "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/qLWYe5p7/balm-fabric-26.2-26.2.0.9.jar",
+   "size": 1196564,
+   "sha1": "f46d8bc124a9e89d86ec14e8b8e8c6a0ab09e474",
+   "sha512": "a558ef7b432faf31e4dd35339d8d2b330343c0c84715ed3890eb1c2df5b7914c6f0beae919c8fc33ba8c2bbf6da4fb98c452c8efc5d90338d3051af70e4513a8",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "better-archeology": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "26.2.x-1.3.9",
+   "type": "release",
+   "published": "2026-10-08",
+   "filename": "betterarcheology-fabric-26.2-1.3.9.jar",
+   "url": "https://cdn.modrinth.com/data/zCh7omyG/versions/hXLeE6KF/betterarcheology-fabric-26.2-1.3.9.jar",
+   "size": 3116311,
+   "sha1": "8b5251dd43d1413fb7fca883fd017b4b6f888470",
+   "sha512": "f70ca714b7316c839c801c210aab82f3e173637bc358edaa21a125b5e39e44ef176899a63bcbe13e00af0adf4a9ea91a85c7f6e7ac6bf5fbd8ec1c380fe98911",
+   "requires": [
+    "resourceful-config",
+    "architectury-api",
+    "fabric-api"
+   ]
+  },
+  "better-combat": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "3.2.2+26.2-fabric",
+   "type": "release",
+   "published": "2026-07-22",
+   "filename": "bettercombat-fabric-3.2.2+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/enlZuzkJ/bettercombat-fabric-3.2.2%2B26.2.jar",
+   "size": 930628,
+   "sha1": "acd115d5a92ceee785f4d08d39d0a0374754e7e5",
+   "sha512": "057f7bbf52d87dc6ee41a8cf9d5a5634aafcff8b6fd94e4f797fb54c1926f90f027aede9800cc1ea0200d1c3e8a8e5da9f1368fb650ead2ef94ebf3336af61b7",
+   "requires": [
+    "cloth-config",
+    "player-animation-library",
+    "fabric-api"
+   ]
+  },
+  "bliss-shader": {
+   "kind": "shader",
+   "side": "client",
+   "role": "default",
+   "version": "2.1.2",
+   "type": "release",
+   "published": "2025-11-23",
+   "filename": "Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip",
+   "url": "https://cdn.modrinth.com/data/ZvMtQlho/versions/kC2Y8q1P/Bliss_v2.1.2_%28Chocapic13_Shaders_edit%29.zip",
+   "size": 1791406,
+   "sha1": "ded6c8a98305f8aff90ef781e7585b33b8452cfd",
+   "sha512": "dafc60be4980ec40f40edc0f2625cb0976f3c9ce5ed86383146a120480826bb1de70ef5e38b7f1437294ed4d38c6ef3c82ebef0ae4e00b8cee165788c9c18280",
+   "requires": []
+  },
+  "bundle-api": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "4.0.0+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-05",
+   "filename": "bundle-api-fabric-4.0.0+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/n8QN6Z1a/versions/8aMCMFS1/bundle-api-fabric-4.0.0%2B26.2.jar",
+   "size": 109887,
+   "sha1": "c1271e9dff2a66f6bbf5157e1e0e10514b6c4446",
+   "sha512": "21cba0463a97c65c9d54b4d120acb04cb283bf8a23561af469565c9a57796279b4ffe580277599d72497ce00e3e5b55e6948cc762992a3f1366a773438632c5a",
+   "requires": []
+  },
+  "chunky": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "1.5.66",
+   "type": "release",
+   "published": "2026-11-04",
+   "filename": "Chunky-Fabric-1.5.66.jar",
+   "url": "https://cdn.modrinth.com/data/fALzjamp/versions/86FKD9qx/Chunky-Fabric-1.5.66.jar",
+   "size": 442176,
+   "sha1": "f78eca46c3882ee637d3ba3982da217776f55fc7",
+   "sha512": "6f0323daa69d61bd3b3fbe9d8b713664d9b7c69182183f8dcff6362b43783639778a96e32215dbfd329588f06b60a5d93656dbb1d391c660db203482aa972d5e",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "cloth-config": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "26.2.155+fabric",
+   "type": "release",
+   "published": "2026-06-18",
+   "filename": "cloth-config-26.2.155.jar",
+   "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/Nv3xnWXd/cloth-config-26.2.155.jar",
+   "size": 1135186,
+   "sha1": "babcf16dbd15e09d326e21ffe85ab3f7d843ef9e",
+   "sha512": "37b1e402f0df5a383656e21a38ee18cdd15cb4ba3fb62fbeba82ef4b959a4479fc32718ac0d9d154a7d9104c5f7315bfa67dbeced0b8ff240b8039d4848d5df1",
+   "requires": []
+  },
+  "collective": {
+   "kind": "mod",
+   "side": "server",
+   "role": "dependency",
+   "version": "26.2.0-8.67-fabric+forge+neo",
+   "type": "release",
+   "published": "2026-10-26",
+   "filename": "collective-26.2.0-8.67.jar",
+   "url": "https://cdn.modrinth.com/data/e0M1UDsY/versions/RlwQ4RGd/collective-26.2.0-8.67.jar",
+   "size": 1333274,
+   "sha1": "10fa02f71c89845d62cb9adc73c0bb641a46eae3",
+   "sha512": "933fdf01efed0b2652dcd69d2606201909f349ffae9b05b4df9cec1fae3ed4009f1811d666acc71a3626bd7ea2908cd5be8735b65616940d6ddb64dab554e53a",
+   "requires": []
+  },
+  "combat-roll": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "3.0.1+26.2-fabric",
+   "type": "release",
+   "published": "2026-07-18",
+   "filename": "combat_roll-fabric-3.0.1+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/wGKYL7st/versions/kI7j1OlP/combat_roll-fabric-3.0.1%2B26.2.jar",
+   "size": 203656,
+   "sha1": "0eed2636e0b7d82e8c651bc7240f7bf00887fcc5",
+   "sha512": "563616598628a47cd2cedc6b26ffcc37c4bbd5ffc068c3e62281dc0ccd740967d869bc0e2014b6bb714df8512ef665b12dd78bfc2177d2c93ad071e35561bf38",
+   "requires": [
+    "player-animation-library",
+    "fabric-api",
+    "cloth-config"
+   ]
+  },
+  "complementary-unbound": {
+   "kind": "shader",
+   "side": "client",
+   "role": "available",
+   "version": "r5.10",
+   "type": "release",
+   "published": "2026-11-18",
+   "filename": "ComplementaryUnbound_r5.10.zip",
+   "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/QJiYQisE/ComplementaryUnbound_r5.10.zip",
+   "size": 567391,
+   "sha1": "7a9a6b667b89d6b442837c5c367cd6cc8356b400",
+   "sha512": "bccfca6b07ea4c75b3d7c8bfb875de54ecb3ce4416c960194974d887b65c2aebc9ebd2f6911356bdcb2b0f8740ce70adbf2fdf2e39698616c194104400f70e62",
+   "requires": []
+  },
+  "continuity": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "3.0.1+26.2",
+   "type": "release",
+   "published": "2026-06-16",
+   "filename": "continuity-3.0.1+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/1IjD5062/versions/mgUN5Xz2/continuity-3.0.1%2B26.2.jar",
+   "size": 1040013,
+   "sha1": "8fa8bc108e84158b0828a4aa59bf906d31676eec",
+   "sha512": "3436b39fcdddce87f8eda0f35095067477636df2667195df3cb8eae2d002d3ff8ac44de97332668ee50e13ad91be5c532cbc6121878f1e6c904c98c1c9c67c0b",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "coolrain": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "1.4.0-26.2",
+   "type": "release",
+   "published": "2026-06-20",
+   "filename": "coolrain-1.4.0-26.2.jar",
+   "url": "https://cdn.modrinth.com/data/iDyqnQLT/versions/zc88gNk3/coolrain-1.4.0-26.2.jar",
+   "size": 4139861,
+   "sha1": "afa1d97a1b942148b300ce8f1e668cd357bdebb6",
+   "sha512": "02c709c3a6983f38cc5b4fca92b238ebf61c5f5c1c4ae86458905f8e2d2e7064a83786db22d8fb97162ecf3e0646d896e4d6060f77f6356427bb44e17a97f6c5",
+   "requires": []
+  },
+  "creativecore": {
+   "kind": "mod",
+   "side": "client",
+   "role": "dependency",
+   "version": "2.14.16",
+   "type": "release",
+   "published": "2026-06-22",
+   "filename": "CreativeCore_FABRIC_v2.14.16_mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/SI6rsPDj/CreativeCore_FABRIC_v2.14.16_mc26.2.jar",
+   "size": 1396350,
+   "sha1": "c9189bb8b0f760d3b84e73b77cf81ca809399c3d",
+   "sha512": "627a0821c5d833a5bc2fe8dee7c00ef67a6e6c69ddddeed5049c70883597956181778c30c143e1fcd201939c47b806de6a5aeee65b024342c0ff1a094db59a33",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "cristel-lib": {
+   "kind": "mod",
+   "side": "server",
+   "role": "dependency",
+   "version": "fabric-26.2-3.1.13",
+   "type": "release",
+   "published": "2026-09-19",
+   "filename": "cristellib-fabric-26.2-3.1.13.jar",
+   "url": "https://cdn.modrinth.com/data/cl223EMc/versions/6cKPC8Up/cristellib-fabric-26.2-3.1.13.jar",
+   "size": 588321,
+   "sha1": "e8f96d2d6d62a00a375c4f82eea7a310d22ac268",
+   "sha512": "15444c2166b7504cf88af4f15bc831dbc056d2cdbe7d5ae4c6d1980179ea70ddfbe5d3ce2cd1615a14741f7fe5d5ab7fff41dd26b78e3ef89866b28416ce895c",
+   "requires": [
+    "cloth-config",
+    "fabric-api"
+   ]
+  },
+  "critical-strike": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "1.0.6+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-12",
+   "filename": "critical_strike-fabric-1.0.6+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/ilvNBzFn/versions/eozhJvBr/critical_strike-fabric-1.0.6%2B26.2.jar",
+   "size": 157427,
+   "sha1": "5d1a5944a99b3e6a0447e406bd16ac69bc0e58b9",
+   "sha512": "e3441d2a5fe61693578e589dc22b4209677004a0affe248268f5a8a8b5503c1ff01dae201b8ca49ffaa760194c50952aa5fe2a3068d1919e7a0f6f8ad13099ef",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "distanthorizons": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "3.3.3-26.2",
+   "type": "release",
+   "published": "2026-09-29",
+   "filename": "DistantHorizons-3.3.3-26.2-fabric-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/aAow4a9f/DistantHorizons-3.3.3-26.2-fabric-neoforge.jar",
+   "size": 27766022,
+   "sha1": "22fa56cc57d6ed045ef3c4a3758ea5207ca5bcff",
+   "sha512": "cc0e5e13b7af9a1b7e3319f9328825cff5a6e4169649231a7acae44e1362034028cfb904e023e417063cf033ef2d7c481f1f0cfff60947dd32842eb529614959",
+   "requires": []
+  },
+  "dungeons-and-taverns": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "5.3.2+mod",
+   "type": "release",
+   "published": "2026-08-31",
+   "filename": "dungeons-and-taverns-5.3.2.jar",
+   "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/y9AUViOD/dungeons-and-taverns-5.3.2.jar",
+   "size": 39642964,
+   "sha1": "11d740c9d0b8c5917626531608af79e295521837",
+   "sha512": "af734c31a45cb7c7cc6630d4b258b588aade4ecc6db72d443d5f4d8151ffb2c7b6edfc8fbbe4cdbc6e85d41018bb54661cf9f1dba6226cccf3e18b1de3888703",
+   "requires": []
+  },
+  "entity-model-features": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "3.3.15-fabric-26.2",
+   "type": "release",
+   "published": "2026-11-29",
+   "filename": "entity_model_features-3.3.15-26.2-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/pMu48nD7/entity_model_features-3.3.15-26.2-fabric.jar",
+   "size": 677878,
+   "sha1": "bd10c19cb92de1aa6fb9746d16333c20d0904906",
+   "sha512": "0ee2f87cb667bc6818ac577329416f662b5b38042166019686b9007583a18608afce2360a563852d3206caf34239b979d180faecc80aa9774dabc378ef210249",
+   "requires": [
+    "entitytexturefeatures"
+   ]
+  },
+  "entityculling": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "1.12.2",
+   "type": "release",
+   "published": "2026-11-22",
+   "filename": "entityculling-fabric-1.12.2-mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/M8qoBSI5/entityculling-fabric-1.12.2-mc26.2.jar",
+   "size": 1522911,
+   "sha1": "4dc4395072d3f0b239c918ec20949ef443a97439",
+   "sha512": "0b405a6913345e609b299b4b7f11c2835842f8447a6b756632b53cd9634b0294313136067e1dff811b2ceac64d88d44668d84b951fd24ac7a2477bfa23844b38",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "entitytexturefeatures": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "7.2.8-fabric-26.2",
+   "type": "release",
+   "published": "2026-11-29",
+   "filename": "entity_texture_features-7.2.8-26.2-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/mr5gWaLL/entity_texture_features-7.2.8-26.2-fabric.jar",
+   "size": 807030,
+   "sha1": "98eb43400db6e8aab794a86cc6219be6f979d3c9",
+   "sha512": "25e203801d482488919ffcce84c9ef5fcad5516f7ea537e8e17927f8b4c435505e309352cc4ebdea388607dea13b6cee5b7e15eaa79acdce537357f567d3b1d3",
+   "requires": []
+  },
+  "explorers-compass": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "26.2-2.5.1-fabric",
+   "type": "release",
+   "published": "2026-06-17",
+   "filename": "ExplorersCompass-26.2-2.5.1-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/RV1qfVQ8/versions/z6auypou/ExplorersCompass-26.2-2.5.1-fabric.jar",
+   "size": 176869,
+   "sha1": "1cfd8ac4c5e86e8a7ef4259057616d0c99ce9827",
+   "sha512": "f8f4c9a55ba2678e908352c17368272b26bbf159c78dd94bf799feb4d51f9c3cb8c201cd69ff8bf079f509acdb9ab9e19e9aaa4275e4ce4d881084ed8e6ebd77",
+   "requires": []
+  },
+  "explorify": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "v1.6.6",
+   "type": "release",
+   "published": "2026-11-08",
+   "filename": "Explorify v1.6.6.mod.jar",
+   "url": "https://cdn.modrinth.com/data/HSfsxuTo/versions/oyrAnNG8/Explorify%20v1.6.6.mod.jar",
+   "size": 775401,
+   "sha1": "d7b21626ad33d898536634764cec6c9a8cd55063",
+   "sha512": "d4368c83b493c6fcf9b489cd91b4d1e468d695d099d9df3845a6fcee07ef58dc35074557d0108627b98c9941b1e6a6c0bcdbbcd121e8915514a21b91e9d38530",
+   "requires": []
+  },
+  "fabric-api": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "0.161.0+26.2",
+   "type": "release",
+   "published": "2026-09-18",
+   "filename": "fabric-api-0.161.0+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/ewUK83HI/fabric-api-0.161.0%2B26.2.jar",
+   "size": 2566123,
+   "sha1": "332da34ebb72171e603a0c538de17f4c54ea9e29",
+   "sha512": "2502fa5ade78e9a120b3747bc1a9a2167d6671743bea45bf115d3174c94121aeda87c549446d1a604a9c11fb828de17a551e3514ce42f3e93069dd14bdaee55b",
+   "requires": []
+  },
+  "fabric-language-kotlin": {
+   "kind": "mod",
+   "side": "client",
+   "role": "dependency",
+   "version": "1.14.2+kotlin.2.4.21",
+   "type": "release",
+   "published": "2026-10-09",
+   "filename": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+   "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/SKW1BTL3/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar",
+   "size": 8142878,
+   "sha1": "f1d4ab6ecd54d9782521333a87eb50724ecb03e0",
+   "sha512": "7fb475c4a7e7bdf8d0aca4b5798a58a354c51443d5b1fbde3e8cf34dfbf7191ef4238b5f07d08ec9490ec180b371624523326c3ad45d4ed2b2be541de9407e5d",
+   "requires": []
+  },
+  "fallingleaves": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "2.0.7+26.1",
+   "type": "release",
+   "published": "2026-06-01",
+   "filename": "fallingleaves-2.0.7+26.1.jar",
+   "url": "https://cdn.modrinth.com/data/WhbRG4iK/versions/JYRSvzQW/fallingleaves-2.0.7%2B26.1.jar",
+   "size": 182516,
+   "sha1": "2e2c25af73998b29e6ae87da427c34aa9d01a4cb",
+   "sha512": "59be059bb0a1c3b60ec244368bd4c092d8877ffaeb9eaf20af1b97ea4f8519d33aaeae8e5c6baaf19ab92d3b75d838b865ce249ead43e46ac29de9bf6a698b69",
+   "requires": [
+    "cloth-config",
+    "fabric-api"
+   ]
+  },
+  "fast-better-grass": {
+   "kind": "resourcepack",
+   "side": "client",
+   "role": "enabled",
+   "version": "26.2",
+   "type": "release",
+   "published": "2026-06-16",
+   "filename": "Fast Better Grass.zip",
+   "url": "https://cdn.modrinth.com/data/dspVZXKP/versions/U9zNcnWW/Fast%20Better%20Grass.zip",
+   "size": 10928,
+   "sha1": "3a344f8e36a2e748f11dce1c246b5c6ce91141f1",
+   "sha512": "cc3641e82595f3e72f3075e7c5647fa4d65188c1d9e498be42e8169a03ccd71907fcb625d5ad51a9e8aabcd41e2ab56ec1e4f3be19dfdadff6c06c7736ae915c",
+   "requires": []
+  },
+  "ferrite-core": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "9.0.0-fabric",
+   "type": "release",
+   "published": "2026-03-24",
+   "filename": "ferritecore-9.0.0-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
+   "size": 72677,
+   "sha1": "eac76ff0f3753422c61b2c44487d0d195d88d4bc",
+   "sha512": "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584",
+   "requires": []
+  },
+  "first-person-model": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "2.7.3",
+   "type": "release",
+   "published": "2026-09-27",
+   "filename": "firstperson-fabric-2.7.3-mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/H5XMjpHi/versions/f4rPoQxS/firstperson-fabric-2.7.3-mc26.2.jar",
+   "size": 1526783,
+   "sha1": "9a5f7f95c274ce2aa110cf19297426d63955b561",
+   "sha512": "ce2d3df367b431eb0db33c64c95dc281581ad51d15f4776f7b1d0076588eb001dd087b535006dc6c3b8dbf57ba79d2952fb3a0811d35a9ec776b012c958b6052",
+   "requires": [
+    "not-enough-animations",
+    "fabric-api"
+   ]
+  },
+  "forge-config-api-port": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "26.2.1",
+   "type": "release",
+   "published": "2026-06-21",
+   "filename": "ForgeConfigAPIPort-v26.2.1-mc26.2.x-Fabric.jar",
+   "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/rSd3GiG8/ForgeConfigAPIPort-v26.2.1-mc26.2.x-Fabric.jar",
+   "size": 609550,
+   "sha1": "a4083de0d8e0c19b993d21f7a576216efb5ceb23",
+   "sha512": "948b8d83de61a11aad2fc0bb0744a8b4848c9b2f0663c9aa015389d9560b3fa78518e609c44ec90278de0e159a92ebd721ccbdebb453aa455c353e5cd19413bf",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "fresh-animations": {
+   "kind": "resourcepack",
+   "side": "client",
+   "role": "enabled",
+   "version": "1.11.2",
+   "type": "release",
+   "published": "2026-11-01",
+   "filename": "FreshAnimations_v1.11.2_26.1+.zip",
+   "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip",
+   "size": 778725,
+   "sha1": "8176a3c13963aac2adc1f12214ceabfc45127ab2",
+   "sha512": "c0a529479b9e43465d8b5c5f939711fded92d92fd26053b75fcbe0560046e23655f2d429d108b286cbfceb0470960b5a519ac2311ab108899b7529b76a9e9e30",
+   "requires": []
+  },
+  "friends-and-foes": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "fabric-5.0.6+mc26.2",
+   "type": "release",
+   "published": "2026-11-30",
+   "filename": "friendsandfoes-fabric-5.0.6+mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/POQ2i9zu/versions/QRU7KnqT/friendsandfoes-fabric-5.0.6%2Bmc26.2.jar",
+   "size": 4408188,
+   "sha1": "1a914ad956faf2fe08c9423621d5a82702647f9d",
+   "sha512": "3753122bc7459d5ed0aed4dc39e401ab7f43678764dfec056959bf4a2a8d95f80dc590f7ca4914716c0ddeb5cc8ab1d457158d57c3a66e0e28cc0eb8a17d21d6",
+   "requires": [
+    "fabric-api",
+    "resourceful-lib"
+   ]
+  },
+  "fzzy-config": {
+   "kind": "mod",
+   "side": "client",
+   "role": "dependency",
+   "version": "0.7.7+26.2",
+   "type": "release",
+   "published": "2026-09-15",
+   "filename": "fzzy_config-0.7.7+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/tZ4vc79R/fzzy_config-0.7.7%2B26.2.jar",
+   "size": 2395514,
+   "sha1": "0edaa24407199f73895550a027455df6012c368b",
+   "sha512": "fb8f7f838eaf469e5e545132f264a9f6cdc36bb99a4a7e1ce77f9915a2aa7b7e630692103169a64f55dbe5e5c9a224e0b026a98a027c6c13a819727ef2dde57e",
+   "requires": [
+    "fabric-api",
+    "fabric-language-kotlin"
+   ]
+  },
+  "geckolib": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "5.5.8",
+   "type": "release",
+   "published": "2026-11-23",
+   "filename": "geckolib-fabric-26.2-5.5.8.jar",
+   "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/615kmd6B/geckolib-fabric-26.2-5.5.8.jar",
+   "size": 1185008,
+   "sha1": "fdd9b7b8657a67c7799011a7e5558bf4f99e261b",
+   "sha512": "bc1e164e01711d4560e2d4125e7758b614180a867b0d19a01a5b239fa2f8c14f9c2565043aea7ebb87d58b3fdba42c45ef5c5913886050566836b7e40b942b6d",
+   "requires": []
+  },
+  "immediatelyfast": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "1.16.5+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-16",
+   "filename": "ImmediatelyFast-Fabric-1.16.5+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/pMWERcSu/ImmediatelyFast-Fabric-1.16.5%2B26.2.jar",
+   "size": 100500,
+   "sha1": "0286260261591fe77ba0d332d5d5a2d2e868c2c6",
+   "sha512": "5836b089072c0fd796613d42c3bd01c7e401b6ad53de80328bb9d74d585de9be0ff0cfc4d6ffa1ed41008750573b0525eff8c064162a2f724ad16817a8fdaf22",
+   "requires": []
+  },
+  "iris": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "1.11.4+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-13",
+   "filename": "iris-fabric-1.11.4+mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/gxZWWnKH/iris-fabric-1.11.4%2Bmc26.2.jar",
+   "size": 2821616,
+   "sha1": "bd0b24731a94b8fe164531e6345718d30ab08ed2",
+   "sha512": "dee955580976aebc92373f5c2d88398ad1019b043c6254a41fe7ab8a6ca3a5ff29d58df2b22ec43a31198beb769e814658eef06fbf980066a2e2c216eeafd32a",
+   "requires": [
+    "sodium"
+   ]
+  },
+  "jewelry": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "2.5.1+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-29",
+   "filename": "jewelry-fabric-2.5.1+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/sNJAIjUm/versions/7Uhj05Kr/jewelry-fabric-2.5.1%2B26.2.jar",
+   "size": 677299,
+   "sha1": "08d3ffe1aeaa86bce3a1879b090ea181c838dd3c",
+   "sha512": "e57acc4255327b7a3be689ffd842a86275c34abf0c30ceae59184440913b4c8b16a40da7ad4bf69693a51b32f105cc776be29b8882419b8f1c27bd61f228ee0a",
+   "requires": [
+    "spell-power",
+    "fabric-api",
+    "trinkets-updated",
+    "structure-pool-api",
+    "ranged-weapon-api"
+   ]
+  },
+  "lambdynamiclights": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "4.12.4+26.2",
+   "type": "release",
+   "published": "2026-08-31",
+   "filename": "lambdynamiclights-4.12.4+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/XVsaQXSm/lambdynamiclights-4.12.4%2B26.2.jar",
+   "size": 1344429,
+   "sha1": "c842011792dbaf95bb6243df1ad7f39c576f944d",
+   "sha512": "1e7c2abf18f4364cc8802c3ce21f9cbadd62074c1cf9829c025fe0d8dd04b6c7b47ca8fe6783b2399939fda0e40001d43dd82b6bced43546e9c26622ef3708c2",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "lithium": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "mc26.2-0.25.3-fabric",
+   "type": "release",
+   "published": "2026-07-29",
+   "filename": "lithium-fabric-0.25.3+mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/f7vZ0VWU/lithium-fabric-0.25.3%2Bmc26.2.jar",
+   "size": 912850,
+   "sha1": "435ad0289209bb72195e7a423756a03f5dfa5a9a",
+   "sha512": "148b638f3c6229fbaf487120a2344a0af5e411a5aa6533d5db9d75da0a8c0d8304f63eb4cca13f4d03b2c9b4c23d559dd74c1d832422ef8a3087bd005e62a8bd",
+   "requires": []
+  },
+  "lithosphere": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "1.8.2+mod",
+   "type": "release",
+   "published": "2026-08-28",
+   "filename": "lithosphere-1.8.2.jar",
+   "url": "https://cdn.modrinth.com/data/iv9jp2k9/versions/aatZx6pq/lithosphere-1.8.2.jar",
+   "size": 984074,
+   "sha1": "1a81d09d9ab376f80b77619a8ed7d2439cc3890d",
+   "sha512": "a921f44c23ad32b3d295efa5e91425b06940cfec51cfb0263a288de889a1c09439f631dbed01c3d2ffeb6d56f1c52ebc1d5d8418e280330c36bf43773535f143",
+   "requires": []
+  },
+  "lithostitched": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "1.8.0-fabric-26.2",
+   "type": "release",
+   "published": "2026-09-22",
+   "filename": "lithostitched-1.8.0-fabric-26.2.jar",
+   "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/sGGUpIGT/lithostitched-1.8.0-fabric-26.2.jar",
+   "size": 1022295,
+   "sha1": "9de54ca37ead8701e533a1b6ae17c529a5322d0b",
+   "sha512": "a1736f1fa4b94ee7eae38ee13f0625f1128523f330e9972ca2f1be3186cf7b8cc4d8003d1d5f4fee7cb186a97723b3bce8e4e3587f92e5ca64fc8b0b9830e4e2",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "lootr": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.24.41.124",
+   "type": "release",
+   "published": "2026-09-28",
+   "filename": "lootr-fabric-26.2-1.24.41.124.jar",
+   "url": "https://cdn.modrinth.com/data/EltpO5cN/versions/HegkPUoM/lootr-fabric-26.2-1.24.41.124.jar",
+   "size": 1584138,
+   "sha1": "f1879274e67392f74e4a34b2bce5cce957deb6c3",
+   "sha512": "fa6b025000f2d876faa97dc548a2132ae3e1b1a7362d4e45c9d0cc4fa3e6668df75b1c7c32695d442cb9cb7859036331bffe92fe4d60161dbf816f4340a8754b",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "modmenu": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "20.0.4",
+   "type": "release",
+   "published": "2026-11-30",
+   "filename": "modmenu-20.0.4.jar",
+   "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/6Y7arWuG/modmenu-20.0.4.jar",
+   "size": 858881,
+   "sha1": "b61cf1b1308149a4d5c220ac6854210a415a05c4",
+   "sha512": "00bb958327190bc82955491e1df1b92ba09c67c79805ef6fd3244f3fdb79570c6110476cf2b916fe44ddb67fae845b31227110059ea24f8acc6e53df9992ccb0",
+   "requires": [
+    "fabric-api",
+    "placeholder-api"
+   ]
+  },
+  "moogs-structure-lib": {
+   "kind": "mod",
+   "side": "server",
+   "role": "dependency",
+   "version": "3.4.2-fabric-26.2",
+   "type": "release",
+   "published": "2026-10-03",
+   "filename": "MoogsStructureLib-fabric-26.2-3.4.2.jar",
+   "url": "https://cdn.modrinth.com/data/1oUDhxuy/versions/KOfVwVft/MoogsStructureLib-fabric-26.2-3.4.2.jar",
+   "size": 1092285,
+   "sha1": "1e1fa7f007569d8966f44b472af8fcf304a79964",
+   "sha512": "5f986230f99b3554f3b1f31e7b58a90ccde984e25ba7c64a931cdf5fe1801b41081b8e42f6a49149d3c868f304be5a8a3bd2b466d7ba0e7fa3b2408fc778be89",
+   "requires": []
+  },
+  "moogs-voyager-structures": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "5.1.3",
+   "type": "release",
+   "published": "2026-09-25",
+   "filename": "MoogsVoyagerStructures-universal-1.21-5.1.3.jar",
+   "url": "https://cdn.modrinth.com/data/OQAgZMH1/versions/PiFoSPXI/MoogsVoyagerStructures-universal-1.21-5.1.3.jar",
+   "size": 2234287,
+   "sha1": "6759fa57891f731e54f865c13ffa0601a829b76a",
+   "sha512": "80e9e4a6543e8fc7d24d7e1fb4d4245d1d30f9aaf02ae2ba1098956106bea411a4502ce1d4b8fa97b935c9421a0eebf42226a46c8172cbbf621cc8ca16a50457",
+   "requires": [
+    "moogs-structure-lib"
+   ]
+  },
+  "mutant-monsters": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "26.2.2",
+   "type": "release",
+   "published": "2026-08-31",
+   "filename": "MutantMonsters-v26.2.2-mc26.2.x-Fabric.jar",
+   "url": "https://cdn.modrinth.com/data/derP0ten/versions/mFqyzWcy/MutantMonsters-v26.2.2-mc26.2.x-Fabric.jar",
+   "size": 1367834,
+   "sha1": "cb05d50ee59b4536d31166e14e413b3bcb85b1e4",
+   "sha512": "b8f142a1a924bedb01960ebe4918897e077e77fb741e4c53a8032e8ccd099d2dbe844b04753b725b4d6760e5cd92fa5957de413100bd2e5370cf53633ca61da6",
+   "requires": [
+    "forge-config-api-port",
+    "puzzles-lib",
+    "fabric-api"
+   ]
+  },
+  "naturalist": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "2.0.7+26.2-fabric",
+   "type": "release",
+   "published": "2026-10-21",
+   "filename": "naturalist-2.0.7-fabric-26.2.jar",
+   "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/oWpVJeBG/naturalist-2.0.7-fabric-26.2.jar",
+   "size": 11406867,
+   "sha1": "4071295cd3fa39b10d084bc6237a22122f8afdc9",
+   "sha512": "cb500a0ce90c9bc4585062ba33b6681db49c25bf8faedb9984e21b9b62104e602891c895ad2a25be2cad85ef090b97bf58d37bd2aadef9b76c4b096b3fb2dd15",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "natures-compass": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "26.2-2.5.1-fabric",
+   "type": "release",
+   "published": "2026-06-17",
+   "filename": "NaturesCompass-26.2-2.5.1-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/fPetb5Kh/versions/1X6iEfOy/NaturesCompass-26.2-2.5.1-fabric.jar",
+   "size": 232686,
+   "sha1": "71f34b90c64cdc25fb24274dd094a7f95549313b",
+   "sha512": "3e596e8cf29f28d2fb827fd8cd1272c7914334f55779f1dcc19df2651dba28a593e2b5178852a55e5114b02e93c276a3b09282d9c174e5e7191ea2c4fc5370f7",
+   "requires": []
+  },
+  "not-enough-animations": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "1.12.7",
+   "type": "release",
+   "published": "2026-11-01",
+   "filename": "notenoughanimations-fabric-1.12.7-mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/PtkLygDD/notenoughanimations-fabric-1.12.7-mc26.2.jar",
+   "size": 1867051,
+   "sha1": "d7769138a91c9d8a9437457539c1acd3b334787f",
+   "sha512": "47b7dd513c8388d4cca24571582b64a6a1c73bdefa52155e16dcee3e3a7252c126c8220831ee49084b26150df7bae4b3b08b3da985dd240eb4bd6feec1db3b9f",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "paladins-and-priests": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "3.1.3.003+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-29",
+   "filename": "paladins-fabric-3.1.3.003+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/FxXkHaLe/versions/efOiZaIv/paladins-fabric-3.1.3.003%2B26.2.jar",
+   "size": 3138662,
+   "sha1": "1ea01519868ee3ea8b1037d4992e0e7b09ac23b1",
+   "sha512": "237dc9e2cbcb28c4a1b02a73a14afd5b062ec23dce486b18d3f391d3cbc2cc9e760cff226efef1a267b6cc5f4b2c1ced3276c3912a1bd3e8d78e36eb540f8dca",
+   "requires": [
+    "runes",
+    "armor-model-api",
+    "structure-pool-api",
+    "spell-engine",
+    "fabric-api"
+   ]
+  },
+  "particle-rain": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "v4.0.4+26.2-fabric",
+   "type": "release",
+   "published": "2026-11-19",
+   "filename": "particlerain-4.0.4+26.2-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/nrikgvxm/versions/lqhJvBjN/particlerain-4.0.4%2B26.2-fabric.jar",
+   "size": 631022,
+   "sha1": "53c122fcfcabafd7b0104560a2f340e7ddd51653",
+   "sha512": "d8a25229a94aaf624d8ffa77776630ce65a07f17360163939c8bd0df84da71d4e63f9ba3484f8e736b2002b1e6c8cdb763044ffdd623fde68d9a9d4761c1dc14",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "photon-shader": {
+   "kind": "shader",
+   "side": "client",
+   "role": "available",
+   "version": "v1.4",
+   "type": "release",
+   "published": "2026-10-19",
+   "filename": "photon_v1.4.zip",
+   "url": "https://cdn.modrinth.com/data/lLqFfGNs/versions/BnGklH5y/photon_v1.4.zip",
+   "size": 3857333,
+   "sha1": "96c7730f5891a42e39bbf1f0f5a98fa99628a7fe",
+   "sha512": "2dec87084dccf91a72a06235ecbfb3627f066699b5f70583f06077cba61433aedbfa6af28eb68bf1cdc726149cc3d9a587517cfab59e6a24e9d6a40b6874d655",
+   "requires": []
+  },
+  "pixlli": {
+   "kind": "resourcepack",
+   "side": "client",
+   "role": "available",
+   "version": "V58-3D-Foliage",
+   "type": "release",
+   "published": "2026-11-02",
+   "filename": "Pixlli V58 [3D Foliage] 26.3-1.13 128x.zip",
+   "url": "https://cdn.modrinth.com/data/E8fGzGhh/versions/BRgIVev0/Pixlli%20V58%20%5B3D%20Foliage%5D%2026.3-1.13%20128x.zip",
+   "size": 159419099,
+   "sha1": "b438a3da9ebc03c5ea22058cde44243bf80d70a5",
+   "sha512": "4ef0c7907e74b052215fcb1c4a703030b5fa7f4bd76ec1eb0e3a893400494fa67f04f7648e0a7636fa467c492f713d3eac383b1e16ccdb56b2744dfb19e21f54",
+   "requires": []
+  },
+  "placeholder-api": {
+   "kind": "mod",
+   "side": "client",
+   "role": "dependency",
+   "version": "3.1.0-beta.1+26.2",
+   "type": "release",
+   "published": "2026-05-27",
+   "filename": "placeholder-api-3.1.0-beta.1+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/NDqH16LT/placeholder-api-3.1.0-beta.1%2B26.2.jar",
+   "size": 254973,
+   "sha1": "99b57ccc1d4323c4ef71887828dac25ce4ce2103",
+   "sha512": "07b6fc802559d54ec6577f6e2788926ef391d755206c2bfb0528280977885cae4bc0c517d8a53eb6f34092015ebe6c41210627d255aa6504662daefa8fb76397",
+   "requires": []
+  },
+  "player-animation-library": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "1.2.10",
+   "type": "release",
+   "published": "2026-11-28",
+   "filename": "PlayerAnimationLibMerged-1.2.10+mc.26.2.jar",
+   "url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/k2WulxEq/PlayerAnimationLibMerged-1.2.10%2Bmc.26.2.jar",
+   "size": 402213,
+   "sha1": "2a70f08e0ace6cb1e3dcc83d9d9cd9d15e6b5827",
+   "sha512": "d61553b7fdf1c4f3e441cac136300a9e9ef8e39dcb9c5181ae3820181efd47524da92b530da45f7beb1d3f7f1693567874c7fdc883d4392fee160bc2a82f6866",
+   "requires": []
+  },
+  "presence-footsteps": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "1.13.4+26.2",
+   "type": "release",
+   "published": "2026-11-30",
+   "filename": "PresenceFootsteps-1.13.4+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/rcTfTZr3/versions/vwFVMvvu/PresenceFootsteps-1.13.4%2B26.2.jar",
+   "size": 5749536,
+   "sha1": "cc90f402a36648a3ef7ff12b6a3db2d145596502",
+   "sha512": "19b13650ebf3108a79fbc3093ba2798f9c9411ba2197061ff087ee474aa2fea6c62573bd55fa7019e0c719530355d9a84462cfebf155b1c3c54ce4a50cf9877a",
+   "requires": []
+  },
+  "puzzles-lib": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "26.2.5",
+   "type": "release",
+   "published": "2026-10-11",
+   "filename": "puzzleslib-v26.2.5-mc26.2.x+fabric.jar",
+   "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/TXPuVSH3/puzzleslib-v26.2.5-mc26.2.x%2Bfabric.jar",
+   "size": 1153987,
+   "sha1": "da3af4c38ee227d16f4426eab08cb943c9b3f15d",
+   "sha512": "5e243925e717a1891a9afca92eb7ee6619aa794324d15e7614fed2b184cea34692d5a8aca5ca2789e58e61459e4b48aee303cab2119d4dde3d2a4a46af206f64",
+   "requires": [
+    "fabric-api",
+    "forge-config-api-port"
+   ]
+  },
+  "ranged-weapon-api": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "4.0.0+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-05",
+   "filename": "ranged_weapon_api-fabric-4.0.0+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/AqaIIO6D/versions/pAKK9B14/ranged_weapon_api-fabric-4.0.0%2B26.2.jar",
+   "size": 157327,
+   "sha1": "b232234a29b9eecc5c2a1e7b4681db4f74db7406",
+   "sha512": "a9a7be96366a1156804971083849b8d6a3cb4420f9d16c168eebf0f9934e347612f8fb1412f16e5ecfcb58caa2ac71f8be049e4ec698c2fde28b4bfcac589487",
+   "requires": []
+  },
+  "rei": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "26.2.820+fabric",
+   "type": "release",
+   "published": "2026-06-18",
+   "filename": "RoughlyEnoughItems-26.2.820.jar",
+   "url": "https://cdn.modrinth.com/data/nfn13YXA/versions/4o0NSIMj/RoughlyEnoughItems-26.2.820.jar",
+   "size": 2419949,
+   "sha1": "a57f1180a72e5f5541ad3cf63a799e95140882e6",
+   "sha512": "4691c4a95fc949919bd80bd568e7b8e5fa67e1bd434584d4789e255157bda20e16862e905a26ab6d68f07bafcaa85aef26c7be09b3b9c25aca96affafdf3277d",
+   "requires": [
+    "fabric-api",
+    "architectury-api",
+    "cloth-config"
+   ]
+  },
+  "relics-rpg": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.4.1+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-05",
+   "filename": "relics-fabric-1.4.1+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/BDQucwF0/versions/LlhxEeBi/relics-fabric-1.4.1%2B26.2.jar",
+   "size": 2204611,
+   "sha1": "0b6466de20c90ccf8a3bc5b70e2af19a4948558d",
+   "sha512": "660056c41bef97245883127871a8c35b4dec4f0829f2478e3ea64ddc315681c4bf60b6823938647e58a3f73e0292320c02289044fa64f3da758f7502a3b90f92",
+   "requires": [
+    "fabric-api",
+    "spell-engine",
+    "ranged-weapon-api"
+   ]
+  },
+  "resourceful-config": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "5.0.1",
+   "type": "release",
+   "published": "2026-10-08",
+   "filename": "ResourcefulConfig-5.0.1.jar",
+   "url": "https://cdn.modrinth.com/data/M1953qlQ/versions/WcCx1Mqe/ResourcefulConfig-5.0.1.jar",
+   "size": 444767,
+   "sha1": "d2047e86f38f83bbacefd26deda233b975057836",
+   "sha512": "0654d6a4acda3889602067495775875f4974ae83f19b499b008be58ab39111410560b383e62b8392672ce0e8b066ae338bc5a79e8f475727687323488f19e69a",
+   "requires": []
+  },
+  "resourceful-lib": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "5.0.4",
+   "type": "release",
+   "published": "2026-09-03",
+   "filename": "ResourcefulLib-5.0.4.jar",
+   "url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/4BbCbnE6/ResourcefulLib-5.0.4.jar",
+   "size": 455301,
+   "sha1": "09319ddea83747f368d7ebc4ce509cc1f052461b",
+   "sha512": "6f72344ef44eb185ae76d4e5ca3fad685eb7af66f12b5dff0995c414157b5970e98b8b779799b4d8a07777dd900ce9dba86937a6d9c84a6f9ecbac0ddff4c4ef",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "rogues-and-warriors": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "3.1.3.003+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-29",
+   "filename": "rogues-fabric-3.1.3.003+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/3MKqoGuP/versions/rlNs4IpI/rogues-fabric-3.1.3.003%2B26.2.jar",
+   "size": 1808868,
+   "sha1": "376ca75ab0e03f195398ee245b4090d218f9b01d",
+   "sha512": "e4fb7e9db8d0c31a5e50d5f0401b13d7c3ec4f203f512f68fbf8bbe262dcd9b2736203239dc6c07f50cc3ff30659bad80699323c5b7358f396742a7438d2339f",
+   "requires": [
+    "armor-model-api",
+    "structure-pool-api",
+    "fabric-api",
+    "spell-engine"
+   ]
+  },
+  "rotrblocks": {
+   "kind": "resourcepack",
+   "side": "client",
+   "role": "available",
+   "version": "V88-3D-Foliage",
+   "type": "release",
+   "published": "2026-10-02",
+   "filename": "rotrBLOCKS V88 [3D Foliage] 128x 26.3-1.13.zip",
+   "url": "https://cdn.modrinth.com/data/A8aBf1Xa/versions/oj59ZjUz/rotrBLOCKS%20V88%20%5B3D%20Foliage%5D%20128x%2026.3-1.13.zip",
+   "size": 194974876,
+   "sha1": "bd372caea207297c95e13b82026d38d41c47147d",
+   "sha512": "66d6009d5aefe4a87125e78b3763dd33f5e0bcbaf67719ab7aa436f13de32948fc67cdce38772a4e074e64f06bc89f71125afbbc0637fc905fe6fe8790eee69e",
+   "requires": []
+  },
+  "runes": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.3.2+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-05",
+   "filename": "runes-fabric-1.3.2+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/lP9Yrr1E/versions/rrNHR0aU/runes-fabric-1.3.2%2B26.2.jar",
+   "size": 385813,
+   "sha1": "36857a90e1cf83a20fff456909818d7b49e56ed1",
+   "sha512": "5d620d92d322e6037d6a6b53a4d38c8a080144f0ecf59c981d4999f9d7a3e8d7296f3bc104b237f2a4a1dc1ccb327162b32fea73629eb97869d398f9d3afc1e6",
+   "requires": [
+    "fabric-api",
+    "bundle-api"
+   ]
+  },
+  "shogi": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "26.2.0.8+fabric-26.2",
+   "type": "release",
+   "published": "2026-09-26",
+   "filename": "shogi-fabric-26.2-26.2.0.8.jar",
+   "url": "https://cdn.modrinth.com/data/bi4iCmsw/versions/kjPMnetX/shogi-fabric-26.2-26.2.0.8.jar",
+   "size": 455591,
+   "sha1": "5800f10bc987e26bcff69b20f345d7cd67366a5c",
+   "sha512": "87355753211cf4037ec5dda3aeb50a9d5cfe6de5839e2bba9dfcde2911a3268834a913765b6011599674cce3961314c9d8d78f2cdc242113ef36f70db0910570",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "shoulder-surfing-reloaded": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "26.2-5.3.1+fabric",
+   "type": "release",
+   "published": "2026-11-10",
+   "filename": "ShoulderSurfing-Fabric-26.2-5.3.1.jar",
+   "url": "https://cdn.modrinth.com/data/kepjj2sy/versions/GyEBRrSA/ShoulderSurfing-Fabric-26.2-5.3.1.jar",
+   "size": 379701,
+   "sha1": "3658070934cbfa1d13b9c204c431e6a35f44891a",
+   "sha512": "439ea96a7b798fafe058d9f402c47e1e1d551382374cac5efe316bcf9c66b61da3de16c0bc850718a3487db42f1d67c4068c1a08867b081e2755228afdef0748",
+   "requires": [
+    "fabric-api",
+    "forge-config-api-port"
+   ]
+  },
+  "skill-tree": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.6.2+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-29",
+   "filename": "skill_tree-fabric-1.6.2+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/PjDhruSC/versions/74NAhRtm/skill_tree-fabric-1.6.2%2B26.2.jar",
+   "size": 2990760,
+   "sha1": "b07642f9c375d94ca61d7c3238caddf818655ec6",
+   "sha512": "80e5158712fc46b2bc886dcc51c6079f83d911238c2990705bf03d961086866e3a53bcddfa4c16ec9fa95f2b18af6fcaf383fdf6744c9971efbb2e086896e921",
+   "requires": [
+    "fabric-api",
+    "ranged-weapon-api",
+    "critical-strike",
+    "skills",
+    "spell-engine"
+   ]
+  },
+  "skills": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "0.19.2",
+   "type": "beta",
+   "published": "2026-10-08",
+   "filename": "puffish_skills-0.19.2-26.2-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/hqQqvaa4/versions/uijj8Imm/puffish_skills-0.19.2-26.2-fabric.jar",
+   "size": 640069,
+   "sha1": "bc0f8d4a6e9e62fad9b4cefe7175ea34bc36d514",
+   "sha512": "b39d1ba62d6c81369dd3e2e05058f6e53ccd1ea7be4b4014573cc732e31e4eab86271bddea926d85d0ca2a4c1203d420967c5d08e2cb733e2093d67a6408135a",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "sodium": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "mc26.2-0.9.2-fabric",
+   "type": "release",
+   "published": "2026-09-11",
+   "filename": "sodium-fabric-0.9.2+mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/AANobbMI/versions/xJZxADzI/sodium-fabric-0.9.2%2Bmc26.2.jar",
+   "size": 1885572,
+   "sha1": "62a70961a5b3e06938e06ab5f2dc4c5a51cf3323",
+   "sha512": "9b7a7aade8824543ce2a804fddfd04e37f57d1f91c00574e7dc87e554eb1835d888313ee6f715a7599bd729840cf01fd74e02aeae87b4e5a3c10c34a016e407c",
+   "requires": []
+  },
+  "sound-physics-remastered": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "fabric-1.5.2+26.2",
+   "type": "beta",
+   "published": "2026-10-21",
+   "filename": "sound-physics-remastered-fabric-1.5.2+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/spaXzTE9/sound-physics-remastered-fabric-1.5.2%2B26.2.jar",
+   "size": 202335,
+   "sha1": "d59f8b345a1b62b8045634eb94d2c7a8f0c3a2c9",
+   "sha512": "d5809918e129b324767f4ec9d3fcc6a604de7860f2512db9f3dd368d8894cc8376de6eb659e78ce85bb97020315a3af877d96f07aea160e04c7925e0521a367e",
+   "requires": []
+  },
+  "sparsestructures": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "3.1.4",
+   "type": "release",
+   "published": "2026-07-11",
+   "filename": "sparsestructures-fabric-26.2-3.1.4.jar",
+   "url": "https://cdn.modrinth.com/data/qwvI41y9/versions/iPGkJT7H/sparsestructures-fabric-26.2-3.1.4.jar",
+   "size": 120834,
+   "sha1": "f1e0dc9704a095c36b37a7a15a98270139b98833",
+   "sha512": "6190dbf0c6f26c2ad9bf5162f13efd552a651f093968d20da779bb75bab08f60d2e451527c44974b4f08210fd6cf15c8819949feab3b91c1082b4a410f35f267",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "spell-engine": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.10.9+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-29",
+   "filename": "spell_engine-fabric-1.10.9+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/XvoWJaA2/versions/QBsRwj9A/spell_engine-fabric-1.10.9%2B26.2.jar",
+   "size": 4758073,
+   "sha1": "d004b43373ceaa0e656c80067a8c43e37c7b9a06",
+   "sha512": "9210a8348b89cbb999d81aa96b1bafaacc287dc5a820ce75d9a33a162bf9ed0f7ddc5a408ce11147f6dfdc6f4ede46f9a027c43bc44fccb8e3d61db862a48f92",
+   "requires": [
+    "cloth-config",
+    "spell-power",
+    "fabric-api",
+    "player-animation-library",
+    "trinkets-updated"
+   ]
+  },
+  "spell-power": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "1.6.2+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-12",
+   "filename": "spell_power-fabric-1.6.2+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/8ooWzSQP/versions/hZSvBdgk/spell_power-fabric-1.6.2%2B26.2.jar",
+   "size": 226491,
+   "sha1": "a4a6fb18b2434f2c3f97ca9c73831a2af5741759",
+   "sha512": "2ca6520778940efa948a66e2630c564dfa67dae666546cf32c9ec5bc5889081dab20bba3d453846b7fff11606b3cf9b0ef1e3a4014b51049bb8049ef27f75c0b",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "structory": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "1.3.17",
+   "type": "release",
+   "published": "2026-07-08",
+   "filename": "Structory_26.2_v1.3.7.jar",
+   "url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/TUbwu7eG/Structory_26.2_v1.3.7.jar",
+   "size": 1261346,
+   "sha1": "8a9a1a1b3f74398310420b6fbe2c26ef142bed42",
+   "sha512": "4178a15f32f6ed3d59a7eb2222a8e3f539efd7b54d8ffb790cbf1dfe5c54c6ce6ec33220e148424109c6360c4c6f081b9fbebfe74745fe3c8f05619a06ccb9ec",
+   "requires": []
+  },
+  "structory-towers": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "1.0.17",
+   "type": "release",
+   "published": "2026-07-08",
+   "filename": "Structory_Towers_26.2_v1.0.17.jar",
+   "url": "https://cdn.modrinth.com/data/j3FONRYr/versions/ziO4YIv1/Structory_Towers_26.2_v1.0.17.jar",
+   "size": 491515,
+   "sha1": "fa40253068726262f9db9fa048c41b96750fd4b7",
+   "sha512": "74b1f29439e2946ef9b3f9d8d7915bc112239d5009587c7817c4f45bee7e7a48906ffcddab67f0078fe82e996093657ab874a5a0498ccc045dda4bd562bc7702",
+   "requires": []
+  },
+  "structure-pool-api": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "1.3.0+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-05",
+   "filename": "structure_pool_api-fabric-1.3.0+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/LrYZi08Q/versions/JO33Bce1/structure_pool_api-fabric-1.3.0%2B26.2.jar",
+   "size": 127265,
+   "sha1": "50d892c80d8db056e09578cf755a6fa9ad745fa1",
+   "sha512": "4eba6df1eba2736e60241ce57a3ccb4ba3e20d7bef71e7fffe0b20e1f2411bcdf4edeade13a6e6c9a8765f8d969964cc7f1ce8644e5ac5facc1187d6e1183cc5",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "subtle-effects": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "1.15.3",
+   "type": "release",
+   "published": "2026-11-17",
+   "filename": "SubtleEffects-fabric-26.2-1.15.3.jar",
+   "url": "https://cdn.modrinth.com/data/4q8UOK1d/versions/JaXOAmuS/SubtleEffects-fabric-26.2-1.15.3.jar",
+   "size": 3543588,
+   "sha1": "1b31ce631208cdafd890e7661cab37256046f9e8",
+   "sha512": "1875740828316e7de0d047f4869c59beb3fe35b1232696085be0cfee38299839fed834f2d13c38bae0ce975c0e2edb4c19753c24ba9df31421b4e743b9e7af23",
+   "requires": [
+    "fabric-api",
+    "fzzy-config"
+   ]
+  },
+  "the-graveyard-fabric": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "4.0.0+mc26.2-fabric",
+   "type": "release",
+   "published": "2026-10-27",
+   "filename": "graveyard-FABRIC-4.0.0+mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/QivVPB8W/versions/bBdiRIik/graveyard-FABRIC-4.0.0%2Bmc26.2.jar",
+   "size": 11126774,
+   "sha1": "c8029792458f906d331103c7923dd87d66489521",
+   "sha512": "b71d3a1a6ed7c8b109b9f45ee0da10897d48d866eac6fcda3a9614b9081fc221fb60b8c3863c0b62465c4125282fb86bdb702c3941360bf3558f4cb40501ceb3",
+   "requires": [
+    "geckolib",
+    "villagerstradingplus",
+    "fabric-api"
+   ]
+  },
+  "towns-and-towers": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "1.13.11",
+   "type": "release",
+   "published": "2026-04-06",
+   "filename": "t_and_t-fabric-neoforge-1.13.11.jar",
+   "url": "https://cdn.modrinth.com/data/DjLobEOy/versions/eN3WLQ3P/t_and_t-fabric-neoforge-1.13.11.jar",
+   "size": 3566810,
+   "sha1": "4cd47ac4de700ff8dc4d5c0cbfe9d2bf1535a92a",
+   "sha512": "e318ec6ea4c15b456c188fdaec3447b8ae875efa21961be5fc365a50aacf4bd7b6b939950a48707a20764a78c42eea37e19052e3cc55c843e147dfb788c2e959",
+   "requires": [
+    "cristel-lib"
+   ]
+  },
+  "travelersbackpack": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "26.2-11.3.4",
+   "type": "release",
+   "published": "2026-11-02",
+   "filename": "travelersbackpack-fabric-26.2-11.3.4.jar",
+   "url": "https://cdn.modrinth.com/data/rlloIFEV/versions/PagAM0A0/travelersbackpack-fabric-26.2-11.3.4.jar",
+   "size": 1525211,
+   "sha1": "cacc542d89b8c26f6747bc3b0debf96c5c4cdf2a",
+   "sha512": "a478288bf28bbac66b11564998d5551759d35a567cef8a23521d65929dec35951519ac06ab8e2b7dfe3ae72ff91b4c02426d71203ef9f9a2f5c3a2aab29487a9",
+   "requires": [
+    "forge-config-api-port",
+    "fabric-api"
+   ]
+  },
+  "trinkets-updated": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "4.1.1+26.2",
+   "type": "release",
+   "published": "2026-09-26",
+   "filename": "trinkets-4.1.1+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/XaT8sLP6/versions/YH8OYfzQ/trinkets-4.1.1%2B26.2.jar",
+   "size": 663529,
+   "sha1": "c4b11fabec2ab352c65a92b0b6ccf9a189375455",
+   "sha512": "ece794fcfa4360727a991bac6e2973e8cb26c15156d806f6a28c166869084e28d4a3870d11b409b09f406a7b5623aefb7a09285cc1eb94a862d5f2c4c7b9d63f",
+   "requires": []
+  },
+  "variants-and-ventures": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "fabric-1.0.30+mc26.2",
+   "type": "release",
+   "published": "2026-11-16",
+   "filename": "variantsandventures-fabric-1.0.30+mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/lNDRiXkY/versions/Lols9JA7/variantsandventures-fabric-1.0.30%2Bmc26.2.jar",
+   "size": 1112952,
+   "sha1": "8ab15a2f7b90fe5716272231180f91d3e579fecb",
+   "sha512": "7f64303a3d447d655997b2400945b7021e01ae652fff8d59b39976594f1f4ae7cc5400996f9fc8ee162e650cf091f32ad18c27f4346fc471ecce2bcc44c8b267",
+   "requires": [
+    "fabric-api",
+    "resourceful-lib"
+   ]
+  },
+  "village-taverns": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.3.0+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-05",
+   "filename": "village_taverns-fabric-1.3.0+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/bj4a8NjJ/versions/ZWHi8JOM/village_taverns-fabric-1.3.0%2B26.2.jar",
+   "size": 147931,
+   "sha1": "349d59bfc87e857bc5ff8b1bbcef736538e6183c",
+   "sha512": "e99eeb3dcd8b449e80523e39cb2263eee694801679a459f6982529ccdb8ff92a775ecbc09e4c56b77eb5d06d29533308215375cea2eee8d5e141991c3526f9de",
+   "requires": [
+    "structure-pool-api",
+    "fabric-api"
+   ]
+  },
+  "villager-names-serilum": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "26.2.0-8.9-fabric+forge+neo",
+   "type": "release",
+   "published": "2026-10-20",
+   "filename": "villagernames-26.2.0-8.9.jar",
+   "url": "https://cdn.modrinth.com/data/gqRXDo8B/versions/ZgdoFgaC/villagernames-26.2.0-8.9.jar",
+   "size": 79568,
+   "sha1": "284d9daf058bab2a386278f26a3234c8337be686",
+   "sha512": "74358f57304a7a500bbb667192e64fbf14f4b28c580230e7962496e78a7f7041026d13ca253bd08b237e7548de9be705b25d37d05e3b9ba5b087c22d77a9cdc8",
+   "requires": [
+    "collective"
+   ]
+  },
+  "villagerstradingplus": {
+   "kind": "mod",
+   "side": "both",
+   "role": "dependency",
+   "version": "1.1.0+mc26.2-fabric",
+   "type": "release",
+   "published": "2026-10-27",
+   "filename": "villagertradingplus-fabric-mc26.2-1.1.0.jar",
+   "url": "https://cdn.modrinth.com/data/DhOXUfnP/versions/MihnKU4J/villagertradingplus-fabric-mc26.2-1.1.0.jar",
+   "size": 260941,
+   "sha1": "ace2eff3176beea839e7bbbd11124ae1937543d3",
+   "sha512": "1cbee17771baa29470a9ab60a562edf9aae50ca32b9e6175c50a115c20829ca565ec9c00954a59d6ad8c6c8cb585c0401820dcb42f1c43fafd0425c2a80b6b22",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "visuality": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "0.7.15+26.3",
+   "type": "beta",
+   "published": "2026-09-20",
+   "filename": "visuality-0.7.15+26.3.jar",
+   "url": "https://cdn.modrinth.com/data/rI0hvYcd/versions/BNe9kpJ7/visuality-0.7.15%2B26.3.jar",
+   "size": 81970,
+   "sha1": "9c6c1554114150464716b8a82da8a8872ea3db8e",
+   "sha512": "90145cad547d329d5134eabbf45c7f35b1d0ce3ff2bcef8a1b187dc33723121b1a235c0cc259043588835b0cb7b31cba4aa84d738be810f0ea073308bec2eb4a",
+   "requires": [
+    "cloth-config",
+    "fabric-api"
+   ]
+  },
+  "wakes": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "0.7.1+26.2",
+   "type": "beta",
+   "published": "2026-08-10",
+   "filename": "wakes-0.7.1+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/dlNu0RQY/versions/biEvxQIS/wakes-0.7.1%2B26.2.jar",
+   "size": 290549,
+   "sha1": "f2e7f36f355be990be14baa1acf01f30c89c212e",
+   "sha512": "dec79be0e500d1c584657328d48505041c3fee6e075afca30ebc19791e159766f7ec5efc132c8baad4e95a5e36ec9a02746f92f21ac0000dbc3b0504d5608049",
+   "requires": [
+    "fabric-api"
+   ]
+  },
+  "waystones": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "26.2.0.14+fabric-26.2",
+   "type": "release",
+   "published": "2026-11-15",
+   "filename": "waystones-fabric-26.2-26.2.0.14.jar",
+   "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/78owGOcn/waystones-fabric-26.2-26.2.0.14.jar",
+   "size": 1269670,
+   "sha1": "908cca8f5ef57374e0caa8717d1c7f8c0362c28b",
+   "sha512": "44adf00d5d23c342aa4c1bbade5319f10ae30f410392aa7fb3727bb8b658a6cf9a16da0df92d103572225cc5588dfa84254e7a2ed755b187642ade2c76dc8684",
+   "requires": [
+    "shogi",
+    "fabric-api",
+    "balm"
+   ]
+  },
+  "wizards": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "3.1.3.003+26.2-fabric",
+   "type": "release",
+   "published": "2026-09-29",
+   "filename": "wizards-fabric-3.1.3.003+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/NkGaQMDA/versions/P9kBKtsV/wizards-fabric-3.1.3.003%2B26.2.jar",
+   "size": 4569857,
+   "sha1": "0923793a45b6a24a50794c333764713bb01d1a26",
+   "sha512": "8e4dc5d383b032ee5487e774203e1c9030ee7e8ed2cf3ded12db76abf291862aa97f40c170975a78e7ca516a541dee51b15e9559273012483ee1b5a1d0498d5f",
+   "requires": [
+    "structure-pool-api",
+    "fabric-api",
+    "runes",
+    "spell-engine",
+    "armor-model-api"
+   ]
+  },
+  "xaeros-world-map": {
+   "kind": "mod",
+   "side": "client",
+   "role": "listed",
+   "version": "fabric-26.2-1.47.2",
+   "type": "release",
+   "published": "2026-10-25",
+   "filename": "xaeroworldmap-fabric-26.2-1.47.2.jar",
+   "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/W8qSt5Gs/xaeroworldmap-fabric-26.2-1.47.2.jar",
+   "size": 1484601,
+   "sha1": "259b747c39c61df1ad96f6c4caefa9934cb6aaa5",
+   "sha512": "0ea2501a0cc1085a4540c5af49674ce420314f3e725acd1b8f458be71526ac331c04c3eb65c443cd3c1ef24a397856b33b8a567f8eecf4c80bbfbff03258eb70",
+   "requires": [
+    "fabric-api"
+   ]
+  }
+ }
+}

@@ -1,0 +1,5 @@
+# build outputs and downloads
+/dist/
+/.cache/
+/mods/zshim/build/
+__pycache__/

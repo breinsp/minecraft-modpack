@@ -7,12 +7,15 @@ Minecraft 26.2. Results are summarised in
 Still Life and Lithosphere are all-rights-reserved. Nothing of theirs is in this repo, and the
 converted pack must not be published.
 
+The helper mod now lives in `mods/zshim` and the converter in `tools/port_still_life.py`.
+
 ## What is here
 
-- `zshim/` — helper mod: the `moredfs:z` density function and the removed `random_patch` feature type.
 - `scripts/fetch.py` — downloads a server, mods, Still Life and a JDK into `dl/`.
-- `scripts/port_still_life.py` — converts an unpacked Still Life 0.3 to the 26.2 format.
-- `scripts/build_and_run.sh` — compiles the helper mod, converts, resets the test world, starts the server.
+- `scripts/build_and_run.sh` — first test loop (compile, convert, reset world, start); predates the move above.
+- `scripts/smoke.sh` — starts the built server set with chosen mods disabled.
+- `scripts/compare_worlds.py` — chunk-by-chunk comparison of a reference world and a ported world.
+- `results/` — comparison reports.
 - `scripts/pregen_run.py` — starts a server, pre-generates a square with Chunky, stops it.
 - `scripts/worldmap.py` — biome census, height statistics and a top-down PNG from region files.
 - `scripts/schemadiff.py` — summarises format differences between two vanilla server jars.

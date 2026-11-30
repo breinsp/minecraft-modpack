@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "zshim",
+  "version": "0.1.0",
+  "name": "Still Life 26.2 helper",
+  "description": "Server-side helper for running Still Life 0.3 on Minecraft 26.2: the moredfs:z density function, the removed random_patch feature type, and a filter for one noisy world-generation log message.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["spike.zshim.ZShim"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~26.2"
+  }
+}

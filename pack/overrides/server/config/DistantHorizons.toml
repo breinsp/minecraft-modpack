@@ -1,0 +1,7 @@
+# Only setting changed from the defaults; Distant Horizons fills in the rest on first start.
+#
+# PRE_EXISTING_ONLY: distant terrain is built from chunks that already exist. Distant Horizons does
+# not generate terrain itself. Its own generator fails with this terrain (world creation hangs), and
+# the world is meant to be pre-generated with Chunky anyway.
+[common.worldGenerator]
+	chunkGeneratorMode = "PRE_EXISTING_ONLY"

@@ -1,8 +1,9 @@
 # Atmosphere modpack — design
 
 Date: 2026-11-30
-Status: draft. Version and terrain are decided (see Decisions); the document as a whole is not
-yet approved.
+Status: version 0.1.0 of the pack is built from this design (see the repository README). The
+owner asked for the pack to be built without further review rounds; open points are listed in
+the README under "Known limits".
 
 ## Intent
 
@@ -150,6 +151,10 @@ git-ignored).
   diagnostic. Generation completes, but the log grows fast (about 705,000 lines for 30,000
   chunks), so the server needs a log filter before the real world is pre-generated.
 - Speed on the development machine without C2ME: about 26 chunks per second on forested land.
+- Distant Horizons 3.3.3 on the server makes creating a new world hang with this terrain (a chunk
+  fails after 30 seconds during spawn search, also with its own generator switched off). On an
+  existing world it starts and Chunky pre-generation runs. The server set therefore ships it in
+  a separate folder to be added after world creation, preset to `PRE_EXISTING_ONLY`.
 
 ## Design
 
