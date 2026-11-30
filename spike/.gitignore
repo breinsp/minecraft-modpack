@@ -1,0 +1,10 @@
+# Test area for the Still Life port. Our own scripts and the helper mod source are tracked.
+# Everything downloaded, unpacked, converted or generated stays out of git: it includes
+# all-rights-reserved files (Still Life, Lithosphere) and converted copies of them.
+/dl/
+/work/
+/tools/
+/server*/
+/logs/
+/out/
+/zshim/build/

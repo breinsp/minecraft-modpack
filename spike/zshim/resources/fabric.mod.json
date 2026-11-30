@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "zshim",
+  "version": "0.0.1",
+  "name": "Z coordinate shim",
+  "description": "Provides the moredfs:z density function for Still Life on Minecraft 26.x.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["spike.zshim.ZShim"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0"
+  }
+}
