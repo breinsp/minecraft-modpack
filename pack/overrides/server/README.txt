@@ -35,10 +35,18 @@ Follow these steps in order. The order matters.
 5. VILLAGE CHARACTERS (optional: let Claude write what they say)
    The questgivers mod puts two characters in each village. They walk about, talk and hand out
    the jobs of the Village Bounties mod. Without further setup they use written lines.
-   To have Claude write their dialogue, set the environment variable ANTHROPIC_API_KEY before
-   starting the server. Model, language, tone and limits are in config/questgivers.json.
-   The default model is claude-opus-5-5; a refused request falls back to another model on the
-   API side. For lower cost set "model" to "claude-haiku-5-5".
+
+   By default their dialogue is written through the Claude Code command-line program. For that,
+   install Claude Code on the server machine and log in once as the user that runs the server
+   (run "claude" in a terminal). No API key is needed. Each line takes several seconds, and it
+   uses the usage allowance of that Claude login.
+   The mod starts the program with all of its tools switched off, so what players type to a
+   character can only ever produce text.
+
+   Settings are in config/questgivers.json under "llm":
+     "mode"      "cli" (default), "api" (Claude API with a key in ANTHROPIC_API_KEY), "auto", "off"
+     "cliModel"  haiku (default), sonnet or opus
+     "language", "tone", "maxRequestsPerHour"
 
 Do not add other biome or terrain mods: Still Life replaces every surface biome and must not be
 combined with them. The world cannot be switched to different terrain mods later.

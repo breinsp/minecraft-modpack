@@ -135,7 +135,7 @@ public final class QuestGivers implements ModInitializer {
                                 + (n.backstory != null ? "  [written]" : "  [template]")), false);
                     }
                     ctx.getSource().sendSuccess(() -> Component.literal(store.data.npcs.size() + " characters; writer "
-                            + (writer.enabled() ? "on (" + config.llm.model + ")" : "off (templates)")), false);
+                            + writer.describe()), false);
                     return store.data.npcs.size();
                 }))
                 .then(Commands.literal("jobs").then(Commands.argument("npc", StringArgumentType.word()).executes(ctx -> {
@@ -164,7 +164,7 @@ public final class QuestGivers implements ModInitializer {
                 .then(Commands.literal("testwriter").executes(ctx -> {
                     CommandSourceStack src = ctx.getSource();
                     if (!writer.enabled()) {
-                        src.sendFailure(Component.literal("The writer is off: no credential found, or switched off in the config."));
+                        src.sendFailure(Component.literal("The writer is off: " + writer.describe() + ". See the server log from start-up."));
                         return 0;
                     }
                     LinkedHashMap<String, String> fields = new LinkedHashMap<>();
@@ -172,7 +172,7 @@ public final class QuestGivers implements ModInitializer {
                     writer.write("Character: an innkeeper in a small northern village. Write their greeting.", fields)
                             .thenAccept(r -> server.execute(() -> LOG.info("Writer test: {}",
                                     r.map(m -> m.get("greeting")).orElse("no answer; see the warnings above"))));
-                    src.sendSuccess(() -> Component.literal("Asked " + config.llm.model + "; the answer appears in the server log."), false);
+                    src.sendSuccess(() -> Component.literal("Asked (" + writer.describe() + "); the answer appears in the server log."), false);
                     return 1;
                 })));
     }

@@ -11,8 +11,19 @@ import java.nio.file.Path;
 public final class Config {
 
     public static final class Llm {
-        /** "auto" uses Claude when a credential is found, "off" always uses the written templates. */
-        public String mode = "auto";
+        /**
+         * How dialogue is written:
+         * "cli"  the Claude Code command-line program, using the login of the user who runs the server (default);
+         * "api"  the Claude API, with a key from the environment variable named in apiKeyEnv;
+         * "auto" the command line if it is installed, otherwise the API;
+         * "off"  always the written templates.
+         */
+        public String mode = "cli";
+        /** Command used to start Claude Code. Give a full path if it is not on the server's PATH. */
+        public String cliPath = "claude";
+        /** Model for the command line: an alias such as haiku, sonnet or opus, or a full model name. */
+        public String cliModel = "haiku";
+        /** Model for the API. */
         public String model = "claude-opus-5-5";
         /** low, medium, high. Short dialogue rarely needs more than low. */
         public String effort = "low";

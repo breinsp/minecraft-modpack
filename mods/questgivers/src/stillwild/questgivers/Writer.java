@@ -12,8 +12,14 @@ import com.anthropic.models.beta.messages.BetaStopReason;
 import com.anthropic.models.beta.messages.MessageCreateParams;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,39 +27,81 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
- * Asks Claude for short pieces of in-world text. Calls run on their own thread, never on the server
- * thread. Every method returns empty when no model is configured, the hourly limit is reached or the
- * call fails, and the caller then keeps its written template.
+ * Asks Claude for short pieces of in-world text, either through the Claude Code command-line program
+ * (the default: it uses the login of whoever runs the server, no API key) or through the Claude API.
+ * Calls run on their own thread, never on the server thread. Every request returns empty when no
+ * backend is available, the hourly limit is reached or the call fails, and the caller then keeps its
+ * written template.
  */
 public final class Writer {
 
     private static final String FALLBACK_BETA = "server-side-fallback-2026-07-01";
     private static final Gson GSON = new Gson();
 
+    private enum Backend { OFF, CLI, API }
+
     private final Config.Llm cfg;
+    private final Backend backend;
     private final AnthropicClient client;
+    private final Path cliDirectory;
     private final ExecutorService executor;
     private final ArrayDeque<Long> recent = new ArrayDeque<>();
     private int consecutiveFailures;
 
     public Writer(Config.Llm cfg) {
         this.cfg = cfg;
-        this.client = createClient(cfg);
         this.executor = Executors.newSingleThreadExecutor(r -> {
             Thread t = new Thread(r, "questgivers-writer");
             t.setDaemon(true);
             return t;
         });
+        Backend chosen = Backend.OFF;
+        AnthropicClient api = null;
+        Path directory = null;
+        String mode = cfg.mode == null ? "cli" : cfg.mode.toLowerCase();
+        if (mode.equals("off")) {
+            QuestGivers.LOG.info("Language model is switched off in the config; using written templates.");
+        } else if (mode.equals("api")) {
+            api = createApiClient(cfg);
+            chosen = api != null ? Backend.API : Backend.OFF;
+        } else {
+            directory = cliAvailable(cfg);
+            if (directory != null) {
+                chosen = Backend.CLI;
+                QuestGivers.LOG.info("Dialogue will be written through the Claude command-line program ({}, model {}).",
+                        cfg.cliPath, cfg.cliModel);
+            } else if (mode.equals("auto")) {
+                api = createApiClient(cfg);
+                chosen = api != null ? Backend.API : Backend.OFF;
+            }
+        }
+        this.backend = chosen;
+        this.client = api;
+        this.cliDirectory = directory;
     }
 
-    private static AnthropicClient createClient(Config.Llm cfg) {
-        if ("off".equalsIgnoreCase(cfg.mode)) {
-            QuestGivers.LOG.info("Language model is switched off in the config; using written templates.");
+    /** @return an empty working directory for the CLI if it can be started, otherwise null */
+    private static Path cliAvailable(Config.Llm cfg) {
+        try {
+            Process p = new ProcessBuilder(cfg.cliPath, "--version").redirectErrorStream(true).start();
+            p.getOutputStream().close();
+            if (!p.waitFor(20, TimeUnit.SECONDS) || p.exitValue() != 0) {
+                p.destroyForcibly();
+                throw new IOException("did not answer");
+            }
+            return Files.createTempDirectory("questgivers-cli");
+        } catch (IOException | InterruptedException | RuntimeException e) {
+            QuestGivers.LOG.info("The Claude command-line program '{}' could not be started ({}); using written templates. "
+                    + "Install Claude Code and log in as the user that runs the server, or set llm.cliPath.", cfg.cliPath, e.toString());
             return null;
         }
+    }
+
+    private static AnthropicClient createApiClient(Config.Llm cfg) {
         try {
             String key = System.getenv(cfg.apiKeyEnv);
             AnthropicOkHttpClient.Builder builder = AnthropicOkHttpClient.builder();
@@ -62,21 +110,29 @@ public final class Writer {
             } else if (System.getenv("ANTHROPIC_AUTH_TOKEN") != null || System.getenv("ANTHROPIC_PROFILE") != null) {
                 builder.fromEnv();
             } else {
-                QuestGivers.LOG.info("No Claude credential found (environment variable {} is not set); using written templates.",
+                QuestGivers.LOG.info("No Claude API credential found (environment variable {} is not set); using written templates.",
                         cfg.apiKeyEnv);
                 return null;
             }
             AnthropicClient c = builder.timeout(Duration.ofSeconds(cfg.timeoutSeconds)).maxRetries(1).build();
-            QuestGivers.LOG.info("Dialogue will be written by {}.", cfg.model);
+            QuestGivers.LOG.info("Dialogue will be written through the Claude API by {}.", cfg.model);
             return c;
         } catch (RuntimeException e) {
-            QuestGivers.LOG.warn("Could not set up the Claude client, using written templates: {}", e.toString());
+            QuestGivers.LOG.warn("Could not set up the Claude API client, using written templates: {}", e.toString());
             return null;
         }
     }
 
     public boolean enabled() {
-        return client != null && consecutiveFailures < 5;
+        return backend != Backend.OFF && consecutiveFailures < 5;
+    }
+
+    public String describe() {
+        return switch (backend) {
+            case CLI -> "Claude command line, model " + cfg.cliModel;
+            case API -> "Claude API, model " + cfg.model;
+            case OFF -> "off (written templates)";
+        };
     }
 
     public void shutdown() {
@@ -91,7 +147,14 @@ public final class Writer {
         if (!enabled() || !underLimit()) {
             return CompletableFuture.completedFuture(Optional.empty());
         }
-        return CompletableFuture.supplyAsync(() -> call(task, fields), executor);
+        return CompletableFuture.supplyAsync(() -> {
+            Optional<Map<String, String>> result = backend == Backend.CLI ? callCli(task, fields) : callApi(task, fields);
+            consecutiveFailures = result.isPresent() ? 0 : consecutiveFailures + 1;
+            if (consecutiveFailures == 5) {
+                QuestGivers.LOG.warn("Five dialogue requests in a row failed; using written templates until the server restarts.");
+            }
+            return result;
+        }, executor);
     }
 
     private synchronized boolean underLimit() {
@@ -106,7 +169,82 @@ public final class Writer {
         return true;
     }
 
-    private Optional<Map<String, String>> call(String task, LinkedHashMap<String, String> fields) {
+    // ---------------------------------------------------------------- Claude Code command line
+
+    /**
+     * One non-interactive run of the CLI per request. It is started with every tool switched off and
+     * without the user's own customisations, in an empty directory, so that text typed by a player can
+     * never make it do anything on the machine: all it can produce is words.
+     */
+    private Optional<Map<String, String>> callCli(String task, LinkedHashMap<String, String> fields) {
+        StringBuilder prompt = new StringBuilder(task).append("\n\nAnswer with one JSON object and nothing else, with exactly these string fields:\n");
+        fields.forEach((name, description) -> prompt.append("- \"").append(name).append("\": ").append(description).append("\n"));
+        List<String> command = new ArrayList<>(List.of(cfg.cliPath, "-p", "--output-format", "json",
+                "--tools", "", "--safe-mode", "--strict-mcp-config", "--no-session-persistence",
+                "--model", cfg.cliModel, "--effort", cfg.effort.toLowerCase(),
+                "--system-prompt", systemPrompt().replace('\n', ' ').replace('"', '\'')));
+        Process process = null;
+        try {
+            process = new ProcessBuilder(command).directory(cliDirectory.toFile()).redirectErrorStream(false).start();
+            try (OutputStream in = process.getOutputStream()) {
+                in.write(prompt.toString().getBytes(StandardCharsets.UTF_8));
+            }
+            final Process running = process;
+            CompletableFuture<String> output = CompletableFuture.supplyAsync(() -> {
+                try {
+                    return new String(running.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+                } catch (IOException e) {
+                    return "";
+                }
+            });
+            if (!process.waitFor(cfg.timeoutSeconds, TimeUnit.SECONDS)) {
+                process.destroyForcibly();
+                QuestGivers.LOG.warn("The Claude command-line program did not answer within {} seconds.", cfg.timeoutSeconds);
+                return Optional.empty();
+            }
+            JsonObject envelope = GSON.fromJson(output.get(5, TimeUnit.SECONDS), JsonObject.class);
+            if (envelope == null || !envelope.has("result") || (envelope.has("is_error") && envelope.get("is_error").getAsBoolean())) {
+                QuestGivers.LOG.warn("The Claude command-line program reported a problem: {}",
+                        envelope == null ? "no output (is it logged in?)" : String.valueOf(envelope.get("result")));
+                return Optional.empty();
+            }
+            return parseFields(envelope.get("result").getAsString(), fields);
+        } catch (IOException | InterruptedException | RuntimeException | java.util.concurrent.ExecutionException
+                 | java.util.concurrent.TimeoutException e) {
+            if (process != null) {
+                process.destroyForcibly();
+            }
+            QuestGivers.LOG.warn("Dialogue request through the Claude command-line program failed: {}", e.toString());
+            return Optional.empty();
+        }
+    }
+
+    /** Pull the JSON object out of a model answer, which may be wrapped in a code fence or a sentence. */
+    private static Optional<Map<String, String>> parseFields(String text, LinkedHashMap<String, String> fields) {
+        int start = text.indexOf('{');
+        int end = text.lastIndexOf('}');
+        if (start < 0 || end <= start) {
+            return Optional.empty();
+        }
+        JsonObject json;
+        try {
+            json = GSON.fromJson(text.substring(start, end + 1), JsonObject.class);
+        } catch (RuntimeException e) {
+            return Optional.empty();
+        }
+        Map<String, String> out = new LinkedHashMap<>();
+        for (String name : fields.keySet()) {
+            if (json == null || !json.has(name) || !json.get(name).isJsonPrimitive() || json.get(name).getAsString().isBlank()) {
+                return Optional.empty();
+            }
+            out.put(name, json.get(name).getAsString().strip());
+        }
+        return Optional.of(out);
+    }
+
+    // ---------------------------------------------------------------- Claude API
+
+    private Optional<Map<String, String>> callApi(String task, LinkedHashMap<String, String> fields) {
         try {
             Map<String, Object> properties = new LinkedHashMap<>();
             fields.forEach((name, description) -> properties.put(name, Map.of("type", "string", "description", description)));
@@ -138,23 +276,11 @@ public final class Writer {
                     .flatMap(block -> block.text().stream())
                     .map(t -> t.text())
                     .collect(Collectors.joining());
-            JsonObject json = GSON.fromJson(text, JsonObject.class);
-            Map<String, String> out = new LinkedHashMap<>();
-            for (String name : fields.keySet()) {
-                if (json == null || !json.has(name) || json.get(name).getAsString().isBlank()) {
-                    return Optional.empty();
-                }
-                out.put(name, json.get(name).getAsString().strip());
-            }
-            consecutiveFailures = 0;
-            return Optional.of(out);
+            return parseFields(text, fields);
         } catch (AnthropicServiceException e) {
-            consecutiveFailures++;
-            QuestGivers.LOG.warn("Claude API error (status {}): {}{}", e.statusCode(), e.getMessage(),
-                    consecutiveFailures >= 5 ? ". Too many failures in a row; using written templates until restart." : "");
+            QuestGivers.LOG.warn("Claude API error (status {}): {}", e.statusCode(), e.getMessage());
             return Optional.empty();
         } catch (RuntimeException e) {
-            consecutiveFailures++;
             QuestGivers.LOG.warn("Dialogue request failed: {}", e.toString());
             return Optional.empty();
         }
