@@ -66,6 +66,13 @@ player-shaped people who have homes, jobs, moods and relationships. On top of th
 
 Emeralds remain the currency.
 
+MCA is toned down to fit the world: its voice clips are off, players keep their own skin
+(MCA would otherwise draw them as a villager), its start-up "Destiny" screen is off, nobody is
+born with dyed hair, and about a third of its outfits, the neon and candy-coloured ones, are
+taken out of the wardrobe. `tools/pick_wardrobe.py` makes that choice from the textures and
+writes it into the `stillwild_fixes` data pack; villagers that already exist keep what they
+wear.
+
 `mods/debugbridge` and `tools/bridge.py` are a development aid only (they let a script read the
 screen and press buttons in a running client). They are not part of the pack.
 

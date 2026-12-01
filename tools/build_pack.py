@@ -218,6 +218,15 @@ def client():
         "options.txt": ["resourcePacks:" + json.dumps(packs, separators=(",", ":"))],
         os.path.join("config", "iris.properties"): [f"shaderPack={shader['filename']}", "enableShaders=true"],
     }
+    # the pack's own client settings (pack/overrides/client), the same files the .mrpack carries
+    src = os.path.join(ROOT, "pack", "overrides", "client")
+    for dp, _, fn in os.walk(src):
+        for n in fn:
+            full = os.path.join(dp, n)
+            dest = os.path.join(out, os.path.relpath(full, src))
+            if not os.path.exists(dest):  # only on first build: never overwrite the player's settings
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                shutil.copy(full, dest)
     for rel, lines in defaults.items():  # only on first build: never overwrite the player's settings
         dest = os.path.join(out, rel)
         if not os.path.exists(dest):

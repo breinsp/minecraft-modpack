@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "enableVillagerPlayerModel": false,
+  "forceVillagerPlayerModel": false,
+  "launchIntoDestiny": false,
+  "allowDestinyTeleportation": false,
+  "useMCAVoices": false,
+  "coloredHairChance": 0.0,
+  "enableOnlineTTS": false
+}
