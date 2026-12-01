@@ -123,7 +123,7 @@ exists.
   calls into Chunky before Chunky is ready and the server hangs or crashes. Create and
   pre-generate the world with Chunky, then swap it for Distant Horizons; the server README gives
   the steps. Distant Horizons is preset to show existing terrain only and never to generate.
-- A villager's answer takes about five seconds, and each one is a request against the server
+- A villager's answer takes about four seconds, and each one is a request against the server
   owner's Claude usage.
 - Villages generated before MCA Reborn was installed keep their vanilla villagers.
 - Terrain generation is slow. Pre-generate before playing.

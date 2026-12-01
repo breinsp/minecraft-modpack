@@ -194,8 +194,8 @@ public final class Writer {
         try {
             ProcessBuilder builder = new ProcessBuilder(command).directory(cliDirectory.toFile()).redirectErrorStream(false);
             if (!cfg.cliThinking) {
-                // A villager's line needs no deliberation. Left on, the model thinks for thousands of tokens over
-                // everything it is told about the villager, and an answer takes half a minute instead of seconds.
+                // Some models (Haiku) think for thousands of tokens over everything they are told about the
+                // villager, and an answer takes half a minute instead of seconds.
                 builder.environment().put("MAX_THINKING_TOKENS", "0");
             }
             process = builder.start();

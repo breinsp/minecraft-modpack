@@ -22,12 +22,13 @@ public final class Config {
         /** Command used to start Claude Code. Give a full path if it is not on the server's PATH. */
         public String cliPath = "claude";
         /** Model for the command line: an alias such as haiku, sonnet or opus, or a full model name. */
-        public String cliModel = "haiku";
+        public String cliModel = "sonnet";
         /**
-         * Let the command-line model think before it answers. Off by default: answers come in two or three
-         * seconds instead of twenty or more, and a villager's line does not need it.
+         * Let the command-line model think before it answers. Sonnet at low effort thinks only when it needs
+         * to and answers in three to five seconds either way. Haiku with thinking on deliberates over
+         * everything it is told about the villager and takes half a minute: with "haiku", set this to false.
          */
-        public boolean cliThinking = false;
+        public boolean cliThinking = true;
         /** Model for the API. */
         public String model = "claude-opus-5-5";
         /** low, medium, high. Short dialogue rarely needs more than low. */
