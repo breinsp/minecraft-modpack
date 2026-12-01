@@ -34,6 +34,14 @@ both = [
   "village-bounties",
   # furniture: old, rustic farmhouse pieces
   "farmhouse-decorations",
+  # cooking: pot, stove, knives, a few crops; game and fish become meals
+  "farmers-delight-refabricated",
+  # travel: sleeping bags and hammocks, better riding
+  "comforts", "horseman",
+  # more kinds of illagers
+  "illager-invasion",
+  # choose an enchantment instead of rolling for it
+  "enchanting-infuser",
   # exploration
   "better-archeology", "waystones", "travelersbackpack", "lootr", "natures-compass", "explorers-compass",
 ]
@@ -50,6 +58,10 @@ server = [
   "structory-towers",
   "moogs-voyager-structures",
   "explorify",
+  # camps: a campfire heals and keeps monsters from spawning near it; a horn calls your horse
+  "healing-campfire", "no-hostiles-around-campfire", "call-your-horse",
+  # a grave keeps your items where you died
+  "universal-graves",
 ]
 
 # Client only: rendering, sound, particles, interface.

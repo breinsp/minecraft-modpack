@@ -2,7 +2,10 @@
 
 A Minecraft 26.2 (Fabric) modpack built around atmosphere: wide, quiet wilderness from Lithosphere
 and Still Life terrain, Distant Horizons, shaders, sound and particle ambience, and a light RPG
-layer (Spell Engine classes, weightier melee, wildlife, ruins and dungeons).
+layer (Spell Engine classes, weightier melee, wildlife, ruins and dungeons). Life on the road is
+covered too: cooking (Farmer's Delight), sleeping bags, campfires that heal and keep monsters
+away, better riding and a horn that calls your horse, and a grave that keeps your things where
+you died.
 
 World generation uses vanilla blocks only. No mods that add large block palettes.
 

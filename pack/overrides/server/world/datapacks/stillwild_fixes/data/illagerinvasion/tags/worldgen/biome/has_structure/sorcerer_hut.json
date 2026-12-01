@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "still_life:old_growth_temperate_forest",
+      "required": false
+    },
+    {
+      "id": "still_life:temperate_rainforest",
+      "required": false
+    },
+    {
+      "id": "still_life:old_growth_coastal_temperate_rainforest",
+      "required": false
+    },
+    {
+      "id": "still_life:buried_woods",
+      "required": false
+    }
+  ]
+}
