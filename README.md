@@ -52,7 +52,11 @@ player-shaped people who have homes, jobs, moods and relationships. On top of th
   armour, and they attack every hostile creature, including the ones other mods add. The share
   and the gear are settings in `config/mca.json` on the server.
 - **They talk.** Say a villager's name in chat near them and they answer, in character and aware
-  of who they are, the weather, the time and what you said before. `mods/questgivers`, a
+  of who they are, the weather, the time and what you said before. They also know their own
+  situation: whether they are hurt, what they hold, wear, carry and sell, what they were doing,
+  where home and work lie, their family by name, who is standing nearby, which monsters are in
+  sight, and how you look. `/questgiver senses <villager>` shows an operator what a villager
+  knows. `mods/questgivers`, a
   server-side mod written for this pack, answers MCA's chat requests on the server machine and
   has the replies written by Claude through the Claude Code command-line program, using the login
   of the account that runs the server. No API key is needed.
@@ -119,7 +123,7 @@ exists.
   calls into Chunky before Chunky is ready and the server hangs or crashes. Create and
   pre-generate the world with Chunky, then swap it for Distant Horizons; the server README gives
   the steps. Distant Horizons is preset to show existing terrain only and never to generate.
-- A villager's answer takes several seconds, and each one is a request against the server
+- A villager's answer takes about five seconds, and each one is a request against the server
   owner's Claude usage.
 - Villages generated before MCA Reborn was installed keep their vanilla villagers.
 - Terrain generation is slow. Pre-generate before playing.

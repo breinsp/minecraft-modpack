@@ -9,6 +9,8 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
@@ -69,6 +71,14 @@ public final class QuestGivers implements ModInitializer {
                             + ". Villagers give jobs: " + config.villagersGiveJobs + "."), false);
                     return 1;
                 }))
+                .then(Commands.literal("senses").then(Commands.argument("villager", EntityArgument.entity()).executes(ctx -> {
+                    // What this villager would know if spoken to now; the traveller is the one who asks, if a player.
+                    Entity villager = EntityArgument.getEntity(ctx, "villager");
+                    String senses = Senses.describe(ctx.getSource().getPlayer(), villager);
+                    ctx.getSource().sendSuccess(() -> Component.literal(senses.isEmpty()
+                            ? "Nothing is known about that." : villager.getName().getString() + ":\n" + senses.strip()), false);
+                    return 1;
+                })))
                 .then(Commands.literal("testwriter").executes(ctx -> {
                     CommandSourceStack src = ctx.getSource();
                     if (!writer.enabled()) {

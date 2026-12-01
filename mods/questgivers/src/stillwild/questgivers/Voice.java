@@ -289,6 +289,13 @@ final class Voice {
                         .append(memory.jobsDone == 1 ? " job" : " jobs").append(" for this villager before.\n");
             }
         }
+        if (mod.config.villagerSenses) {
+            String senses = Senses.describe(player, villager);
+            if (!senses.isEmpty()) {
+                facts.append("\nWhat the villager knows about themselves and this moment. It is background: they speak "
+                        + "from it when the talk comes to it, and never recite it:\n").append(senses).append("\n");
+            }
+        }
         if (fresh && !memory.lines.isEmpty()) {
             facts.append("From earlier meetings the villager remembers:\n");
             for (String line : memory.lines) {

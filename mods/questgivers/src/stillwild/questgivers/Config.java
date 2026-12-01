@@ -23,6 +23,11 @@ public final class Config {
         public String cliPath = "claude";
         /** Model for the command line: an alias such as haiku, sonnet or opus, or a full model name. */
         public String cliModel = "haiku";
+        /**
+         * Let the command-line model think before it answers. Off by default: answers come in two or three
+         * seconds instead of twenty or more, and a villager's line does not need it.
+         */
+        public boolean cliThinking = false;
         /** Model for the API. */
         public String model = "claude-opus-5-5";
         /** low, medium, high. Short dialogue rarely needs more than low. */
@@ -47,6 +52,12 @@ public final class Config {
     public boolean villagersGiveJobs = true;
     /** How many jobs a villager has on offer at a time. */
     public int jobsOnOffer = 3;
+    /**
+     * Villagers know their own state and surroundings when they answer: health, what they hold, wear, carry
+     * and trade, what they are doing, where home and work are, their family, who and what is nearby, and how
+     * the traveller in front of them looks.
+     */
+    public boolean villagerSenses = true;
     /** How many lines of earlier meetings a villager keeps in mind per player. */
     public int memoryLines = 12;
 

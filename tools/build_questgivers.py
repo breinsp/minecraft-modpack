@@ -108,7 +108,7 @@ def main():
     if not minecraft or not loader:
         raise SystemExit("Run python tools/build_zshim.py first (it downloads the server jar and the Fabric loader)")
     sdk = sdk_libraries(jdk)
-    classpath = os.pathsep.join(minecraft + loader + fabric_modules() + pack_mods("village-bounties") + sdk)
+    classpath = os.pathsep.join(minecraft + loader + fabric_modules() + pack_mods("village-bounties", "minecraft-comes-alive-reborn") + sdk)
 
     build = os.path.join(SRC, "build")
     shutil.rmtree(build, ignore_errors=True)

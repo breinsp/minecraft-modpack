@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "questgivers",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "name": "Quest Givers",
   "description": "Server-side: gives the villagers of MCA Reborn their voice, written by Claude through the Claude Code command-line program, and lets them hand out and take back Village Bounties jobs in conversation.",
   "environment": "*",
