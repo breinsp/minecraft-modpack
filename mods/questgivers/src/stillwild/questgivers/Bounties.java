@@ -10,13 +10,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
  * The jobs themselves come from the Village Bounties mod: it rolls them from its data-driven pools,
- * tracks kills and deliveries, shows progress on its HUD and pays the reward. A character here acts
+ * tracks kills and deliveries, shows progress on its HUD and pays the reward. A villager here acts
  * as a walking bounty board for that system.
  */
 public final class Bounties {
@@ -25,55 +26,50 @@ public final class Bounties {
     }
 
     private final QuestGivers mod;
-    private final Map<String, Offers> offers = new HashMap<>();
+    private final Map<UUID, Offers> offers = new HashMap<>();
 
     Bounties(QuestGivers mod) {
         this.mod = mod;
     }
 
-    /** The jobs this character has today. Rolled once per in-game day. */
-    List<BountyDefinition> offers(Model.Npc npc, ServerLevel level) {
+    /** The jobs this villager has today. Rolled once per in-game day. */
+    List<BountyDefinition> offers(UUID giver, BoardFlavor flavor, ServerLevel level) {
         long day = level.getGameTime() / 24000L;
-        Offers current = offers.get(npc.id);
+        Offers current = offers.get(giver);
         if (current == null || current.day != day) {
             List<BountyDefinition> previous = current == null ? List.of() : current.list;
-            List<BountyDefinition> rolled = BoardRoller.roll(flavor(npc), npc.uuid(), mod.config.jobsOnOffer, previous);
+            List<BountyDefinition> rolled = BoardRoller.roll(flavor, giver, mod.config.jobsOnOffer, previous);
             current = new Offers(day, rolled.stream().limit(Math.max(1, mod.config.jobsOnOffer)).toList());
-            offers.put(npc.id, current);
+            if (offers.size() > 2000) {
+                offers.clear(); // villagers met long ago; their lists are rolled again when needed
+            }
+            offers.put(giver, current);
         }
         return current.list;
     }
 
-    static BoardFlavor flavor(Model.Npc npc) {
-        try {
-            return npc.flavor == null ? BoardFlavor.GENERIC : BoardFlavor.valueOf(npc.flavor);
-        } catch (IllegalArgumentException e) {
-            return BoardFlavor.GENERIC;
-        }
-    }
-
     /** Village Bounties knows vanilla biomes; this maps the pack's own biome names onto its job themes. */
-    static String flavorForBiome(String biomePath) {
+    static BoardFlavor flavorForBiome(String biomePath) {
         String b = biomePath.toLowerCase();
         if (containsAny(b, "snow", "frozen", "arctic", "tundra", "glacier", "ice")) {
-            return BoardFlavor.SNOWY.name();
+            return BoardFlavor.SNOWY;
         }
         if (containsAny(b, "taiga", "boreal", "spruce", "fir", "pine", "conifer", "larch", "aspen")) {
-            return BoardFlavor.TAIGA.name();
+            return BoardFlavor.TAIGA;
         }
         if (containsAny(b, "desert", "arid", "xeric", "painted", "salt", "badlands", "scrub")) {
-            return BoardFlavor.DESERT.name();
+            return BoardFlavor.DESERT;
         }
         if (containsAny(b, "savanna", "tropical", "monsoon", "mediterranean")) {
-            return BoardFlavor.SAVANNA.name();
+            return BoardFlavor.SAVANNA;
         }
         if (containsAny(b, "swamp", "marsh", "bog", "fen", "bayou", "mire", "muskeg", "wetland", "mangrove")) {
-            return BoardFlavor.SWAMP.name();
+            return BoardFlavor.SWAMP;
         }
         if (containsAny(b, "plains", "prairie", "meadow", "field", "steppe", "grass", "forest", "wood")) {
-            return BoardFlavor.PLAINS.name();
+            return BoardFlavor.PLAINS;
         }
-        return BoardFlavor.GENERIC.name();
+        return BoardFlavor.GENERIC;
     }
 
     private static boolean containsAny(String s, String... parts) {
@@ -86,7 +82,7 @@ public final class Bounties {
     }
 
     static String describe(BountyDefinition job) {
-        return BountyText.bountyName(job).getString() + " (" + job.emeraldReward() + " emeralds)";
+        return BountyText.bountyName(job).getString() + " (pays " + job.emeraldReward() + " emeralds)";
     }
 
     static String describe(ActiveBounty job) {
@@ -98,34 +94,30 @@ public final class Bounties {
         return VillageBountiesState.get(player).activeBounty();
     }
 
-    boolean givenBy(ActiveBounty job, Model.Npc npc) {
-        return npc.uuid().equals(job.sourceBoardId());
+    boolean givenBy(ActiveBounty job, UUID giver) {
+        return giver.equals(job.sourceBoardId());
     }
 
     /** @return false when the player already has a job or Village Bounties' cooldown applies */
-    boolean accept(ServerPlayer player, Model.Npc npc, int index) {
-        List<BountyDefinition> list = offers(npc, player.level());
+    boolean accept(ServerPlayer player, UUID giver, BoardFlavor flavor, int index) {
+        List<BountyDefinition> list = offers(giver, flavor, player.level());
         if (index < 0 || index >= list.size()) {
             return false;
         }
-        return VillageBountiesState.accept(player, list.get(index), npc.uuid());
+        return VillageBountiesState.accept(player, list.get(index), giver);
     }
 
-    /** Take the goods or count the kills and pay out, next to the character. */
-    boolean handIn(ServerPlayer player, Model.Npc npc) {
+    /** Take the goods or count the kills and pay out, next to the villager. */
+    boolean handIn(ServerPlayer player, UUID giver, BlockPos at) {
         Optional<ActiveBounty> job = active(player);
-        if (job.isEmpty() || !job.get().complete()) {
+        if (job.isEmpty() || !job.get().complete() || !givenBy(job.get(), giver)) {
             return false;
         }
-        if (!VillageBountiesState.complete(player, new BlockPos(npc.x, npc.y + 1, npc.z))) {
+        if (!VillageBountiesState.complete(player, at)) {
             return false;
         }
-        mod.store.data.memory(player.getUUID(), npc).jobsDone++;
+        mod.store.data.memory(player.getUUID(), giver).jobsDone++;
         mod.store.markDirty();
         return true;
-    }
-
-    void giveUp(ServerPlayer player) {
-        VillageBountiesState.cancel(player);
     }
 }

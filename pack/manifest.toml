@@ -27,7 +27,10 @@ both = [
   "better-combat", "combat-roll",
   # creatures
   "naturalist", "friends-and-foes", "variants-and-ventures", "mutant-monsters", "the-graveyard-fabric",
-  # jobs: procedurally rolled kill and delivery bounties; the village characters hand them out
+  # villagers: every villager becomes a named person with a home, a job and relationships;
+  # some are guards and archers who carry weapons and armour and fight monsters
+  "minecraft-comes-alive-reborn",
+  # jobs: procedurally rolled kill and delivery bounties from village boards
   "village-bounties",
   # furniture: old, rustic farmhouse pieces
   "farmhouse-decorations",
@@ -47,7 +50,6 @@ server = [
   "structory-towers",
   "moogs-voyager-structures",
   "explorify",
-  "villager-names-serilum",
 ]
 
 # Client only: rendering, sound, particles, interface.

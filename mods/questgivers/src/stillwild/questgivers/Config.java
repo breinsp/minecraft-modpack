@@ -16,7 +16,7 @@ public final class Config {
          * "cli"  the Claude Code command-line program, using the login of the user who runs the server (default);
          * "api"  the Claude API, with a key from the environment variable named in apiKeyEnv;
          * "auto" the command line if it is installed, otherwise the API;
-         * "off"  always the written templates.
+         * "off"  villagers do not answer free talk.
          */
         public String mode = "cli";
         /** Command used to start Claude Code. Give a full path if it is not on the server's PATH. */
@@ -29,7 +29,7 @@ public final class Config {
         public String effort = "low";
         /** Name of the environment variable holding the API key. The key itself never goes in this file. */
         public String apiKeyEnv = "ANTHROPIC_API_KEY";
-        /** Language the characters speak. */
+        /** Language the villagers fall back to when it is unclear which one the player is using. */
         public String language = "English";
         /** One or two sentences of tone for the writer. */
         public String tone = "Quiet, weathered, understated. A cold and sparsely settled land. No modern words, no jokes about being in a game.";
@@ -38,16 +38,17 @@ public final class Config {
     }
 
     public Llm llm = new Llm();
-    public int npcsPerVillage = 2;
-    public int villageSearchRadius = 64;
-    /** How many jobs a character has on offer at a time. */
+    /**
+     * Port on this machine where the villagers' chat is answered. MCA Reborn's villagerChatAIEndpoint in
+     * config/mca.json must point here: http://127.0.0.1:PORT/v1/chat/completions
+     */
+    public int chatPort = 8766;
+    /** Villagers offer the jobs of the Village Bounties mod when the talk turns to work. */
+    public boolean villagersGiveJobs = true;
+    /** How many jobs a villager has on offer at a time. */
     public int jobsOnOffer = 3;
-    /** How far from home a character strolls, in blocks. 0 makes them stand still. */
-    public int wanderRadius = 7;
-    /** Seconds between unprompted remarks to a player standing nearby. 0 switches them off. */
-    public int remarkEverySeconds = 75;
-    /** How many lines of a conversation a character keeps in mind per player. */
-    public int memoryLines = 10;
+    /** How many lines of earlier meetings a villager keeps in mind per player. */
+    public int memoryLines = 12;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 

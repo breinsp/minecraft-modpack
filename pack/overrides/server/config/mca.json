@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "allowedSpawnReasons": ["natural", "structure", "chunk_generation", "breeding", "conversion", "spawn_item_use", "command"],
+  "guardSpawnFraction": 0.3,
+  "guardsTargetMonsters": true,
+  "enableVillagerChatAI": true,
+  "villagerChatAIEndpoint": "http://127.0.0.1:8766/v1/chat/completions",
+  "villagerChatAIIncludeSessionInformation": true,
+  "villagerChatAIUseTools": true,
+  "villagerChatAISystemPrompt": "You are a villager in a cold, sparsely settled land of forests, moors and mountains. You know your village and the country around it, and nothing of any other world."
+}

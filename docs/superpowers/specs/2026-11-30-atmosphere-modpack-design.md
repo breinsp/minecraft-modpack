@@ -178,7 +178,7 @@ Resource packs, shaders, Mod Menu and Roughly Enough Items were not checked for 
 | Magic | Gameplay | Spell Engine with the RPG Series: Wizards, Paladins & Priests, Rogues & Warriors, Archers, Runes, Jewelry, Skill Tree, Arsenal, Armory, Relics, Village Taverns |
 | Combat | Gameplay | Better Combat, Combat Roll |
 | Creatures | Gameplay | Naturalist (wildlife), The Graveyard, Variants&Ventures, Friends&Foes, Mutant Monsters. Each must pass the visual-clash check and be proven to spawn in Still Life biomes. |
-| Villagers | Lived-in settlements | Vanilla villagers with Villager Names. No MCA Reborn. The later quest NPC mod brings its own characters. |
+| Villagers | Lived-in settlements | Changed 2026-12-01: MCA Reborn replaces all villagers; a third are armed guards and archers. The pack's own mod gives them their voice (Claude, through the Claude Code CLI) and lets them hand out Village Bounties jobs. Emeralds stay the currency; a generated data pack balances trades and loot. |
 | Travel and interface | Exploration | Xaero's World Map, Waystones, Nature's Compass, Explorer's Compass, Traveler's Backpack, Lootr, Shoulder Surfing Reloaded, Not Enough Animations, First-person Model, Mod Menu, Roughly Enough Items |
 
 The table is a candidate list, not the final list. The builder cuts it down by the rules below.

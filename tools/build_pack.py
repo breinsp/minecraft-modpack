@@ -183,6 +183,8 @@ def build():
                f"{pack['fabric_loader']}/{installer}/server/jar")
         subprocess.run(["curl", "-sSfL", "-A", UA, "-o", launcher, url], check=True)
     print(f"server set: {server} ({count} mods)")
+    # trade and loot balance, worked out from the mods that were just put in place
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_balance_pack.py")], check=True)
     return 0
 
 

@@ -22,8 +22,8 @@ Neither is committed. Build them:
 
 ```
 python tools/build_zshim.py           # compiles the helper mod (downloads a JDK 25 if needed)
-python tools/build_questgivers.py     # compiles the village character mod
-python tools/build_pack.py build      # client .mrpack and dist/server from pack/lock.json
+python tools/build_questgivers.py     # compiles the villager voice mod
+python tools/build_pack.py build      # client .mrpack, dist/server and the balance data pack
 python tools/make_still_life_port.py  # converts Still Life 0.3 into dist/server/world/datapacks
 ```
 
@@ -43,27 +43,46 @@ and set that profile's game directory to `dist/client`.
   quality preset in its settings.
 - Distant terrain comes from the server and covers the pre-generated area.
 
-## Village characters
+## Villagers
 
-`mods/questgivers` is a server-side mod written for this pack. Each village gets two named people
-with a trade and a past. They stroll about by day, go home at night, turn to face you, mutter the
-odd remark, and remember what you said and which jobs you did for them. Right-click one to talk:
-buttons for work and for their story, and a text field to say anything you like.
+Every villager is a person: the pack uses MCA Reborn, which replaces villagers with named,
+player-shaped people who have homes, jobs, moods and relationships. On top of that:
 
-- The jobs come from the Village Bounties mod (deliveries, hunts); the characters only hand them
-  out and take them back. One job at a time, as in that mod.
-- What they say is written by Claude through the Claude Code command-line program, using the
-  login of the account that runs the server. No API key is needed. If the program is missing,
-  the characters fall back to written template lines and the text field is hidden.
-- Players need nothing extra: the characters are vanilla mannequin entities and the conversation
-  window is a vanilla dialog.
-- Settings are in `config/questgivers.json` on the server (model, language, tone, how many
-  characters per village, how far they wander). `/questgiver list` shows who exists.
+- **They defend themselves.** About a third of them are guards and archers with weapons and
+  armour, and they attack every hostile creature, including the ones other mods add. The share
+  and the gear are settings in `config/mca.json` on the server.
+- **They talk.** Say a villager's name in chat near them and they answer, in character and aware
+  of who they are, the weather, the time and what you said before. `mods/questgivers`, a
+  server-side mod written for this pack, answers MCA's chat requests on the server machine and
+  has the replies written by Claude through the Claude Code command-line program, using the login
+  of the account that runs the server. No API key is needed.
+- **They give work.** Ask one for work and they offer jobs from the Village Bounties mod
+  (deliveries, hunts). Agree and the job is yours; come back when it is done and they pay. The
+  bounty boards in the villages still work.
 
-The game does not pause while you talk on a server, so pick a safe moment.
+Emeralds remain the currency.
 
 `mods/debugbridge` and `tools/bridge.py` are a development aid only (they let a script read the
 screen and press buttons in a running client). They are not part of the pack.
+
+## Trades and loot
+
+`tools/build_balance_pack.py` runs as part of the build. It reads the villager trades and chest
+loot of vanilla and of every mod in the pack and generates a world data pack:
+
+- mod villagers pay vanilla rates for goods (one of them paid 8 emeralds for 6 iron ingots,
+  where vanilla pays 1 for 4), and no item can be bought from one villager and sold to another
+  at a gain;
+- a few sales of end-game items are repriced or removed;
+- fitting vanilla professions sell items of the pack's mods: waystone scrolls from clerics,
+  the two compasses from cartographers, a backpack from leatherworkers, furniture from
+  shepherds and wandering traders; butchers, fishermen and leatherworkers buy the game and
+  fish that the creature mods add;
+- the handful of structure chests that held far more end-game loot than anything in vanilla
+  are thinned.
+
+The magic mods already place their own gear in chests by tier, so that part is left alone.
+`dist/balance-report.txt` lists every change. The rules are at the top of the script.
 
 ## Still Life on 26.2
 
@@ -100,8 +119,9 @@ exists.
   calls into Chunky before Chunky is ready and the server hangs or crashes. Create and
   pre-generate the world with Chunky, then swap it for Distant Horizons; the server README gives
   the steps. Distant Horizons is preset to show existing terrain only and never to generate.
-- Character dialogue takes several seconds per reply, and each reply is one request against the
-  server owner's Claude usage.
+- A villager's answer takes several seconds, and each one is a request against the server
+  owner's Claude usage.
+- Villages generated before MCA Reborn was installed keep their vanilla villagers.
 - Terrain generation is slow. Pre-generate before playing.
 - Structure and creature mods other than Dungeons and Taverns and Towns and Towers have not been
   checked for whether they appear in every Still Life biome.

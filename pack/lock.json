@@ -37,12 +37,12 @@
    "sha1": "f33e2ceddb27b34a52b30a1e3b83772386e21acb",
    "sha512": "9a7968fc8cf90ec7e50ae5f612cbb55061d1ca8e9ba0d5744ffc610547e681d7297c7c2cc01254639cfc2a3ff77f60f8ef1c346bfd408ad43f20fb100341b972",
    "requires": [
-    "fabric-api",
     "ranged-weapon-api",
-    "structure-pool-api",
     "armor-model-api",
-    "spell-engine",
-    "bundle-api"
+    "bundle-api",
+    "fabric-api",
+    "structure-pool-api",
+    "spell-engine"
    ]
   },
   "architectury-api": {
@@ -109,8 +109,8 @@
    "sha1": "0ccd2554865e006ad794d13298f18700be84f165",
    "sha512": "ab89d211a4d88b49c2ce84b5308fbee7d81d31d1af9e0bbc095ef21b812f4e064ef3a57ad9061a305fd5786df7b8084de6f83cee8d55ccf9e4dc311226b99f70",
    "requires": [
-    "spell-engine",
     "fabric-api",
+    "spell-engine",
     "ranged-weapon-api"
    ]
   },
@@ -144,8 +144,8 @@
    "sha512": "f70ca714b7316c839c801c210aab82f3e173637bc358edaa21a125b5e39e44ef176899a63bcbe13e00af0adf4a9ea91a85c7f6e7ac6bf5fbd8ec1c380fe98911",
    "requires": [
     "resourceful-config",
-    "architectury-api",
-    "fabric-api"
+    "fabric-api",
+    "architectury-api"
    ]
   },
   "better-combat": {
@@ -224,20 +224,6 @@
    "sha512": "37b1e402f0df5a383656e21a38ee18cdd15cb4ba3fb62fbeba82ef4b959a4479fc32718ac0d9d154a7d9104c5f7315bfa67dbeced0b8ff240b8039d4848d5df1",
    "requires": []
   },
-  "collective": {
-   "kind": "mod",
-   "side": "server",
-   "role": "dependency",
-   "version": "26.2.0-8.67-fabric+forge+neo",
-   "type": "release",
-   "published": "2026-10-26",
-   "filename": "collective-26.2.0-8.67.jar",
-   "url": "https://cdn.modrinth.com/data/e0M1UDsY/versions/RlwQ4RGd/collective-26.2.0-8.67.jar",
-   "size": 1333274,
-   "sha1": "10fa02f71c89845d62cb9adc73c0bb641a46eae3",
-   "sha512": "933fdf01efed0b2652dcd69d2606201909f349ffae9b05b4df9cec1fae3ed4009f1811d666acc71a3626bd7ea2908cd5be8735b65616940d6ddb64dab554e53a",
-   "requires": []
-  },
   "combat-roll": {
    "kind": "mod",
    "side": "both",
@@ -252,8 +238,8 @@
    "sha512": "563616598628a47cd2cedc6b26ffcc37c4bbd5ffc068c3e62281dc0ccd740967d869bc0e2014b6bb714df8512ef665b12dd78bfc2177d2c93ad071e35561bf38",
    "requires": [
     "player-animation-library",
-    "fabric-api",
-    "cloth-config"
+    "cloth-config",
+    "fabric-api"
    ]
   },
   "complementary-unbound": {
@@ -551,8 +537,8 @@
    "sha1": "9a5f7f95c274ce2aa110cf19297426d63955b561",
    "sha512": "ce2d3df367b431eb0db33c64c95dc281581ad51d15f4776f7b1d0076588eb001dd087b535006dc6c3b8dbf57ba79d2952fb3a0811d35a9ec776b012c958b6052",
    "requires": [
-    "not-enough-animations",
-    "fabric-api"
+    "fabric-api",
+    "not-enough-animations"
    ]
   },
   "forge-config-api-port": {
@@ -759,6 +745,22 @@
     "fabric-api"
    ]
   },
+  "minecraft-comes-alive-reborn": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "8.1.11+26.2",
+   "type": "release",
+   "published": "2026-08-29",
+   "filename": "mca-fabric-8.1.11+26.2.jar",
+   "url": "https://cdn.modrinth.com/data/1W98a849/versions/4Wyg5fOK/mca-fabric-8.1.11%2B26.2.jar",
+   "size": 11465579,
+   "sha1": "01ca28996b952828f215db50fec76c4d66ab160f",
+   "sha512": "c21912cd0aa5db497609389ef04cd5d7c7484f4dab58bbf07af82c309f062c2b7360a7758ad6ae13aea3d715309eaa8aa761395ef6646f304d66e302736d5614",
+   "requires": [
+    "fabric-api"
+   ]
+  },
   "modmenu": {
    "kind": "mod",
    "side": "client",
@@ -772,8 +774,8 @@
    "sha1": "b61cf1b1308149a4d5c220ac6854210a415a05c4",
    "sha512": "00bb958327190bc82955491e1df1b92ba09c67c79805ef6fd3244f3fdb79570c6110476cf2b916fe44ddb67fae845b31227110059ea24f8acc6e53df9992ccb0",
    "requires": [
-    "fabric-api",
-    "placeholder-api"
+    "placeholder-api",
+    "fabric-api"
    ]
   },
   "moogs-structure-lib": {
@@ -819,8 +821,8 @@
    "sha1": "cb05d50ee59b4536d31166e14e413b3bcb85b1e4",
    "sha512": "b8f142a1a924bedb01960ebe4918897e077e77fb741e4c53a8032e8ccd099d2dbe844b04753b725b4d6760e5cd92fa5957de413100bd2e5370cf53633ca61da6",
    "requires": [
-    "puzzles-lib",
     "forge-config-api-port",
+    "puzzles-lib",
     "fabric-api"
    ]
   },
@@ -883,8 +885,8 @@
    "sha1": "1ea01519868ee3ea8b1037d4992e0e7b09ac23b1",
    "sha512": "237dc9e2cbcb28c4a1b02a73a14afd5b062ec23dce486b18d3f391d3cbc2cc9e760cff226efef1a267b6cc5f4b2c1ced3276c3912a1bd3e8d78e36eb540f8dca",
    "requires": [
-    "runes",
     "armor-model-api",
+    "runes",
     "structure-pool-api",
     "fabric-api",
     "spell-engine"
@@ -1170,10 +1172,10 @@
    "sha512": "80e5158712fc46b2bc886dcc51c6079f83d911238c2990705bf03d961086866e3a53bcddfa4c16ec9fa95f2b18af6fcaf383fdf6744c9971efbb2e086896e921",
    "requires": [
     "fabric-api",
-    "spell-engine",
     "ranged-weapon-api",
     "critical-strike",
-    "skills"
+    "skills",
+    "spell-engine"
    ]
   },
   "skills": {
@@ -1249,10 +1251,10 @@
    "sha1": "d004b43373ceaa0e656c80067a8c43e37c7b9a06",
    "sha512": "9210a8348b89cbb999d81aa96b1bafaacc287dc5a820ce75d9a33a162bf9ed0f7ddc5a408ce11147f6dfdc6f4ede46f9a027c43bc44fccb8e3d61db862a48f92",
    "requires": [
-    "player-animation-library",
     "cloth-config",
     "spell-power",
     "fabric-api",
+    "player-animation-library",
     "trinkets-updated"
    ]
   },
@@ -1411,8 +1413,8 @@
    "sha1": "8ab15a2f7b90fe5716272231180f91d3e579fecb",
    "sha512": "7f64303a3d447d655997b2400945b7021e01ae652fff8d59b39976594f1f4ae7cc5400996f9fc8ee162e650cf091f32ad18c27f4346fc471ecce2bcc44c8b267",
    "requires": [
-    "resourceful-lib",
-    "fabric-api"
+    "fabric-api",
+    "resourceful-lib"
    ]
   },
   "village-bounties": {
@@ -1444,22 +1446,6 @@
    "requires": [
     "structure-pool-api",
     "fabric-api"
-   ]
-  },
-  "villager-names-serilum": {
-   "kind": "mod",
-   "side": "server",
-   "role": "listed",
-   "version": "26.2.0-8.9-fabric+forge+neo",
-   "type": "release",
-   "published": "2026-10-20",
-   "filename": "villagernames-26.2.0-8.9.jar",
-   "url": "https://cdn.modrinth.com/data/gqRXDo8B/versions/ZgdoFgaC/villagernames-26.2.0-8.9.jar",
-   "size": 79568,
-   "sha1": "284d9daf058bab2a386278f26a3234c8337be686",
-   "sha512": "74358f57304a7a500bbb667192e64fbf14f4b28c580230e7962496e78a7f7041026d13ca253bd08b237e7548de9be705b25d37d05e3b9ba5b087c22d77a9cdc8",
-   "requires": [
-    "collective"
    ]
   },
   "villagerstradingplus": {
@@ -1524,9 +1510,9 @@
    "sha1": "908cca8f5ef57374e0caa8717d1c7f8c0362c28b",
    "sha512": "44adf00d5d23c342aa4c1bbade5319f10ae30f410392aa7fb3727bb8b658a6cf9a16da0df92d103572225cc5588dfa84254e7a2ed755b187642ade2c76dc8684",
    "requires": [
+    "shogi",
     "fabric-api",
-    "balm",
-    "shogi"
+    "balm"
    ]
   },
   "wizards": {
@@ -1544,9 +1530,9 @@
    "requires": [
     "structure-pool-api",
     "fabric-api",
-    "runes",
     "spell-engine",
-    "armor-model-api"
+    "armor-model-api",
+    "runes"
    ]
   },
   "xaeros-world-map": {
