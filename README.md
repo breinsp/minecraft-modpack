@@ -7,7 +7,11 @@ covered too: cooking (Farmer's Delight), sleeping bags, campfires that heal and 
 away, better riding and a horn that calls your horse, and a grave that keeps your things where
 you died.
 
-World generation uses vanilla blocks only. No mods that add large block palettes.
+The landscape is made of vanilla blocks only. Underground, Create adds zinc ore and its layered
+stone deposits, at Create's own settings.
+
+For building and storage there is Create (water wheels, windmills, cogs, millstones and presses;
+the Create Fly port for Fabric) and Tom's Simple Storage (one terminal for all connected chests).
 
 Status: version 0.1.0. The server set has been started and pre-generated on a test machine, and a
 client built from the same lock file (the plain game folder, see below) has joined it and played.

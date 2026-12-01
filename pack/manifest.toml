@@ -42,6 +42,11 @@ both = [
   "illager-invasion",
   # choose an enchantment instead of rolling for it
   "enchanting-infuser",
+  # machines of wood, stone and brass: water wheels, windmills, cogs, millstones, presses.
+  # Create Fly is the Fabric port of Create for current versions; the recipe viewer shows its recipes in REI.
+  "create-fly", "create-fly-recipe-viewer",
+  # one terminal for all connected chests, in wood and stone
+  "toms-storage",
   # exploration
   "better-archeology", "waystones", "travelersbackpack", "lootr", "natures-compass", "explorers-compass",
 ]

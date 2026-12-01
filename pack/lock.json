@@ -332,6 +332,34 @@
    "sha512": "02c709c3a6983f38cc5b4fca92b238ebf61c5f5c1c4ae86458905f8e2d2e7064a83786db22d8fb97162ecf3e0646d896e4d6060f77f6356427bb44e17a97f6c5",
    "requires": []
   },
+  "create-fly": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "26.2-rc-2-6.0.9-1",
+   "type": "release",
+   "published": "2026-06-14",
+   "filename": "create-fly-26.2-rc-2-6.0.9-1.jar",
+   "url": "https://cdn.modrinth.com/data/dKvj0eNn/versions/phlsMPgT/create-fly-26.2-rc-2-6.0.9-1.jar",
+   "size": 21412089,
+   "sha1": "fe6f561de7d3b13e384dce6482760f766cb00cc0",
+   "sha512": "2879187dcb1aa494710b71e4d967ac8f12d38e5f4b800652d38c484c1db3a38a72bf624e8dc0b53a457ccdf62f479c3264e1d5cbb2418e23da42bdce9c738f54",
+   "requires": []
+  },
+  "create-fly-recipe-viewer": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "1.0.3+fly-mc26.2",
+   "type": "release",
+   "published": "2026-11-09",
+   "filename": "CreateReiViewer-1.0.3+fly-mc26.2.jar",
+   "url": "https://cdn.modrinth.com/data/vMOBLOfr/versions/eVEDBrI1/CreateReiViewer-1.0.3%2Bfly-mc26.2.jar",
+   "size": 391935,
+   "sha1": "60e35d6f652b964985d99b9cafd0d54f5f24353d",
+   "sha512": "ac2dfae54c89e0ca325d8a9e5f7066889ae08e619136481f74c1a0e34d2ee87aceb779896e2472d6b7add482c978f598cfeb9628d4ffa705701ac1f8baecbf23",
+   "requires": []
+  },
   "creativecore": {
    "kind": "mod",
    "side": "client",
@@ -966,8 +994,8 @@
    "sha1": "cb05d50ee59b4536d31166e14e413b3bcb85b1e4",
    "sha512": "b8f142a1a924bedb01960ebe4918897e077e77fb741e4c53a8032e8ccd099d2dbe844b04753b725b4d6760e5cd92fa5957de413100bd2e5370cf53633ca61da6",
    "requires": [
-    "forge-config-api-port",
     "puzzles-lib",
+    "forge-config-api-port",
     "fabric-api"
    ]
   },
@@ -1428,10 +1456,10 @@
    "sha1": "d004b43373ceaa0e656c80067a8c43e37c7b9a06",
    "sha512": "9210a8348b89cbb999d81aa96b1bafaacc287dc5a820ce75d9a33a162bf9ed0f7ddc5a408ce11147f6dfdc6f4ede46f9a027c43bc44fccb8e3d61db862a48f92",
    "requires": [
+    "player-animation-library",
     "cloth-config",
     "spell-power",
     "fabric-api",
-    "player-animation-library",
     "trinkets-updated"
    ]
   },
@@ -1508,8 +1536,8 @@
    "sha1": "1b31ce631208cdafd890e7661cab37256046f9e8",
    "sha512": "1875740828316e7de0d047f4869c59beb3fe35b1232696085be0cfee38299839fed834f2d13c38bae0ce975c0e2edb4c19753c24ba9df31421b4e743b9e7af23",
    "requires": [
-    "fabric-api",
-    "fzzy-config"
+    "fzzy-config",
+    "fabric-api"
    ]
   },
   "the-graveyard-fabric": {
@@ -1529,6 +1557,20 @@
     "villagerstradingplus",
     "fabric-api"
    ]
+  },
+  "toms-storage": {
+   "kind": "mod",
+   "side": "both",
+   "role": "listed",
+   "version": "26.2-2.11.4-fabric",
+   "type": "release",
+   "published": "2026-10-15",
+   "filename": "toms_storage_fabric-26.2-2.11.4.jar",
+   "url": "https://cdn.modrinth.com/data/XZNI4Cpy/versions/cwif4LaZ/toms_storage_fabric-26.2-2.11.4.jar",
+   "size": 1882971,
+   "sha1": "c38ef96c9cb8d7576b5bb19596fed54d077a3892",
+   "sha512": "cc817c86d77f98812dfd4db2c6f982f49ac4de7ad94c1a5846d5fdd3e6eab767d024ee267cbebc1d83930881d3f82ac14a3f8d2a9217d80cae6621f5b15056df",
+   "requires": []
   },
   "towns-and-towers": {
    "kind": "mod",
