@@ -356,6 +356,10 @@ final class Senses {
         return String.join(", ", parts);
     }
 
+    static String article(String noun) {
+        return a(noun);
+    }
+
     private static String a(String noun) {
         if (noun.isEmpty() || noun.endsWith("s")) {
             return noun;  // leggings, boots, shears

@@ -106,6 +106,42 @@ final class McaFacts {
         return s.toString();
     }
 
+    /** Other villages this one knows of, nearest first, as lines a villager can speak from. */
+    static List<String> otherVillages(ServerLevel level, BlockPos from, int within, int limit) {
+        List<Village> others = new java.util.ArrayList<>();
+        for (Village v : net.conczin.mca.server.world.data.VillageManager.get(level)) {
+            double d = Math.sqrt(new BlockPos(v.getCenter()).distSqr(from));
+            if (d > 160 && d < within && v.getPopulation() > 0) {
+                others.add(v);
+            }
+        }
+        others.sort((a, b) -> Double.compare(new BlockPos(a.getCenter()).distSqr(from), new BlockPos(b.getCenter()).distSqr(from)));
+        List<String> lines = new java.util.ArrayList<>();
+        for (Village v : others.subList(0, Math.min(limit, others.size()))) {
+            BlockPos centre = new BlockPos(v.getCenter());
+            String name = v.getName() == null || v.getName().isBlank() ? "a village without a name" : "the village of " + v.getName();
+            lines.add(name + " (" + v.getPopulation() + " people), " + Rumours.howFar(from, centre) + " to the " + Rumours.compass(from, centre));
+        }
+        return lines;
+    }
+
+    /** How this villager stands with the player, in MCA's own count of hearts. 0 for anything that is not an MCA villager. */
+    static int hearts(ServerPlayer player, Entity entity) {
+        return entity instanceof VillagerEntityMCA villager ? villager.getVillagerBrain().getMemoriesForPlayer(player).getHearts() : 0;
+    }
+
+    /** Move the villager's regard for the player and their mood. */
+    static void regard(ServerPlayer player, Entity entity, int hearts, int mood) {
+        if (entity instanceof VillagerEntityMCA villager) {
+            if (hearts != 0) {
+                villager.getVillagerBrain().getMemoriesForPlayer(player).modHearts(hearts);
+            }
+            if (mood != 0) {
+                villager.getVillagerBrain().modifyMoodValue(mood);
+            }
+        }
+    }
+
     private static void family(StringBuilder s, String label, Stream<FamilyTreeNode> nodes, UUID traveller) {
         List<String> names = nodes.map(n -> who(n, traveller)).filter(n -> !n.isEmpty()).limit(8).toList();
         if (!names.isEmpty()) {

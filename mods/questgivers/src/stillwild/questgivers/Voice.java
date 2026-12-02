@@ -26,12 +26,16 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.gossip.GossipType;
+import net.minecraft.world.entity.npc.villager.Villager;
 
 /**
  * The villagers' voice. MCA Reborn sends every line a player says to a villager to a chat address
@@ -54,7 +58,11 @@ final class Voice {
     }
 
     /** What the game knows at the moment of the question; gathered on the server thread. */
-    private record Scene(String facts, List<String> actions, BoardFlavor flavor) {
+    private record Scene(String facts, List<String> actions, BoardFlavor flavor, List<Rumours.Place> places) {
+    }
+
+    /** What is known about the country around a villager, and whether it is still being searched. */
+    private record Country(List<Rumours.Place> known, boolean searching) {
     }
 
     private final QuestGivers mod;
@@ -176,10 +184,16 @@ final class Voice {
         system = system.strip();
 
         final boolean fresh = turns.isEmpty();
+        final List<Rumours.Place> places = playerId == null || villagerId == null || !mod.config.rumours
+                ? List.of() : placesNear(villagerId);
         Scene scene = playerId == null || villagerId == null ? null
-                : onServer(() -> scene(playerId, villagerId, fresh));
+                : onServer(() -> scene(playerId, villagerId, fresh, places));
 
         StringBuilder task = new StringBuilder();
+        String background = mod.world.background();
+        if (!background.isEmpty()) {
+            task.append("The land the villager lives in, as everyone there knows it:\n").append(background).append("\n\n");
+        }
         task.append("Who the villager is and what surrounds them, as the game describes it:\n").append(system).append("\n\n");
         if (scene != null && !scene.facts().isEmpty()) {
             task.append(scene.facts()).append("\n");
@@ -199,7 +213,16 @@ final class Voice {
         if (scene != null && !scene.actions().isEmpty()) {
             fields.put("action", "What the villager does because of this exchange. take_job_N only when the traveller has "
                     + "just clearly agreed to take job number N; hand_in only when the traveller says the job is done or "
-                    + "asks for their pay; otherwise none. One of: none, " + String.join(", ", scene.actions()) + ".");
+                    + "asks for their pay; draw_map_N only when the traveller has just asked for a map, or to be shown the "
+                    + "way, to place number N and the villager is willing; otherwise none. One of: none, "
+                    + String.join(", ", scene.actions()) + ".");
+        }
+        if (scene != null && mod.config.talkHasConsequences) {
+            fields.put("feeling", "How this exchange leaves the villager feeling about the traveller. warmer: the traveller "
+                    + "did something for the villager or was notably kind, generous or good company. same: ordinary talk, "
+                    + "questions and requests, which is most exchanges. colder: rude, pushy or dismissive. "
+                    + "offended: they insulted, mocked or lied to the villager. threatened: they threatened the villager or "
+                    + "their own. One of: warmer, same, colder, offended, threatened.");
         }
         if (!commands.isEmpty()) {
             StringBuilder list = new StringBuilder("Something the traveller asked the villager to do. Only when they asked "
@@ -208,7 +231,7 @@ final class Voice {
             fields.put("command", list.append(".").toString());
         }
 
-        Optional<Map<String, String>> written = mod.writer.write(mod.writer.voicePrompt(), task.toString(), fields)
+        Optional<Map<String, String>> written = mod.writer.write(Writer.Occasion.CHAT, mod.writer.voicePrompt(), task.toString(), fields)
                 .get(mod.config.llm.timeoutSeconds + 15L, TimeUnit.SECONDS);
         if (written.isEmpty()) {
             return error("The villager looks at you and says nothing. (Their voice is not available right now.)");
@@ -216,6 +239,7 @@ final class Voice {
         String message = written.get().get("message");
         String action = written.get().getOrDefault("action", "none").strip().toLowerCase();
         String command = written.get().getOrDefault("command", "none").strip();
+        final String feeling = written.get().getOrDefault("feeling", "same").strip().toLowerCase();
         if (!commands.containsKey(command)) {
             command = "";
         }
@@ -223,7 +247,7 @@ final class Voice {
             final String speaker = last.speaker();
             final String heard = said;
             Supplier<Boolean> after = () -> {
-                afterReply(playerId, villagerId, scene, speaker, heard, message, action);
+                afterReply(playerId, villagerId, scene, speaker, heard, message, action, feeling);
                 return true;
             };
             onServer(after);
@@ -247,7 +271,7 @@ final class Voice {
     }
 
     /** Server thread: what this villager knows about work and about this player. */
-    private Scene scene(UUID playerId, UUID villagerId, boolean fresh) {
+    private Scene scene(UUID playerId, UUID villagerId, boolean fresh, List<Rumours.Place> places) {
         ServerPlayer player = mod.server.getPlayerList().getPlayer(playerId);
         Entity villager = findEntity(villagerId);
         if (player == null || villager == null) {
@@ -296,17 +320,56 @@ final class Voice {
                         + "from it when the talk comes to it, and never recite it:\n").append(senses).append("\n");
             }
         }
+        List<Rumours.Place> shown = places.subList(0, Math.min(5, places.size()));
+        if (villager.level() instanceof ServerLevel level) {
+            BlockPos pos = villager.blockPosition();
+            String around = mod.world.around(level, pos);
+            if (!around.isEmpty()) {
+                facts.append(around).append("\n");
+            }
+            List<String> villages = otherVillages(level, pos);
+            if (!shown.isEmpty() || !villages.isEmpty()) {
+                facts.append("\nPlaces out in the country that the villager knows of. They are real, and the only ones "
+                        + "the villager knows:\n");
+                for (int i = 0; i < shown.size(); i++) {
+                    facts.append("  place ").append(i + 1).append(": ").append(mod.rumours.describe(level, pos, shown.get(i))).append("\n");
+                }
+                villages.forEach(line -> facts.append("  ").append(line).append("\n"));
+            }
+            if (!shown.isEmpty() && adult) {
+                long day = level.getDefaultClockTime() / 24000L;
+                if (memory.mapDay == day) {
+                    facts.append("They have already drawn the traveller a map today and will not draw another; pointing the way costs nothing.\n");
+                } else if (memory.jobsDone > 0 || hearts(player, villager) >= mod.config.heartsForAMap) {
+                    facts.append("They think well enough of the traveller to draw them a map to one of these places, if asked.\n");
+                    for (int i = 0; i < shown.size(); i++) {
+                        actions.add("draw_map_" + (i + 1));
+                    }
+                } else {
+                    facts.append("They do not know the traveller well enough to draw them a map; pointing the way costs nothing.\n");
+                }
+            }
+        }
+        if (villager instanceof Villager trader) {
+            int reputation = trader.getPlayerReputation(player);
+            if (reputation <= -15) {
+                facts.append("Because of how the traveller has behaved, the villager asks more from them than from others.\n");
+            } else if (reputation >= 15) {
+                facts.append("The villager thinks well of the traveller and gives them better prices than others.\n");
+            }
+        }
         if (fresh && !memory.lines.isEmpty()) {
             facts.append("From earlier meetings the villager remembers:\n");
             for (String line : memory.lines) {
                 facts.append("  ").append(line).append("\n");
             }
         }
-        return new Scene(facts.toString(), actions, flavor);
+        return new Scene(facts.toString(), actions, flavor, shown);
     }
 
     /** Server thread: remember the exchange and do what the villager decided. */
-    private void afterReply(UUID playerId, UUID villagerId, Scene scene, String speaker, String said, String reply, String action) {
+    private void afterReply(UUID playerId, UUID villagerId, Scene scene, String speaker, String said, String reply,
+                            String action, String feeling) {
         Model.Memory memory = mod.store.data.memory(playerId, villagerId);
         int keep = mod.config.memoryLines;
         memory.remember(speaker + ": " + said, keep);
@@ -314,7 +377,13 @@ final class Voice {
         mod.store.markDirty();
         ServerPlayer player = mod.server.getPlayerList().getPlayer(playerId);
         Entity villager = findEntity(villagerId);
-        if (player == null || villager == null || !scene.actions().contains(action)) {
+        if (player == null || villager == null) {
+            return;
+        }
+        if (mod.config.talkHasConsequences) {
+            feel(player, villager, memory, feeling, keep);
+        }
+        if (!scene.actions().contains(action)) {
             return;
         }
         if (action.equals("hand_in")) {
@@ -323,6 +392,15 @@ final class Voice {
                 note(player, "Job handed in.", ChatFormatting.GREEN);
             } else {
                 note(player, "The job is not finished yet.", ChatFormatting.GRAY);
+            }
+        } else if (action.startsWith("draw_map_") && villager.level() instanceof ServerLevel level) {
+            int index = action.charAt(action.length() - 1) - '1';
+            if (index >= 0 && index < scene.places().size()) {
+                Rumours.Place place = scene.places().get(index);
+                mod.rumours.drawMap(level, player, place, villager.getName().getString());
+                memory.mapDay = level.getDefaultClockTime() / 24000L;
+                memory.remember("(The villager drew the traveller a map to the " + place.name() + ".)", keep);
+                note(player, villager.getName().getString() + " draws you a map to the " + place.name() + ".", ChatFormatting.GREEN);
             }
         } else if (action.startsWith("take_job_")) {
             int index = action.charAt(action.length() - 1) - '1';
@@ -334,6 +412,129 @@ final class Voice {
                 note(player, "No job was taken: you already carry one, or took one only moments ago.", ChatFormatting.GRAY);
             }
         }
+    }
+
+    /**
+     * How the traveller spoke changes how the villager regards them: liking and mood in MCA's own terms,
+     * and the game's reputation, which sets the prices this villager asks from this player.
+     */
+    private void feel(ServerPlayer player, Entity villager, Model.Memory memory, String feeling, int keep) {
+        String name = villager.getName().getString();
+        int hearts;
+        int mood;
+        GossipType gossip;
+        int weight;
+        String note;
+        ChatFormatting colour = ChatFormatting.GRAY;
+        switch (feeling) {
+            case "warmer" -> {
+                long day = villager.level() instanceof ServerLevel level ? level.getDefaultClockTime() / 24000L : 0;
+                if (memory.warmthDay != day) {
+                    memory.warmthDay = day;
+                    memory.warmth = 0;
+                }
+                if (memory.warmth >= 3) {
+                    return;  // pleasant talk only goes so far in one day
+                }
+                memory.warmth++;
+                hearts = 2;
+                mood = 1;
+                gossip = GossipType.MINOR_POSITIVE;
+                weight = 1;
+                note = name + " thinks a little better of you.";
+            }
+            case "colder" -> {
+                hearts = -3;
+                mood = -1;
+                gossip = GossipType.MINOR_NEGATIVE;
+                weight = 2;
+                note = name + " thinks less of you.";
+            }
+            case "offended" -> {
+                hearts = -10;
+                mood = -3;
+                gossip = GossipType.MINOR_NEGATIVE;
+                weight = 10;
+                note = name + " is offended.";
+                colour = ChatFormatting.RED;
+                memory.remember("(The traveller offended the villager.)", keep);
+            }
+            case "threatened" -> {
+                hearts = -25;
+                mood = -6;
+                gossip = GossipType.MAJOR_NEGATIVE;
+                weight = 10;
+                note = name + " is afraid of you, and will not forget it.";
+                colour = ChatFormatting.RED;
+                memory.remember("(The traveller threatened the villager.)", keep);
+            }
+            default -> {
+                return;
+            }
+        }
+        if (villager instanceof Villager trader) {
+            trader.getGossips().add(player.getUUID(), gossip, weight);
+        }
+        if (FabricLoader.getInstance().isModLoaded("mca")) {
+            try {
+                McaFacts.regard(player, villager, hearts, mood);
+            } catch (Throwable t) {
+                QuestGivers.LOG.debug("A villager's regard could not be changed: {}", t.toString());
+            }
+        }
+        mod.store.markDirty();
+        note(player, note, colour);
+    }
+
+    private static int hearts(ServerPlayer player, Entity villager) {
+        if (FabricLoader.getInstance().isModLoaded("mca")) {
+            try {
+                return McaFacts.hearts(player, villager);
+            } catch (Throwable t) {
+                return 0;
+            }
+        }
+        return 0;
+    }
+
+    private static List<String> otherVillages(ServerLevel level, BlockPos from) {
+        if (FabricLoader.getInstance().isModLoaded("mca")) {
+            try {
+                return McaFacts.otherVillages(level, from, 6000, 3);
+            } catch (Throwable t) {
+                QuestGivers.LOG.debug("Other villages could not be listed: {}", t.toString());
+            }
+        }
+        return List.of();
+    }
+
+    /**
+     * The real places around a villager. The country is searched when a player first comes near; if that is
+     * still going on when they speak, this waits a few seconds for it and otherwise answers without places.
+     */
+    private List<Rumours.Place> placesNear(UUID villagerId) {
+        try {
+            for (int waited = 0; waited < 32; waited++) {
+                Country country = onServer(() -> {
+                    Entity villager = findEntity(villagerId);
+                    if (villager == null || !(villager.level() instanceof ServerLevel level)) {
+                        return new Country(List.of(), false);
+                    }
+                    mod.rumours.lookAround(level, villager.blockPosition());
+                    return new Country(mod.rumours.remembered(level, villager.blockPosition()), mod.rumours.searching(villager.blockPosition()));
+                });
+                if (country.known() != null) {
+                    return country.known();
+                }
+                if (!country.searching()) {
+                    break;
+                }
+                Thread.sleep(250);
+            }
+        } catch (Exception e) {
+            QuestGivers.LOG.warn("The country around a villager could not be read: {}", e.toString());
+        }
+        return List.of();
     }
 
     private static void note(ServerPlayer player, String text, ChatFormatting colour) {

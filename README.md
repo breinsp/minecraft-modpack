@@ -72,6 +72,27 @@ player-shaped people who have homes, jobs, moods and relationships. On top of th
 - **They give work.** Ask one for work and they offer jobs from the Village Bounties mod
   (deliveries, hunts). Agree and the job is yours; come back when it is done and they pay. The
   bounty boards in the villages still work.
+- **They belong to a world.** When a world is first started, its history is written once: what
+  the land is called, who settled it, what broke it, who holds power, what people believe and
+  fear, and what they say about the ruins, towers and crypts in the wild. Every villager shares
+  it. The same step produces the parts that place names are built from, so every region has a
+  name, shown on screen when you first walk into it. `/questgiver world` shows the history.
+- **They know the country.** When you come near a village, the server looks up the real
+  structures around it (ruins, towers, crypts, raiders' camps, shrines, wrecks) and the other
+  villages. A villager who tells you of a lighthouse an hour's walk north-east is telling the
+  truth, and one who likes you well enough draws you a map to it, once a day.
+  `/questgiver places <villager>` lists what a villager knows.
+- **How you talk matters.** Each exchange can leave a villager thinking better or worse of you.
+  That moves their liking for you in MCA's terms, their mood, and the prices they ask. Insults
+  and threats are remembered. Pleasant talk only earns so much in one day.
+
+**When Claude is called.** The villager mod calls Claude on exactly two occasions: once when a
+world is set up, to write its history and name parts (two requests; again only if an operator
+types `/questgiver world write`), and when a player says something to a villager (one request per
+line spoken). Nothing else calls it: no timers, no background jobs, no villagers who speak
+unasked, no text prepared ahead of need. Region names, titles, the search for places, reputation
+and maps all work from what is stored and from the game itself. `/questgiver status` shows how
+many requests of each kind have been made since the server started.
 
 Emeralds remain the currency.
 

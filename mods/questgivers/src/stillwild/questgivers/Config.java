@@ -59,6 +59,23 @@ public final class Config {
      * the traveller in front of them looks.
      */
     public boolean villagerSenses = true;
+    /**
+     * Have Claude write this world's history and the parts its place names are built from, once, when a
+     * world without them first starts (two requests). Villagers then share that background, and every
+     * region has a name. Nothing is written again afterwards.
+     */
+    public boolean worldLore = true;
+    /** Show a region's name when a player walks into it. */
+    public boolean regionTitles = true;
+    /** Villagers know of real places in the wild and of other villages, and say where they lie. */
+    public boolean rumours = true;
+    /** A villager who likes a player well enough draws them a map to such a place, once a day. */
+    public int heartsForAMap = 10;
+    /**
+     * How a player speaks to a villager changes how the villager regards them: their liking (MCA's
+     * hearts), their mood, and through the game's own reputation the prices they ask.
+     */
+    public boolean talkHasConsequences = true;
     /** How many lines of earlier meetings a villager keeps in mind per player. */
     public int memoryLines = 12;
 

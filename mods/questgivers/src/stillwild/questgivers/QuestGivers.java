@@ -1,7 +1,6 @@
 package stillwild.questgivers;
 
 import com.mojang.brigadier.CommandDispatcher;
-import java.util.LinkedHashMap;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -13,14 +12,26 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.LevelResource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Gives the villagers of MCA Reborn their voice and their work. MCA makes every villager a person
- * who lives, works and fights in the village; this mod answers what players say to them, written by
- * Claude, and lets them hand out and take back the jobs of the Village Bounties mod in conversation.
+ * Gives the villagers of MCA Reborn their voice, their work and a world to belong to. MCA makes every
+ * villager a person who lives, works and fights in the village. This mod answers what players say to
+ * them, written by Claude; lets them hand out and take back the jobs of the Village Bounties mod in
+ * conversation; gives the world a written history and names for its regions; lets villagers tell of
+ * real places out in the country; and makes how a player speaks to them matter.
+ *
+ * THE RULE ABOUT CLAUDE. This mod calls Claude on exactly two occasions:
+ *   1. when a world is set up: its history and name parts are written once and stored
+ *      (again only if an operator types /questgiver world write);
+ *   2. when a player says something to a villager: one request per line the player speaks.
+ * Nothing else may call it. No timers, no background jobs, no villagers who speak unasked, no text
+ * prepared ahead of need. Everything between those two occasions (region names, titles on the screen,
+ * finding places, reputation, maps) works from what is stored and from the game itself. Writer.write
+ * makes every caller name its occasion, and /questgiver status shows the count of each.
  */
 public final class QuestGivers implements ModInitializer {
 
@@ -32,6 +43,8 @@ public final class QuestGivers implements ModInitializer {
     MinecraftServer server;
     final Bounties bounties = new Bounties(this);
     final Voice voice = new Voice(this);
+    final World world = new World(this);
+    final Rumours rumours = new Rumours(this);
     private int ticks;
 
     @Override
@@ -43,9 +56,13 @@ public final class QuestGivers implements ModInitializer {
             store.load();
             writer = new Writer(config.llm);
             voice.start(config.chatPort);
+            if (config.worldLore && store.data.lore == null) {
+                world.setUp(LOG::info);  // occasion 1: once per world
+            }
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(s -> {
             voice.stop();
+            rumours.stop();
             if (store != null) {
                 store.saveIfDirty();
             }
@@ -54,7 +71,17 @@ public final class QuestGivers implements ModInitializer {
             }
         });
         ServerTickEvents.END_SERVER_TICK.register(s -> {
-            if (store != null && ++ticks % 1200 == 0) {
+            if (store == null) {
+                return;
+            }
+            ticks++;
+            if (ticks % 40 == 0) {
+                world.tick(s);  // region names on the screen; reads stored names only
+                if (config.rumours) {
+                    rumours.tick(s);  // searches the country around villagers a player has come near; the game's own search
+                }
+            }
+            if (ticks % 1200 == 0) {
                 store.saveIfDirty();
             }
         });
@@ -68,7 +95,9 @@ public final class QuestGivers implements ModInitializer {
                     ctx.getSource().sendSuccess(() -> Component.literal("Writer: " + writer.describe()
                             + (writer.enabled() ? "" : " (not answering)") + ". Villager chat address: "
                             + (voice.running() ? "http://127.0.0.1:" + config.chatPort + "/v1/chat/completions" : "not open")
-                            + ". Villagers give jobs: " + config.villagersGiveJobs + "."), false);
+                            + ". Villagers give jobs: " + config.villagersGiveJobs + ". World background: "
+                            + (store.data.lore == null ? (world.settingUp() ? "being written" : "none") : "written (" + store.data.lore.realm + ")")
+                            + ". Requests to Claude since the server started: " + writer.callCount() + "."), false);
                     return 1;
                 }))
                 .then(Commands.literal("senses").then(Commands.argument("villager", EntityArgument.entity()).executes(ctx -> {
@@ -79,19 +108,47 @@ public final class QuestGivers implements ModInitializer {
                             ? "Nothing is known about that." : villager.getName().getString() + ":\n" + senses.strip()), false);
                     return 1;
                 })))
-                .then(Commands.literal("testwriter").executes(ctx -> {
+                .then(Commands.literal("world").executes(ctx -> {
                     CommandSourceStack src = ctx.getSource();
-                    if (!writer.enabled()) {
-                        src.sendFailure(Component.literal("The writer is off: " + writer.describe() + ". See the server log from start-up."));
+                    String background = world.background();
+                    if (background.isEmpty()) {
+                        src.sendSuccess(() -> Component.literal(world.settingUp() ? "The world's background is being written."
+                                : "This world has no written background. /questgiver world write has it written."), false);
                         return 0;
                     }
-                    LinkedHashMap<String, String> fields = new LinkedHashMap<>();
-                    fields.put("greeting", "What an innkeeper says when a traveller walks in. One sentence.");
-                    writer.write("Villager: an innkeeper in a small northern village. Write their greeting.", fields)
-                            .thenAccept(r -> server.execute(() -> LOG.info("Writer test: {}",
-                                    r.map(m -> m.get("greeting")).orElse("no answer; see the warnings above"))));
-                    src.sendSuccess(() -> Component.literal("Asked (" + writer.describe() + "); the answer appears in the server log."), false);
+                    ServerLevel level = src.getLevel();
+                    String here = world.around(level, net.minecraft.core.BlockPos.containing(src.getPosition()));
+                    src.sendSuccess(() -> Component.literal(background + (here.isEmpty() ? "" : "\n" + here)), false);
                     return 1;
-                })));
+                }).then(Commands.literal("write").executes(ctx -> {
+                    // An operator asks for the background to be written (again). Two requests to Claude.
+                    CommandSourceStack src = ctx.getSource();
+                    world.setUp(line -> {
+                        LOG.info(line);
+                        src.sendSuccess(() -> Component.literal(line), false);
+                    });
+                    return 1;
+                })))
+                .then(Commands.literal("places").then(Commands.argument("villager", EntityArgument.entity()).executes(ctx -> {
+                    // The real places a villager at this spot knows of. Searches the world if need be; calls nobody.
+                    Entity villager = EntityArgument.getEntity(ctx, "villager");
+                    if (!(villager.level() instanceof ServerLevel level)) {
+                        return 0;
+                    }
+                    rumours.lookAround(level, villager.blockPosition());
+                    java.util.List<Rumours.Place> places = rumours.remembered(level, villager.blockPosition());
+                    if (places == null) {
+                        ctx.getSource().sendSuccess(() -> Component.literal("The country around " + villager.getName().getString()
+                                + " is being searched. Ask again in a little while."), false);
+                        return 0;
+                    }
+                    StringBuilder out = new StringBuilder(villager.getName().getString() + " knows of " + places.size() + " places:");
+                    for (Rumours.Place place : places) {
+                        out.append("\n  ").append(rumours.describe(level, villager.blockPosition(), place))
+                                .append("  [").append(place.pos().getX()).append(" ").append(place.pos().getZ()).append("]");
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal(out.toString()), false);
+                    return 1;
+                }))));
     }
 }
