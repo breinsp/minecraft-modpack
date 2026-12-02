@@ -11,15 +11,17 @@ The landscape is made of vanilla blocks only. Underground, Create adds zinc ore 
 stone deposits, at Create's own settings.
 
 For building and storage there is Create (water wheels, windmills, cogs, millstones and presses;
-the Create Fly port for Fabric) and Tom's Simple Storage (one terminal for all connected chests).
+the Create Fly port for Fabric) and Tom's Simple Storage (one terminal for all connected chests;
+its wireless terminals cannot be crafted, see `tools/limit_recipes.py`).
 
-Status: version 0.1.0. The server set has been started and pre-generated on a test machine, and a
-client built from the same lock file (the plain game folder, see below) has joined it and played.
-The .mrpack import itself has not been tried in a launcher yet.
+Status: version 0.2.0. The server set starts with every mod in the pack, and a client built from
+the same lock file (the plain game folder, see below) has joined a test server and played. The
+mods added in 0.2.0 (Create, Tom's Simple Storage, Farmer's Delight and the travel mods) have
+only been checked on the server, and the .mrpack import has not been tried in a launcher yet.
 
 ## What you get
 
-- `dist/Stillwild-0.1.0-client.mrpack` — the client pack. Import it in Modrinth App or Prism
+- `dist/Stillwild-0.2.0-client.mrpack` — the client pack. Import it in Modrinth App or Prism
   Launcher; the launcher downloads every mod, resource pack and shader from Modrinth.
 - `dist/server/` — the server: mods, Fabric launcher, start scripts, the Still Life data pack for
   the world, and a README with the start-up order. **Read `dist/server/README.txt` before the

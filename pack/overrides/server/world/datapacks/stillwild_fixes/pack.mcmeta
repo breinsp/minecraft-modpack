@@ -1,7 +1,26 @@
 {
   "pack": {
     "description": "Stillwild: small repairs for data shipped by mods",
-    "min_format": [107, 0],
+    "min_format": [
+      107,
+      0
+    ],
     "max_format": 107
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "^toms_storage$",
+        "path": "^advancement/unlock_netherite\\.json$"
+      },
+      {
+        "namespace": "^toms_storage$",
+        "path": "^recipe/adv_wireless_terminal\\.json$"
+      },
+      {
+        "namespace": "^toms_storage$",
+        "path": "^recipe/wireless_terminal\\.json$"
+      }
+    ]
   }
 }
