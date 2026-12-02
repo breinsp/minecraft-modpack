@@ -270,6 +270,10 @@ public final class Writer {
         Map<String, String> out = new LinkedHashMap<>();
         for (String name : fields.keySet()) {
             if (json == null || !json.has(name) || !json.get(name).isJsonPrimitive() || json.get(name).getAsString().isBlank()) {
+                if (name.startsWith("story_")) {
+                    out.put(name, "none");  // pieces of a story are only filled in when the villager tells it
+                    continue;
+                }
                 return Optional.empty();
             }
             out.put(name, json.get(name).getAsString().strip());

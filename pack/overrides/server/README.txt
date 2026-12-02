@@ -40,9 +40,18 @@ Follow these steps in order. The order matters.
    villagers; new ones, and villagers born or cured later, are converted.
 
    Talking: say a villager's name in chat while standing near them, or interact with them first
-   and then just type. They answer in chat. Ask one for work and they offer jobs from the Village
-   Bounties mod; agree to one and it is yours, come back when it is done and they pay you. The
-   bounty boards in the villages work as before.
+   and then just type. They answer in chat.
+
+   Stories: about one grown villager in three has a trouble of their own and speaks of it when
+   asked after work. It is a story in several steps (go to a real place nearby, deal with
+   whoever holds it, bring something back, carry a letter to another village), and the game
+   checks each step. "/quest" shows a player where their story stands, "/quest drop" gives it
+   up. As an operator, "/questgiver troubled" names the troubled villagers near you. Where the
+   difficulty is Peaceful, the step of killing whoever holds a place is skipped. Settings in
+   config/questgivers.json: "storyQuests", "troubledOneIn", "daysBetweenStories".
+
+   The delivery and hunting errands of the Village Bounties mod stay on the bounty boards in
+   the villages. Set "villagersGiveJobs" to true if villagers should offer those in talk too.
 
    What they say is written through the Claude Code command-line program. Install Claude Code on
    the server machine and log in once as the user that runs the server (run "claude" in a

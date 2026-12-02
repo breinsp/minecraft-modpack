@@ -69,9 +69,14 @@ player-shaped people who have homes, jobs, moods and relationships. On top of th
   server-side mod written for this pack, answers MCA's chat requests on the server machine and
   has the replies written by Claude through the Claude Code command-line program, using the login
   of the account that runs the server. No API key is needed.
-- **They give work.** Ask one for work and they offer jobs from the Village Bounties mod
-  (deliveries, hunts). Agree and the job is yours; come back when it is done and they pay. The
-  bounty boards in the villages still work.
+- **They have troubles, not errands.** About one grown villager in three has a trouble of
+  their own and speaks of it when you ask after work. Each is a story in several steps, built
+  from what is really there: their own dead by name, a real ruin, crypt or raiders' camp nearby,
+  another real village. The game checks every step: reaching the place, the death of whoever
+  holds it, the thing carried back, the letter delivered. You get a map on taking it on;
+  `/quest` shows where it stands and `/quest drop` gives it up. A villager without a trouble
+  points you to one who has. The delivery and hunting errands of Village Bounties stay on the
+  boards in the villages.
 - **They belong to a world.** When a world is first started, its history is written once: what
   the land is called, who settled it, what broke it, who holds power, what people believe and
   fear, and what they say about the ruins, towers and crypts in the wild. Every villager shares
@@ -89,7 +94,9 @@ player-shaped people who have homes, jobs, moods and relationships. On top of th
 **When Claude is called.** The villager mod calls Claude on exactly two occasions: once when a
 world is set up, to write its history and name parts (two requests; again only if an operator
 types `/questgiver world write`), and when a player says something to a villager (one request per
-line spoken). Nothing else calls it: no timers, no background jobs, no villagers who speak
+line spoken). A story is told inside such a reply: the reply in which the villager first speaks of
+their trouble also carries the story's title, premise and names, and no request is made when a
+step is reached or a foe dies. Nothing else calls it: no timers, no background jobs, no villagers who speak
 unasked, no text prepared ahead of need. Region names, titles, the search for places, reputation
 and maps all work from what is stored and from the game itself. `/questgiver status` shows how
 many requests of each kind have been made since the server started.

@@ -125,6 +125,52 @@ final class McaFacts {
         return lines;
     }
 
+    /** The villager's dead, as {name, what they were to the villager}: the people a story can be about. */
+    static List<String[]> deadKin(Entity entity) {
+        List<String[]> out = new java.util.ArrayList<>();
+        if (!(entity instanceof VillagerEntityMCA villager) || !(entity.level() instanceof ServerLevel level)) {
+            return out;
+        }
+        FamilyTreeNode node = villager.getRelationships().getFamilyEntry();
+        node.getParents().filter(FamilyTreeNode::isDeceased).forEach(n -> add(out, n, female(n) ? "mother" : "father"));
+        node.getSiblings().filter(n -> n.isDeceased() && !n.id().equals(node.id())).forEach(n -> add(out, n, female(n) ? "sister" : "brother"));
+        if (FamilyTreeNode.isValid(node.partner())) {
+            FamilyTree.get(level).getOrEmpty(node.partner()).filter(FamilyTreeNode::isDeceased)
+                    .ifPresent(n -> add(out, n, female(n) ? "wife" : "husband"));
+        }
+        return out;
+    }
+
+    private static void add(List<String[]> out, FamilyTreeNode n, String relation) {
+        if (n.getName() != null && !n.getName().isBlank() && !n.isPlayer()) {
+            out.add(new String[] {n.getName(), relation});
+        }
+    }
+
+    private static boolean female(FamilyTreeNode n) {
+        return String.valueOf(n.gender()).toLowerCase().contains("female");
+    }
+
+    /** The nearest other village as {id, name, centre}, or null. */
+    static Object[] nearestOtherVillage(ServerLevel level, BlockPos from, int within) {
+        Village best = null;
+        double bestD = Double.MAX_VALUE;
+        for (Village v : net.conczin.mca.server.world.data.VillageManager.get(level)) {
+            double d = Math.sqrt(new BlockPos(v.getCenter()).distSqr(from));
+            if (d > 200 && d < within && d < bestD && v.getPopulation() > 0 && v.getName() != null && !v.getName().isBlank()) {
+                best = v;
+                bestD = d;
+            }
+        }
+        return best == null ? null : new Object[] {best.getId(), best.getName(), new BlockPos(best.getCenter())};
+    }
+
+    /** The id of the village this villager lives in, or -1. */
+    static int villageId(Entity entity) {
+        return entity instanceof VillagerEntityMCA villager
+                ? villager.getResidency().getHomeVillage().map(Village::getId).orElse(-1) : -1;
+    }
+
     /** How this villager stands with the player, in MCA's own count of hearts. 0 for anything that is not an MCA villager. */
     static int hearts(ServerPlayer player, Entity entity) {
         return entity instanceof VillagerEntityMCA villager ? villager.getVillagerBrain().getMemoriesForPlayer(player).getHearts() : 0;

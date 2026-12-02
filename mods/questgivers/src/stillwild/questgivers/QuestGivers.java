@@ -3,6 +3,7 @@ package stillwild.questgivers;
 import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -45,6 +46,7 @@ public final class QuestGivers implements ModInitializer {
     final Voice voice = new Voice(this);
     final World world = new World(this);
     final Rumours rumours = new Rumours(this);
+    final Stories stories = new Stories(this);
     private int ticks;
 
     @Override
@@ -77,6 +79,9 @@ public final class QuestGivers implements ModInitializer {
             ticks++;
             if (ticks % 40 == 0) {
                 world.tick(s);  // region names on the screen; reads stored names only
+                if (config.storyQuests) {
+                    stories.tick(s);  // has a traveller reached the place their story sends them to?
+                }
                 if (config.rumours) {
                     rumours.tick(s);  // searches the country around villagers a player has come near; the game's own search
                 }
@@ -85,10 +90,25 @@ public final class QuestGivers implements ModInitializer {
                 store.saveIfDirty();
             }
         });
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            if (store != null && config.storyQuests) {
+                stories.died(entity);
+            }
+        });
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> registerCommands(dispatcher));
     }
 
     private void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
+        // For every player: the story they are seeing to.
+        dispatcher.register(Commands.literal("quest").executes(ctx -> {
+            net.minecraft.server.level.ServerPlayer player = ctx.getSource().getPlayerOrException();
+            ctx.getSource().sendSuccess(() -> Component.literal(stories.journal(player)), false);
+            return 1;
+        }).then(Commands.literal("drop").executes(ctx -> {
+            net.minecraft.server.level.ServerPlayer player = ctx.getSource().getPlayerOrException();
+            ctx.getSource().sendSuccess(() -> Component.literal(stories.drop(player)), false);
+            return 1;
+        })));
         dispatcher.register(Commands.literal("questgiver")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("status").executes(ctx -> {
@@ -98,6 +118,21 @@ public final class QuestGivers implements ModInitializer {
                             + ". Villagers give jobs: " + config.villagersGiveJobs + ". World background: "
                             + (store.data.lore == null ? (world.settingUp() ? "being written" : "none") : "written (" + store.data.lore.realm + ")")
                             + ". Requests to Claude since the server started: " + writer.callCount() + "."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("troubled").executes(ctx -> {
+                    // Which villagers near here have a trouble of their own, for an operator who wants to find a story.
+                    CommandSourceStack src = ctx.getSource();
+                    net.minecraft.world.phys.AABB box = net.minecraft.world.phys.AABB.ofSize(src.getPosition(), 160, 64, 160);
+                    java.util.List<String> names = new java.util.ArrayList<>();
+                    for (net.minecraft.world.entity.npc.villager.Villager v
+                            : src.getLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class, box)) {
+                        if (stories.troubled(v)) {
+                            names.add(v.getName().getString());
+                        }
+                    }
+                    src.sendSuccess(() -> Component.literal(names.isEmpty() ? "Nobody near here has a trouble."
+                            : "Troubled near here: " + String.join(", ", names) + "."), false);
                     return 1;
                 }))
                 .then(Commands.literal("senses").then(Commands.argument("villager", EntityArgument.entity()).executes(ctx -> {

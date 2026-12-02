@@ -49,8 +49,20 @@ public final class Config {
      * config/mca.json must point here: http://127.0.0.1:PORT/v1/chat/completions
      */
     public int chatPort = 8766;
-    /** Villagers offer the jobs of the Village Bounties mod when the talk turns to work. */
-    public boolean villagersGiveJobs = true;
+    /**
+     * Villagers offer the errands of the Village Bounties mod (deliver this, kill that) when the talk turns
+     * to work. Off by default: villagers have stories instead, and the bounty boards still hold the errands.
+     */
+    public boolean villagersGiveJobs = false;
+    /**
+     * Some villagers have a trouble of their own and ask a traveller to see to it: a story in several steps,
+     * built from their real family, real places nearby and other real villages, each step checked by the game.
+     */
+    public boolean storyQuests = true;
+    /** One grown villager in this many has a trouble. */
+    public int troubledOneIn = 3;
+    /** In-game days before a villager whose trouble was settled has a new one for the same player. */
+    public int daysBetweenStories = 3;
     /** How many jobs a villager has on offer at a time. */
     public int jobsOnOffer = 3;
     /**

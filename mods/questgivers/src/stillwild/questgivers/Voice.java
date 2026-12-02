@@ -58,7 +58,7 @@ final class Voice {
     }
 
     /** What the game knows at the moment of the question; gathered on the server thread. */
-    private record Scene(String facts, List<String> actions, BoardFlavor flavor, List<Rumours.Place> places) {
+    private record Scene(String facts, List<String> actions, BoardFlavor flavor, List<Rumours.Place> places, Model.Story telling) {
     }
 
     /** What is known about the country around a villager, and whether it is still being searched. */
@@ -214,8 +214,12 @@ final class Voice {
             fields.put("action", "What the villager does because of this exchange. take_job_N only when the traveller has "
                     + "just clearly agreed to take job number N; hand_in only when the traveller says the job is done or "
                     + "asks for their pay; draw_map_N only when the traveller has just asked for a map, or to be shown the "
-                    + "way, to place number N and the villager is willing; otherwise none. One of: none, "
+                    + "way, to place number N and the villager is willing; take_task only when the traveller has just clearly "
+                    + "agreed to see to the villager's trouble; story_next only as the facts above say; otherwise none. One of: none, "
                     + String.join(", ", scene.actions()) + ".");
+        }
+        if (scene != null && scene.telling() != null) {
+            fields.putAll(mod.stories.fields(scene.telling()));
         }
         if (scene != null && mod.config.talkHasConsequences) {
             fields.put("feeling", "How this exchange leaves the villager feeling about the traveller. warmer: the traveller "
@@ -240,6 +244,7 @@ final class Voice {
         String action = written.get().getOrDefault("action", "none").strip().toLowerCase();
         String command = written.get().getOrDefault("command", "none").strip();
         final String feeling = written.get().getOrDefault("feeling", "same").strip().toLowerCase();
+        final Map<String, String> pieces = written.get();
         if (!commands.containsKey(command)) {
             command = "";
         }
@@ -247,7 +252,7 @@ final class Voice {
             final String speaker = last.speaker();
             final String heard = said;
             Supplier<Boolean> after = () -> {
-                afterReply(playerId, villagerId, scene, speaker, heard, message, action, feeling);
+                afterReply(playerId, villagerId, scene, speaker, heard, message, action, feeling, pieces);
                 return true;
             };
             onServer(after);
@@ -320,6 +325,13 @@ final class Voice {
                         + "from it when the talk comes to it, and never recite it:\n").append(senses).append("\n");
             }
         }
+        Model.Story telling = null;
+        if (mod.config.storyQuests && villager.level() instanceof ServerLevel level) {
+            Stories.Talk talk = mod.stories.talk(player, villager, memory, places, level);
+            facts.append(talk.facts());
+            actions.addAll(talk.actions());
+            telling = talk.telling();
+        }
         List<Rumours.Place> shown = places.subList(0, Math.min(5, places.size()));
         if (villager.level() instanceof ServerLevel level) {
             BlockPos pos = villager.blockPosition();
@@ -364,12 +376,12 @@ final class Voice {
                 facts.append("  ").append(line).append("\n");
             }
         }
-        return new Scene(facts.toString(), actions, flavor, shown);
+        return new Scene(facts.toString(), actions, flavor, shown, telling);
     }
 
     /** Server thread: remember the exchange and do what the villager decided. */
     private void afterReply(UUID playerId, UUID villagerId, Scene scene, String speaker, String said, String reply,
-                            String action, String feeling) {
+                            String action, String feeling, Map<String, String> pieces) {
         Model.Memory memory = mod.store.data.memory(playerId, villagerId);
         int keep = mod.config.memoryLines;
         memory.remember(speaker + ": " + said, keep);
@@ -383,7 +395,25 @@ final class Voice {
         if (mod.config.talkHasConsequences) {
             feel(player, villager, memory, feeling, keep);
         }
+        if (scene.telling() != null && mod.stories.told(scene.telling(), pieces)) {
+            memory.remember("(The villager told the traveller of their trouble: " + scene.telling().title + ".)", keep);
+        }
         if (!scene.actions().contains(action)) {
+            return;
+        }
+        if (action.equals("take_task") && villager.level() instanceof ServerLevel level) {
+            String taken = mod.stories.accept(player, villager, level);
+            if (taken != null) {
+                memory.remember("(The traveller agreed to see to it.)", keep);
+                note(player, taken, ChatFormatting.GREEN);
+            }
+            return;
+        }
+        if (action.equals("story_next") && villager.level() instanceof ServerLevel level) {
+            String moved = mod.stories.next(player, villager, memory, level);
+            if (moved != null) {
+                note(player, moved, ChatFormatting.GREEN);
+            }
             return;
         }
         if (action.equals("hand_in")) {
