@@ -1,7 +1,17 @@
-# Only setting changed from the defaults; Distant Horizons fills in the rest on first start.
+# Only settings changed from the defaults; Distant Horizons fills in the rest on first start.
 #
-# PRE_EXISTING_ONLY: distant terrain is built from chunks that already exist. Distant Horizons does
-# not generate terrain itself. Its own generator fails with this terrain (world creation hangs), and
-# the world is meant to be pre-generated with Chunky anyway.
+# Distant Horizons must not generate terrain itself: its generator fails with this terrain (world
+# creation hangs, the server watchdog kills the server), and the world is meant to be pre-generated
+# with Chunky anyway. Distant terrain is built from chunks that already exist. Two settings are
+# needed for that since Distant Horizons 3.4:
+#
+# chunkGeneratorMode = PRE_EXISTING_ONLY: no chunks are generated for distant terrain.
+# generatorPlan = CHUNKS_ONLY: no "rough surface" pass. 3.4 added this setting; its default
+#   (SURFACE_THEN_CHUNKS) computes the terrain noise for all ungenerated land in view distance,
+#   which with this terrain keeps every Distant Horizons thread busy at full load.
+#
+# The update from 3.3 to 3.4 also reset chunkGeneratorMode to its default (FEATURES) in an existing
+# config file. After updating Distant Horizons, check both values in the server's config.
 [common.worldGenerator]
 	chunkGeneratorMode = "PRE_EXISTING_ONLY"
+	generatorPlan = "CHUNKS_ONLY"
