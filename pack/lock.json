@@ -632,23 +632,6 @@
    "sha512": "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584",
    "requires": []
   },
-  "first-person-model": {
-   "kind": "mod",
-   "side": "client",
-   "role": "listed",
-   "version": "2.7.3",
-   "type": "release",
-   "published": "2026-09-27",
-   "filename": "firstperson-fabric-2.7.3-mc26.2.jar",
-   "url": "https://cdn.modrinth.com/data/H5XMjpHi/versions/f4rPoQxS/firstperson-fabric-2.7.3-mc26.2.jar",
-   "size": 1526783,
-   "sha1": "9a5f7f95c274ce2aa110cf19297426d63955b561",
-   "sha512": "ce2d3df367b431eb0db33c64c95dc281581ad51d15f4776f7b1d0076588eb001dd087b535006dc6c3b8dbf57ba79d2952fb3a0811d35a9ec776b012c958b6052",
-   "requires": [
-    "not-enough-animations",
-    "fabric-api"
-   ]
-  },
   "forge-config-api-port": {
    "kind": "mod",
    "side": "both",

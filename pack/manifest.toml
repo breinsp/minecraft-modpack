@@ -75,7 +75,7 @@ client = [
   "continuity", "entity-model-features", "entitytexturefeatures",
   "sound-physics-remastered", "ambientsounds", "presence-footsteps", "coolrain",
   "particle-rain", "subtle-effects", "fallingleaves", "wakes", "visuality", "lambdynamiclights",
-  "xaeros-world-map", "shoulder-surfing-reloaded", "not-enough-animations", "first-person-model",
+  "xaeros-world-map", "shoulder-surfing-reloaded", "not-enough-animations",
   "modmenu", "rei",
 ]
 
