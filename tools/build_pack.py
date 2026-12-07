@@ -17,6 +17,17 @@ CACHE = os.path.join(ROOT, ".cache", "downloads")
 LOCK = os.path.join(ROOT, "pack", "lock.json")
 KIND_LOADER = {"mod": "fabric", "resourcepack": "minecraft", "shader": "iris"}
 KIND_DIR = {"mod": "mods", "resourcepack": "resourcepacks", "shader": "shaderpacks"}
+# Our own mods (mods/<name>, built by tools/build_<name>.py into mods/<name>/build/<name>.jar).
+OWN_SERVER_MODS = ("zshim", "questgivers")  # server only
+OWN_BOTH_MODS = ("smalllogs",)  # client and server: blocks the client must know
+
+
+def own_jar(name):
+    path = os.path.join(ROOT, "mods", name, "build", name + ".jar")
+    if not os.path.exists(path):
+        print(f"WARNING: {name} is not built yet (python tools/build_{name}.py); the pack is incomplete")
+        return None
+    return path
 
 
 def get_json(url):
@@ -143,6 +154,9 @@ def build():
             for n in fn:
                 full = os.path.join(dp, n)
                 z.write(full, "overrides/" + os.path.relpath(full, src).replace("\\", "/"))
+        for name in OWN_BOTH_MODS:
+            if own_jar(name):
+                z.write(own_jar(name), f"overrides/mods/{name}.jar")
     print(f"client pack: {mrpack} ({len(index_files)} files)")
 
     # ----- server set (real files, ready to copy to the host) -----
@@ -168,14 +182,10 @@ def build():
             dest = os.path.join(server, os.path.relpath(full, src))
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             shutil.copy(full, dest)
-    # our own server-side mods, built by tools/build_zshim.py and tools/build_questgivers.py
-    for name in ("zshim", "questgivers"):
-        own = os.path.join(ROOT, "mods", name, "build", name + ".jar")
-        if os.path.exists(own):
-            shutil.copy(own, os.path.join(mods, name + ".jar"))
+    for name in OWN_SERVER_MODS + OWN_BOTH_MODS:
+        if own_jar(name):
+            shutil.copy(own_jar(name), os.path.join(mods, name + ".jar"))
             count += 1
-        else:
-            print(f"WARNING: {name} is not built yet (python tools/build_{name}.py); the server set is incomplete")
     launcher = os.path.join(server, "fabric-server-launch.jar")
     if not os.path.exists(launcher):
         installer = get_json("https://meta.fabricmc.net/v2/versions/installer")[0]["version"]
@@ -205,12 +215,16 @@ def client():
     for d in set(KIND_DIR.values()):
         for n in os.listdir(os.path.join(out, d)):
             # debugbridge.jar is the local development helper (tools/build_debugbridge.py); leave it alone
-            if os.path.join(d, n) not in wanted and n.endswith((".jar", ".zip")) and n != "debugbridge.jar":
+            ours = n == "debugbridge.jar" or n in {m + ".jar" for m in OWN_BOTH_MODS}
+            if os.path.join(d, n) not in wanted and n.endswith((".jar", ".zip")) and not ours:
                 os.remove(os.path.join(out, d, n))
     for rel, e in wanted.items():
         dest = os.path.join(out, rel)
         if not os.path.exists(dest) or os.path.getsize(dest) != e["size"]:
             shutil.copy(fetch(e), dest)
+    for name in OWN_BOTH_MODS:
+        if own_jar(name):
+            shutil.copy(own_jar(name), os.path.join(out, "mods", name + ".jar"))
     enabled = [e for e in files.values() if e["kind"] == "resourcepack" and e["role"] == "enabled"]
     shader = next(e for e in files.values() if e["kind"] == "shader" and e["role"] == "default")
     packs = ["vanilla", "fabric"] + [f"file/{e['filename']}" for e in enabled]
