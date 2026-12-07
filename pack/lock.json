@@ -574,6 +574,20 @@
     "fabric-api"
    ]
   },
+  "fallingtree": {
+   "kind": "mod",
+   "side": "server",
+   "role": "listed",
+   "version": "26.2-26.2.0.4",
+   "type": "release",
+   "published": "2026-10-20",
+   "filename": "FallingTree-26.2-25.jar",
+   "url": "https://cdn.modrinth.com/data/Fb4jn8m6/versions/6wMhF5Oq/FallingTree-26.2-25.jar",
+   "size": 493177,
+   "sha1": "9f583b0c57b964b2da6381fcec34ba124b65f509",
+   "sha512": "0e59ca949e50fc718ed4642ea8adaaa395e9fd3c5bbe136b0ef0c9f91144814682b6dfa9578ba77c3234ee27f55399d3ac9081eedf05fee0051013571aa3047c",
+   "requires": []
+  },
   "farmers-delight-refabricated": {
    "kind": "mod",
    "side": "both",

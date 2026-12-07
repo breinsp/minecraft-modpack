@@ -67,6 +67,8 @@ server = [
   "healing-campfire", "no-hostiles-around-campfire", "call-your-horse",
   # a grave keeps your items where you died
   "universal-graves",
+  # breaking one log fells the whole tree
+  "fallingtree",
 ]
 
 # Client only: rendering, sound, particles, interface.
